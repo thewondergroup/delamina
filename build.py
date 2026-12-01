@@ -154,7 +154,7 @@ FOOTER = f"""<footer class="site-footer" id="contact">
     <div class="foot-grid">
       <div class="col">
         <p style="max-width:300px">Seasonal dishes inspired by our Eastern Mediterranean home cooking. Family run, three London restaurants.</p>
-        <div class="foot-links" style="margin-top:10px"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="our-story.html#join">Join the team</a><a href="{NEWSLETTER}" target="_blank" rel="noopener">Newsletter</a></div>
+        <div class="foot-links" style="margin-top:10px"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="faq.html">FAQs</a><a href="our-story.html#join">Join the team</a><a href="{NEWSLETTER}" target="_blank" rel="noopener">Newsletter</a></div>
       </div>
       <div class="col">
         <h4>Marylebone</h4>
@@ -181,7 +181,7 @@ FOOTER = f"""<footer class="site-footer" id="contact">
     <div class="foot-mark" aria-hidden="true">{LOGO}</div>
     <div class="foot-bottom">
       <span>© 2026 Delamina Kitchen. Times shown are booking times — we stay open two hours after the last booking.</span>
-      <span><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></span>
+      <span><a href="faq.html">FAQs</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></span>
     </div>
   </div>
 </footer>
@@ -1437,13 +1437,349 @@ menus_hub += f"""
 """
 menus_hub += FOOTER
 
+# ---------------------------------------------------------------- SEARCH + AI SEARCH
+# SITE_URL is the address the site will live at. While LIVE is False (the GitHub preview) every page is
+# marked noindex so the preview never competes with the current site in Google. At launch: set LIVE = True
+# and BASE_PATH = "/", rebuild, and the canonical links, sitemap and robots file all switch over.
+SITE_URL = "https://www.delaminakitchen.co.uk"
+LIVE = False
+BASE_PATH = "/delamina/"   # "/" once it is on its own domain
+
+import html as _html
+import re as _re
+
+
+def _plain(s):
+    return _html.unescape(_re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ").strip()
+
+
+def _abs(path):
+    return SITE_URL + "/" + ("" if path == "index.html" else path)
+
+
+# Search titles and descriptions (titles under ~60 characters, descriptions under ~160)
+META = {
+    "index.html": ("Delamina | Eastern Mediterranean restaurants in London", "Eastern Mediterranean home cooking from Limor and Amir at three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden."),
+    "marylebone.html": ("Delamina Marylebone | Eastern Mediterranean restaurant, W1", "Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, a short walk from Bond Street. Book a table, see the menus or plan a private event."),
+    "east.html": ("Delamina EAST | Eastern Mediterranean restaurant, Shoreditch", "Delamina EAST on Commercial Street, Shoreditch: Eastern Mediterranean sharing plates, weekend brunch and three private dining rooms near Spitalfields."),
+    "townhouse.html": ("Delamina Townhouse | Restaurant in Covent Garden, WC2", "A Georgian townhouse on Tavistock Street, Covent Garden. Eastern Mediterranean cooking, a £27.5 pre-theatre menu, cocktails and private rooms for up to 50."),
+    "restaurants.html": ("Our restaurants | Delamina Marylebone, EAST and Townhouse", "Delamina's three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden. Addresses, booking times and links to each."),
+    "menus.html": ("Menus | Eastern Mediterranean food in London | Delamina", "The current menus at Delamina Marylebone, EAST and Townhouse, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine."),
+    "menu-marylebone.html": ("Delamina Marylebone menu | À la carte, brunch, wine", "The Delamina Marylebone menus with prices: à la carte, weekend brunch, sharing menus for groups, the Christmas Feast and the wine list."),
+    "menu-east.html": ("Delamina EAST menu | Shoreditch | À la carte, brunch, wine", "The Delamina EAST menus with prices: à la carte, weekend brunch specials, sharing menus for groups, the Christmas Feast and the wine list."),
+    "menu-townhouse.html": ("Delamina Townhouse menu | Covent Garden | Pre-theatre", "The Delamina Townhouse menus with prices: à la carte, the £27.5 pre-theatre menu, sharing menus, the Christmas Feast, cocktails and wine."),
+    "private-dining.html": ("Private dining in London | Delamina | Rooms for 8 to 120", "Private dining rooms and exclusive hire in Marylebone, Shoreditch and Covent Garden. Rooms for 8 to 120 guests with Eastern Mediterranean sharing menus."),
+    "whats-on.html": ("What's on at Delamina | Christmas, brunch, wine dinners", "What's on at Delamina: the Christmas Feast, weekend brunch, Pour & Plate wine dinners, New Year's Eve and pre-theatre dining in Covent Garden."),
+    "christmas.html": ("Christmas at Delamina | Christmas party menu, London 2026", "The Delamina Christmas Feast: a sharing menu of charcoal-grilled sirloin, salmon and duck from £64 per guest. 23 November to 24 December, groups of 8 and up."),
+    "brunch.html": ("Brunch at Delamina | Weekend brunch, Marylebone & Shoreditch", "Eastern Mediterranean weekend brunch at Delamina Marylebone and Delamina EAST: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays."),
+    "pour-and-plate.html": ("Pour & Plate | Wine dinners at Delamina, London", "Pour & Plate is Delamina's series of wine dinners: one producer, their wines and a menu written to match. Dates go to the mailing list first."),
+    "our-story.html": ("Our story | Limor & Amir | Delamina", "Delamina is run by husband and wife Limor and Amir. It began as a residency at Shoreditch House and is now three London restaurants and a cookbook."),
+    "gift-cards.html": ("Gift cards & My Tel Aviv Table cookbook | Delamina", "Delamina e-gift cards for Marylebone, EAST and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table."),
+    "faq.html": ("FAQs | Booking, menus, brunch and private dining | Delamina", "Answers to common questions about Delamina's three London restaurants: opening times, booking, dietary options, brunch, private dining and Christmas."),
+    "privacy.html": ("Privacy policy | Delamina", "Delamina Kitchen privacy policy."),
+}
+OG_IMG = {
+    "index.html": "spread", "marylebone.html": "mary_exterior", "east.html": "east_1", "townhouse.html": "drawing", "restaurants.html": "mary_exterior",
+    "menus.html": "dips", "menu-marylebone.html": "dips", "menu-east.html": "prawns_spread", "menu-townhouse.html": "fish_table", "private-dining.html": "garden",
+    "whats-on.html": "xmas_table", "christmas.html": "xmas_table", "brunch.html": "brunch", "pour-and-plate.html": "wine", "our-story.html": "founders",
+    "gift-cards.html": "cauliflower", "faq.html": "spread", "privacy.html": "spread",
+}
+CRUMB_PARENT = {
+    "marylebone.html": ("Restaurants", "restaurants.html"), "east.html": ("Restaurants", "restaurants.html"), "townhouse.html": ("Restaurants", "restaurants.html"),
+    "menu-marylebone.html": ("Menus", "menus.html"), "menu-east.html": ("Menus", "menus.html"), "menu-townhouse.html": ("Menus", "menus.html"),
+    "christmas.html": ("What's on", "whats-on.html"), "brunch.html": ("What's on", "whats-on.html"), "pour-and-plate.html": ("What's on", "whats-on.html"),
+}
+NOINDEX = {"privacy.html", "404.html"}   # privacy is still a placeholder
+
+# Opening hours for search engines: first booking time to two hours after the last booking (the stated rule)
+_WK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+HOURS_LD = {
+    "mary": [(_WK, "12:00", "23:30"), (["Saturday"], "10:30", "23:30"), (["Sunday"], "10:30", "23:00")],
+    "east": [(_WK, "12:00", "23:30"), (["Saturday"], "11:00", "23:30"), (["Sunday"], "11:00", "22:30")],
+    "town": [(_WK + ["Saturday"], "12:00", "23:30"), (["Sunday"], "12:00", "18:00")],
+}
+ORG_LD = {
+    "@type": "Organization", "@id": SITE_URL + "/#org", "name": "Delamina", "alternateName": "Delamina Kitchen", "url": SITE_URL + "/",
+    "logo": SITE_URL + "/images/delamina-logo.svg", "sameAs": [INSTAGRAM],
+    "description": "Family-run group of three Eastern Mediterranean restaurants in London, founded by husband and wife Limor and Amir.",
+    "founder": {"@type": "Person", "name": "Limor Chen", "jobTitle": "Co-founder and Executive Chef"},
+}
+
+
+def restaurant_ld(key):
+    v = VENUES[key]
+    return {
+        "@type": "Restaurant", "@id": _abs(v["slug"]) + "#restaurant", "name": v["name"], "url": _abs(v["slug"]),
+        "image": [SITE_URL + "/" + IMG[VIMG[key]]], "telephone": v["phone"][1], "email": EMAIL[key],
+        "servesCuisine": ["Eastern Mediterranean", "Middle Eastern", "Mediterranean"], "priceRange": "££",
+        "address": {"@type": "PostalAddress", "streetAddress": v["addr"].replace("–", "-"), "addressLocality": "London", "postalCode": v["post"].replace("London ", ""), "addressCountry": "GB"},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=" + v["mapq"],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for d, o, c in HOURS_LD[key]],
+        "acceptsReservations": BOOK[key], "menu": _abs(v["menu"]), "hasMenu": _abs(v["menu"]) + "#menu",
+        "parentOrganization": {"@id": SITE_URL + "/#org"}, "sameAs": [INSTAGRAM],
+        "description": _plain(v["desc"]) if v.get("desc") else _plain(v["tag"]),
+    }
+
+
+_DIET = {"V": "https://schema.org/VegetarianDiet", "VG": "https://schema.org/VeganDiet", "GF": "https://schema.org/GlutenFreeDiet"}
+
+
+def menu_ld(key):
+    v = VENUES[key]
+    secs = []
+    for sec in MENUS[v["data"]]["alc"]:
+        items = []
+        for it in sec.get("items", []):
+            name = _plain(it.get("name") or it["text"])
+            item = {"@type": "MenuItem", "name": name}
+            if it.get("name") and it.get("text"):
+                item["description"] = _plain(it["text"])
+            price = str(it.get("price", "")).strip()
+            if _re.fullmatch(r"\d+(\.\d+)?", price):
+                item["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "GBP"}
+            diets = [_DIET[t] for t in it.get("tags", []) if t in _DIET]
+            if diets:
+                item["suitableForDiet"] = diets
+            items.append(item)
+        secs.append({"@type": "MenuSection", "name": _plain(sec["title"]), "hasMenuItem": items})
+    return {"@type": "Menu", "@id": _abs(v["menu"]) + "#menu", "name": v["name"] + " à la carte menu", "url": _abs(v["menu"]), "inLanguage": "en-GB", "hasMenuSection": secs}
+
+
+# ---- FAQs. Every answer here is taken from the menus, the booking pages or the current Delamina site.
+_ML = '<a href="menus.html">menus</a>'
+FAQS = {
+    "mary": [
+        ("Where is Delamina Marylebone?", "Delamina Marylebone is at 56–58 Marylebone Lane, London W1U 2NX, a step off Marylebone High Street. The nearest station is Bond Street (Elizabeth, Central and Jubilee lines)."),
+        ("What are the opening times at Delamina Marylebone?", "Booking times are Monday to Friday 12–3.30pm and 5–9.30pm, Saturday 10.30am–3.15pm and 5–9.30pm, and Sunday 10.30am–3.15pm and 5–9pm. The restaurant stays open for two hours after the last booking."),
+        ("Does Delamina Marylebone serve brunch?", 'Yes. <a href="brunch.html">Brunch</a> is served on Saturdays, Sundays and bank holidays from 10.30am to 3.15pm, with shakshuka, mazetim and the all-day Delamina classics.'),
+        ("How do I book a table at Delamina Marylebone?", f'Book online through the <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone booking page</a>, or call 020 3026 6810.'),
+        ("Does Delamina Marylebone have private dining?", 'Yes. The Family Room downstairs seats 25 to 35, and both floors can be hired exclusively for up to 75 seated or 120 standing. See <a href="private-dining.html#marylebone">private dining in Marylebone</a>.'),
+        ("Are there vegetarian, vegan and gluten-free dishes?", f"Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on the {_ML}. Tell your server about any allergy or intolerance."),
+    ],
+    "east": [
+        ("Where is Delamina EAST?", "Delamina EAST is at 151–153 Commercial Street, London E1 6BJ, between Spitalfields and Shoreditch High Street. Shoreditch High Street (Overground) and Liverpool Street stations are both a short walk."),
+        ("What are the opening times at Delamina EAST?", "Booking times are Monday to Friday 12–9.30pm, Saturday 11am–9.30pm and Sunday 11am–8.30pm. The restaurant stays open for two hours after the last booking."),
+        ("Does Delamina EAST serve brunch?", 'Yes. <a href="brunch.html">Weekend brunch</a> specials are served on Saturdays, Sundays and bank holidays from 11am until 3.30pm, alongside the full menu.'),
+        ("How do I book a table at Delamina EAST?", f'Book online through the <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST booking page</a>, or call 020 7078 0770.'),
+        ("Does Delamina EAST have private dining rooms?", 'Yes, three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. The whole restaurant can also be hired. See <a href="private-dining.html#shoreditch">private dining in Shoreditch</a>.'),
+        ("Are there vegetarian, vegan and gluten-free dishes?", f"Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on the {_ML}. Tell your server about any allergy or intolerance."),
+    ],
+    "town": [
+        ("Where is Delamina Townhouse?", "Delamina Townhouse is at 13–15 Tavistock Street, London WC2E 7PS, in a Georgian townhouse in Covent Garden's theatre district. The nearest station is Covent Garden (Piccadilly line)."),
+        ("What are the opening times at Delamina Townhouse?", "Booking times are Monday to Saturday 12–9.30pm and Sunday 12–4pm. The restaurant stays open for two hours after the last booking."),
+        ("Is there a pre-theatre menu at Delamina Townhouse?", 'Yes. The <a href="menu-townhouse.html#pre-theatre">pre-theatre menu</a> is £27.5 per person: kubaneh to share, then a starter and a main.'),
+        ("How do I book a table at Delamina Townhouse?", f'Book online through the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse booking page</a>, or call 020 4586 5555.'),
+        ("Does Delamina Townhouse have private dining rooms?", 'Yes. The Big Snug seats up to 20, and the Drawing Room and the Arts Room hold up to 50 each. The whole house can be hired exclusively. See <a href="private-dining.html#covent-garden">private dining in Covent Garden</a>.'),
+        ("Are there vegetarian, vegan and gluten-free dishes?", f"Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on the {_ML}. Tell your server about any allergy or intolerance."),
+    ],
+    "pd": [
+        ("How many guests can Delamina host for a private event?", "From 8 guests up to 120. The largest space is Delamina Marylebone, where both floors hold 75 seated or 120 standing. The Drawing Room and the Arts Room at the Townhouse hold up to 50 each, and the Garden Room at EAST holds up to 30."),
+        ("Which Delamina restaurants have private dining rooms?", "All three: Delamina Marylebone (Marylebone Lane, W1), Delamina EAST (Commercial Street, Shoreditch, E1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively."),
+        ("What do private dining menus cost?", 'Events are served from set sharing menus priced per guest. Sharing menus start at £48 per guest at EAST, £54 at Marylebone and £59 at the Townhouse, with brunch sharing menus at Marylebone from £33. Current menus and prices are on the <a href="menus.html">menus page</a>.'),
+        ("Can you cater for vegetarian, vegan and gluten-free guests?", "Yes. Vegetarian, vegan and gluten-free guests are covered as standard on the sharing menus. Tell the team about any allergies when you enquire."),
+        ("How do I enquire about private dining?", 'Use the <a href="#enquire">enquiry form</a> on this page, or call the restaurant directly. The <a href="#brochure">private dining brochure</a> has every room and sample menus in one PDF.'),
+        ("Can I book a Christmas party at Delamina?", 'Yes. The <a href="christmas.html">Christmas Feast</a> runs from 23 November to 24 December for groups of 8 up to exclusive hire, from £64 per guest.'),
+    ],
+    "xmas": [
+        ("When is the Delamina Christmas menu available?", "The Christmas Feast is served from 23 November to 24 December 2026 at Delamina Marylebone, Delamina EAST and Delamina Townhouse."),
+        ("How much is the Christmas menu at Delamina?", "The Christmas Feast is £67 per guest at Marylebone, £64 per guest at EAST and £69 per guest at the Townhouse."),
+        ("How many people do I need for the Christmas Feast?", "The Feast is for groups of 8 or more, up to exclusive hire of the restaurant."),
+        ("What is on the Christmas Feast menu?", "A sharing menu: house dips and starters, then platters of charcoal-grilled sirloin, salmon and duck breast with spiced vegetables, and desserts to finish. Dishes vary a little between the three restaurants."),
+        ("Are there vegetarian and vegan options on the Christmas menu?", "Yes. Vegetarian and vegan guests have their own dishes at each course."),
+        ("How do I book a Christmas party at Delamina?", 'Email the restaurant you would like with your date and numbers, or use the <a href="private-dining.html#enquire">private dining enquiry form</a>.'),
+    ],
+    "brunch": [
+        ("When is brunch served at Delamina?", "On Saturdays, Sundays and bank holidays: 10.30am to 3.15pm at Delamina Marylebone, and 11am to 3.30pm at Delamina EAST in Shoreditch."),
+        ("Which Delamina restaurants serve brunch?", "Delamina Marylebone (56–58 Marylebone Lane, W1) and Delamina EAST (151–153 Commercial Street, Shoreditch, E1)."),
+        ("What is on the Delamina brunch menu?", 'Eastern Mediterranean brunch dishes such as shakshuka, egg dishes served with a spread of mazetim and warm pita, and halva French toast, alongside the all-day Delamina menu. See the <a href="menu-marylebone.html#brunch">Marylebone</a> and <a href="menu-east.html#weekend">EAST</a> brunch menus.'),
+        ("Do I need to book for brunch?", f'Booking is recommended. Book <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a> or <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> online.'),
+        ("Is there a brunch menu for groups?", 'Yes. Delamina Marylebone has two <a href="menu-marylebone.html#sharing">brunch sharing menus</a> for groups, at £33 and £39 per guest.'),
+    ],
+}
+FAQ_GROUPS = [
+    ("Visiting", [
+        ("Where are the Delamina restaurants?", 'There are three, all in London: <a href="marylebone.html">Delamina Marylebone</a> at 56–58 Marylebone Lane, W1U 2NX; <a href="east.html">Delamina EAST</a> at 151–153 Commercial Street, Shoreditch, E1 6BJ; and <a href="townhouse.html">Delamina Townhouse</a> at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.'),
+        ("What kind of food does Delamina serve?", "Eastern Mediterranean food: seasonal dishes inspired by co-founder Limor Chen's home cooking. Expect charcoal grilling and roasting, plenty of herbs and spices, many vegetarian dishes, and plates made for sharing."),
+        ("What are Delamina's opening times?", "Marylebone takes bookings Monday to Friday 12–3.30pm and 5–9.30pm, with brunch from 10.30am at weekends. EAST takes bookings from 12pm on weekdays and 11am at weekends, until 9.30pm (8.30pm on Sundays). The Townhouse takes bookings Monday to Saturday 12–9.30pm and Sunday 12–4pm. Each restaurant stays open for two hours after the last booking."),
+        ("How do I book a table?", f'Book online for <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a>, <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
+        ("Is there a service charge?", "A discretionary service charge is added to the bill and is shared in full between the team."),
+    ]),
+    ("Food and drink", [
+        ("Does Delamina have vegetarian, vegan and gluten-free options?", 'Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on every <a href="menus.html">menu</a>.'),
+        ("Can Delamina cater for allergies?", "The food is prepared in a kitchen where nuts and other allergens are present. Tell your server about any allergy or intolerance before you order."),
+        ("Does Delamina serve brunch?", 'Yes, at Marylebone and EAST on Saturdays, Sundays and bank holidays. See <a href="brunch.html">brunch at Delamina</a>.'),
+        ("Is there a pre-theatre menu?", 'Yes, at Delamina Townhouse in Covent Garden: £27.5 per person for kubaneh to share, a starter and a main. See the <a href="menu-townhouse.html#pre-theatre">pre-theatre menu</a>.'),
+        ("Where can I see the menus and prices?", 'Every current menu is on the <a href="menus.html">menus page</a>, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and the wine lists.'),
+        ("What is Pour &amp; Plate?", '<a href="pour-and-plate.html">Pour &amp; Plate</a> is Delamina\'s series of wine dinners. Dates are announced to the mailing list first.'),
+    ]),
+    ("Groups and private dining", [
+        ("Does Delamina have private dining rooms?", 'Yes, at all three restaurants, for 8 to 120 guests. See <a href="private-dining.html">private dining</a> for every room and its capacity.'),
+        ("How much are the group sharing menus?", "Sharing menus are priced per guest: from £48 at EAST, from £54 at Marylebone (brunch sharing menus from £33) and £59 at the Townhouse."),
+        ("Can I hold a Christmas party at Delamina?", 'Yes. The <a href="christmas.html">Christmas Feast</a> runs from 23 November to 24 December for groups of 8 up to exclusive hire, from £64 per guest.'),
+        ("Is there a private dining brochure?", 'Yes. You can request it on the <a href="private-dining.html#brochure">private dining page</a>.'),
+    ]),
+    ("Gifts and the cookbook", [
+        ("Does Delamina sell gift cards?", 'Yes. E-gift cards are available for all three restaurants on the <a href="gift-cards.html">gift cards page</a>.'),
+        ("Where can I buy the Delamina cookbook?", '<em>My Tel Aviv Table</em> by Limor Chen is available from Waterstones, Barnes &amp; Noble and Amazon, and signed copies are sold at the restaurants. See the <a href="gift-cards.html#book">cookbook</a>.'),
+        ("Who owns Delamina?", 'Delamina is family run by husband and wife Limor and Amir. It began as a residency at Shoreditch House. Read <a href="our-story.html">our story</a>.'),
+    ]),
+]
+
+
+def faq_items(qa):
+    return "".join(f'<details class="faq-item"><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in qa)
+
+
+def faq_section(key, title, cls=""):
+    return f"""<section id="faq" class="faq {cls}">
+  <div class="wrap faq-grid">
+    <div class="faq-head"><span class="eyebrow">FAQs</span><h2>{title}</h2><p><a class="go" href="faq.html">All questions <b aria-hidden="true">&rarr;</b></a></p></div>
+    <div class="faq-list">{faq_items(FAQS[key])}</div>
+  </div>
+</section>
+"""
+
+
+def faq_ld(qa):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in qa]}
+
+
+faq_page = head("FAQs", "FAQs") + header("")
+faq_page += f"""
+<main class="rest">
+<section class="rest-head">
+  <div class="wrap">
+    <div><span class="eyebrow">FAQs</span><h1>Questions, answered</h1></div>
+    <p>Booking, menus, brunch, private dining and the rest. If yours is not here, call the restaurant or use the enquiry form.</p>
+  </div>
+</section>
+{"".join(f'<section class="faq faq-group"><div class="wrap faq-grid"><div class="faq-head"><h2>{g}</h2></div><div class="faq-list">{faq_items(qa)}</div></div></section>' for g, qa in FAQ_GROUPS)}
+{newsband("Still have a question?", "Call any of the restaurants, or send an enquiry for groups and events.")}
+</main>
+"""
+faq_page += FOOTER
+
+notfound = head("Page not found | Delamina", "Page not found.") + header("", announce=False)
+notfound += """
+<main class="rest"><section class="rest-head" style="padding:clamp(80px,12vw,160px) 0"><div class="wrap">
+  <div><span class="eyebrow">404</span><h1>That page has moved</h1></div>
+  <p>Try the <a href="index.html" style="text-decoration:underline">homepage</a>, the <a href="menus.html" style="text-decoration:underline">menus</a> or <a href="restaurants.html" style="text-decoration:underline">our restaurants</a>.</p>
+</div></section></main>
+"""
+notfound += FOOTER
+
+# Where each page gets its FAQ block, and the structured data that goes with it
+FAQ_ON = {
+    "marylebone.html": ("mary", "Delamina Marylebone: good to know", "</main>"),
+    "east.html": ("east", "Delamina EAST: good to know", "</main>"),
+    "townhouse.html": ("town", "Delamina Townhouse: good to know", "</main>"),
+    "private-dining.html": ("pd", "Private dining questions", '<section id="enquire"'),
+    "christmas.html": ("xmas", "Christmas at Delamina: your questions", "</main>"),
+    "brunch.html": ("brunch", "Brunch questions", "</main>"),
+}
+VENUE_OF = {"marylebone.html": "mary", "east.html": "east", "townhouse.html": "town"}
+MENU_OF = {"menu-marylebone.html": "mary", "menu-east.html": "east", "menu-townhouse.html": "town"}
+
+
+def finish(name, page):
+    """Last step for every page: FAQ block, search tags, social tags and structured data."""
+    if name in FAQ_ON:
+        key, title, before = FAQ_ON[name]
+        assert before in page, (name, before)
+        i = page.rindex(before)
+        page = page[:i] + faq_section(key, title, "faq-light" if name == "private-dining.html" else "") + page[i:]
+    title, desc = META.get(name, (None, None))
+    if title:
+        page = _re.sub(r"<title>.*?</title>", lambda m: "<title>" + _html.escape(title, quote=False) + "</title>", page, count=1, flags=_re.S)
+        page = _re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="' + _html.escape(desc) + '">', page, count=1)
+    else:
+        title = _plain(_re.search(r"<title>(.*?)</title>", page, _re.S).group(1))
+        desc = _re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
+    url = _abs(name)
+    img = SITE_URL + "/" + IMG[OG_IMG.get(name, "spread")]
+    graph = [ORG_LD]
+    if name == "index.html":
+        graph.append({"@type": "WebSite", "@id": SITE_URL + "/#site", "url": SITE_URL + "/", "name": "Delamina", "publisher": {"@id": SITE_URL + "/#org"}, "inLanguage": "en-GB"})
+        graph += [restaurant_ld(k) for k in ("mary", "east", "town")]
+    if name in VENUE_OF:
+        graph.append(restaurant_ld(VENUE_OF[name]))
+    if name in MENU_OF:
+        graph.append(menu_ld(MENU_OF[name]))
+    if name in FAQ_ON:
+        graph.append(faq_ld(FAQS[FAQ_ON[name][0]]))
+    if name == "faq.html":
+        graph.append(faq_ld([qa for _, group in FAQ_GROUPS for qa in group]))
+    if name not in ("index.html", "404.html"):
+        crumbs = [("Home", "index.html")] + ([CRUMB_PARENT[name]] if name in CRUMB_PARENT else []) + [(title.split(" | ")[0], name)]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": _abs(p)} for i, (n, p) in enumerate(crumbs)]})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    index_ok = LIVE and name not in NOINDEX
+    tags = [
+        f'<meta name="robots" content="{"index, follow, max-image-preview:large" if index_ok else "noindex, follow"}">',
+        f'<link rel="canonical" href="{url}">' if index_ok else "",
+        '<meta name="theme-color" content="#899162">',
+        '<meta property="og:site_name" content="Delamina">', '<meta property="og:locale" content="en_GB">',
+        f'<meta property="og:type" content="{"restaurant.restaurant" if name in VENUE_OF else "website"}">',
+        f'<meta property="og:title" content="{_html.escape(title)}">', f'<meta property="og:description" content="{_html.escape(desc)}">',
+        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{img}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<script type="application/ld+json">{ld}</script>',
+    ]
+    if name == "404.html":
+        tags.insert(0, f'<base href="{BASE_PATH}">')
+    return page.replace("</head>", "\n".join(t for t in tags if t) + "\n</head>", 1)
+
+
+# Old addresses on the current site, pointed at their new pages
+REDIRECTS = {
+    "delamina-in-marylebone": "marylebone.html", "delamina-east": "east.html", "delamina-townhouse": "townhouse.html",
+    "private-dining": "private-dining.html", "christmas": "christmas.html", "gift-cards": "gift-cards.html",
+    "brunch-landing-page": "brunch.html", "brunch": "brunch.html", "join-us": "our-story.html#join",
+    "privacy-policy": "privacy.html", "my-tel-aviv-table-book": "gift-cards.html#book",
+}
+
+
+def write_extras(here, names):
+    today = __import__("datetime").date.today().isoformat()
+    urls = "".join(f"<url><loc>{_abs(n)}</loc><lastmod>{today}</lastmod></url>\n" for n in names if n not in NOINDEX)
+    open(os.path.join(here, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    open(os.path.join(here, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"\nSitemap: {SITE_URL}/sitemap.xml\n" if LIVE else ""))
+    for old, new in REDIRECTS.items():
+        os.makedirs(os.path.join(here, old), exist_ok=True)
+        open(os.path.join(here, old, "index.html"), "w").write(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delamina</title><link rel="canonical" href="{_abs(new.split("#")[0])}">'
+            f'<meta http-equiv="refresh" content="0; url=../{new}"><script>location.replace("../{new}")</script></head>'
+            f'<body><p><a href="../{new}">This page has moved.</a></p></body></html>\n')
+    # Plain-text summary for AI assistants
+    L = ["# Delamina", "",
+         "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London, founded by husband and wife Limor and Amir. Limor Chen is co-founder and Executive Chef, and the author of the cookbook My Tel Aviv Table.", "",
+         "The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and roasting, herbs and spices, many vegetarian dishes, and plates made for sharing. Vegan, vegetarian, gluten-free and dairy-free dishes are marked on every menu.", "",
+         "## Restaurants", ""]
+    for k in ("mary", "east", "town"):
+        v = VENUES[k]
+        hrs = "; ".join(f"{d} {_plain(t)}" for d, t in v["hours"])
+        L += [f"### {v['name']} ({v['area']})",
+              f"- Address: {v['addr']}, {v['post']}", f"- Phone: {v['phone'][0]}", f"- Email: {EMAIL[k]}",
+              f"- Booking times: {hrs}. Open for two hours after the last booking.",
+              f"- Book a table: {BOOK[k]}", f"- Page: {_abs(v['slug'])}", f"- Menus with prices: {_abs(v['menu'])}", ""]
+    L += ["## Key facts", ""]
+    for _, group in FAQ_GROUPS:
+        L += [f"- {_plain(q)} {_plain(a)}" for q, a in group]
+    for k in ("pd", "xmas", "brunch"):
+        L += [f"- {_plain(q)} {_plain(a)}" for q, a in FAQS[k]]
+    L += ["", "## Pages", ""] + [f"- [{META[n][0].split(' | ')[0]}]({_abs(n)}): {META[n][1]}" for n in names if n in META and n not in NOINDEX] + [""]
+    open(os.path.join(here, "llms.txt"), "w").write("\n".join(L))
+
+
 pages = {
     "index.html": home, "marylebone.html": marylebone, "east.html": east, "townhouse.html": townhouse,
     "private-dining.html": pd, "our-story.html": story, "whats-on.html": won, "gift-cards.html": gifts, "privacy.html": privacy,
-    "restaurants.html": restaurants, "christmas.html": xmas, "brunch.html": brunch, "pour-and-plate.html": pour, "menus.html": menus_hub, "menu-marylebone.html": menu_marylebone, "menu-east.html": menu_east, "menu-townhouse.html": menu_townhouse,
+    "restaurants.html": restaurants, "christmas.html": xmas, "brunch.html": brunch, "pour-and-plate.html": pour, "menus.html": menus_hub, "menu-marylebone.html": menu_marylebone, "menu-east.html": menu_east, "menu-townhouse.html": menu_townhouse, "faq.html": faq_page, "404.html": notfound,
 }
 here = os.path.dirname(os.path.abspath(__file__))
 for name, html in pages.items():
+    html = finish(name, html)
     with open(os.path.join(here, name), "w") as f:
         f.write(html)
     print("wrote", name, len(html))
+write_extras(here, [n for n in pages if n != "404.html"])

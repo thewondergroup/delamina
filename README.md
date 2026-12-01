@@ -27,3 +27,15 @@ Static site, no build step needed to deploy. Upload the folder to a GitHub repo 
 6. **Logo** — `images/delamina-logo.svg` is traced from the logo on their menu PDFs (no vector file was available). Swap in the designer's original vector when you have it; it is inlined by `build.py`.
 
 Fonts (Inconsolata, Open Sans) load from Google Fonts. Brand colours are in `:root` at the top of `style.css`.
+
+## Search and AI search
+
+All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH"):
+
+- Titles and descriptions for every page (`META`)
+- Structured data: Organization, Restaurant (address, phone, hours, booking link) on the homepage and restaurant pages, Menu with prices on the menu pages, FAQPage wherever there is an FAQ, breadcrumbs
+- FAQs: `faq.html` plus FAQ blocks on the restaurant, private dining, Christmas and brunch pages (`FAQS`, `FAQ_GROUPS`)
+- `sitemap.xml`, `robots.txt`, `llms.txt` (plain-text summary for AI assistants), `404.html`
+- Redirect pages from the current site's addresses (`REDIRECTS`), e.g. `/delamina-east/` to `east.html`
+
+**At launch:** set `LIVE = True` and `BASE_PATH = "/"` in `build.py` and rebuild. Until then every page is `noindex` so this preview does not compete with the current site in Google. Then submit `sitemap.xml` in Google Search Console, and make sure the opening hours match each Google Business Profile.
