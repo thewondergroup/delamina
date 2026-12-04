@@ -118,7 +118,7 @@
       var hrs = JSON.parse(el.getAttribute('data-today'));
       var day = new Date().toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Europe/London' });
       var i = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(day);
-      if (i > -1 && hrs[i]) el.textContent = hrs[i];
+      if (i > -1 && hrs[i]) el.textContent = (el.getAttribute('data-today-prefix') || '') + hrs[i];
     } catch (err) {}
   });
 
@@ -186,6 +186,106 @@
     document.querySelectorAll('#brochure, #enquire, .site-footer').forEach(function (el) { broIO.observe(el); });
     window.addEventListener('scroll', broSync, { passive: true });
   }
+
+  // Book a table: choose a restaurant
+  document.querySelectorAll('.hdr-book').forEach(function (hb) {
+    var b = hb.querySelector('button'), m = hb.querySelector('.book-menu');
+    var setBook = function (open) { m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    b.addEventListener('click', function (e) { e.stopPropagation(); setBook(m.hidden); });
+    document.addEventListener('click', function (e) { if (!hb.contains(e.target)) setBook(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setBook(false); });
+  });
+
+  // Newsletter pop-up: appears after a scroll, stays until closed, remembers being closed
+  var nl = document.querySelector('.nl-pop');
+  if (nl && !document.querySelector('.bro-float')) {
+    var nlSeen = false;
+    try { nlSeen = !!localStorage.getItem('delamina-nl'); } catch (err) {}
+    var nlClose = function () {
+      nl.classList.remove('show');
+      setTimeout(function () { nl.hidden = true; }, 400);
+      try { localStorage.setItem('delamina-nl', '1'); } catch (err) {}
+    };
+    nl.querySelector('.nl-x').addEventListener('click', nlClose);
+    nl.querySelector('a').addEventListener('click', nlClose);
+    if (!nlSeen) {
+      var nlShow = function () {
+        if (window.scrollY < 500) return;
+        window.removeEventListener('scroll', nlShow);
+        nl.hidden = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { nl.classList.add('show'); }); });
+      };
+      window.addEventListener('scroll', nlShow, { passive: true });
+    }
+  }
+
+  // Menus: pick a restaurant, then a menu, and show that restaurant's real menu (pulled from its menu page)
+  document.querySelectorAll('[data-mpick]').forEach(function (root) {
+    var live = root.querySelector('.mlive'), more = root.querySelector('.mlive-more');
+    var fixed = root.getAttribute('data-fixed') || '';
+    var openLink = root.querySelector('[data-mpick-open]'), bookLink = root.querySelector('[data-mpick-book]');
+    var pages = {}, venue = 'mary', pane = fixed || 'a-la-carte', run = 0, started = false;
+    var getPage = function (url) {
+      if (!pages[url]) {
+        pages[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error('menu'); return r.text(); })
+          .then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+      }
+      return pages[url];
+    };
+    var show = function () {
+      var vb = root.querySelector('.mpick-v[data-venue="' + venue + '"]');
+      var url = vb.getAttribute('data-page'), mine = ++run;
+      openLink.href = url + '#' + pane;
+      bookLink.href = vb.getAttribute('data-book');
+      live.classList.add('loading');
+      getPage(url).then(function (doc) {
+        if (mine !== run) return;
+        var src = doc.getElementById(pane);
+        if (!src) throw new Error('pane');
+        live.innerHTML = src.innerHTML;
+        live.classList.remove('loading', 'clamp');
+        var tall = !fixed && live.scrollHeight > 820;
+        live.classList.toggle('clamp', tall);
+        if (more) { more.hidden = !tall; more.querySelector('button').textContent = 'Show the whole menu'; }
+      }).catch(function () { if (mine === run) live.classList.remove('loading'); });
+    };
+    root.querySelectorAll('.mpick-v').forEach(function (b) {
+      b.addEventListener('click', function () {
+        venue = b.getAttribute('data-venue');
+        root.querySelectorAll('.mpick-v').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (!fixed) {
+          var mine = null;
+          root.querySelectorAll('.mpick-menus').forEach(function (g) {
+            g.hidden = g.getAttribute('data-for') !== venue;
+            if (!g.hidden) mine = g;
+          });
+          var same = mine.querySelector('[data-pane="' + pane + '"]') || mine.querySelector('.mpick-m');
+          pane = same.getAttribute('data-pane');
+          mine.querySelectorAll('.mpick-m').forEach(function (x) { x.setAttribute('aria-pressed', x === same ? 'true' : 'false'); });
+        }
+        show();
+      });
+    });
+    root.querySelectorAll('.mpick-m').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pane = b.getAttribute('data-pane');
+        b.parentNode.querySelectorAll('.mpick-m').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        show();
+      });
+    });
+    if (more) {
+      more.querySelector('button').addEventListener('click', function () {
+        var closed = live.classList.toggle('clamp');
+        this.textContent = closed ? 'Show the whole menu' : 'Show less';
+        if (closed) root.scrollIntoView({ block: 'start' });
+      });
+    }
+    var begin = function () { if (!started) { started = true; show(); } };
+    if ('IntersectionObserver' in window) {
+      var mio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { begin(); mio.disconnect(); } }, { rootMargin: '700px 0px' });
+      mio.observe(root);
+    } else { begin(); }
+  });
 
   // Forms: placeholder handler until a form endpoint is wired up
   document.querySelectorAll('form[data-demo]').forEach(function (f) {

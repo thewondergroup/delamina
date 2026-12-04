@@ -12,6 +12,8 @@ Static site, no build step needed to deploy. Upload the folder to a GitHub repo 
 - `brunch.html` — weekend brunch at Marylebone and EAST: times, dishes, booking
 - `pour-and-plate.html` — the wine dinner series (next date still to be added)
 - `restaurants.html` — the three restaurants
+- `cookbook.html` — My Tel Aviv Table
+- `faq.html` — all FAQs
 - `gift-cards.html` — Toast gift card links + cookbook
 - `menus.html`, `menu-marylebone.html`, `menu-east.html`, `menu-townhouse.html` — full menus with prices
 - `privacy.html` — stub; paste the current policy in
@@ -39,3 +41,11 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Redirect pages from the current site's addresses (`REDIRECTS`), e.g. `/delamina-east/` to `east.html`
 
 **At launch:** set `LIVE = True` and `BASE_PATH = "/"` in `build.py` and rebuild. Until then every page is `noindex` so this preview does not compete with the current site in Google. Then submit `sitemap.xml` in Google Search Console, and make sure the opening hours match each Google Business Profile.
+
+## Changes from the 1 December review with the owners
+
+- Book a table in the header opens a chooser for the three restaurants (restaurant pages go straight to their own booking page)
+- Newsletter pop-up bottom right, shown after a scroll, stays until closed (`.nl-pop`)
+- Menus on the homepage and the Christmas page are picked by restaurant and pulled live from that restaurant's menu page (`menu_picker()` in `build.py`, script in `js/main.js`)
+- Marylebone is shown as "Delamina" with "in Marylebone" small underneath; headings never end in a full stop (both applied in `finish()`)
+- To give a seasonal page its own tab in the main menu, set `SEASONAL_TAB` in `build.py`
