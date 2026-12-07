@@ -898,9 +898,9 @@ video.hero-img{background:var(--sand)}
 .nl-eyebrow{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:.9}
 .nl-title{display:block;margin-top:8px;font-family:var(--mono);font-size:26px;font-weight:300;letter-spacing:.05em;line-height:1.1;text-transform:uppercase}
 .nl-body p{margin-top:10px;font-size:15px;line-height:1.5}
-.nl-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;margin-top:18px;padding:0 18px;background:var(--offwhite);color:var(--charcoal);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:background .25s,color .25s}
-.nl-btn b{font-weight:400;transition:transform .25s}
-.nl-btn:hover{background:var(--charcoal);color:var(--offwhite)}
+.nl-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;margin-top:20px;padding:0 22px;background:var(--charcoal);color:var(--offwhite);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;box-shadow:0 8px 20px rgba(33,37,41,.28);transition:background .25s,color .25s}
+.nl-btn b{font-size:18px;font-weight:400;transition:transform .25s}
+.nl-btn:hover{background:var(--offwhite);color:var(--charcoal)}
 .nl-btn:hover b{transform:translateX(4px)}
 .nl-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:0;background:rgba(33,37,41,.55);backdrop-filter:blur(6px);cursor:pointer;transition:background .25s}
 .nl-x:hover{background:var(--charcoal)}
@@ -914,7 +914,7 @@ video.hero-img{background:var(--sand)}
   .nl-eyebrow{display:none}
   .nl-title{margin-top:0;font-size:18px}
   .nl-body p{margin-top:5px;font-size:13px;line-height:1.4}
-  .nl-btn{width:auto;min-height:36px;margin-top:10px;padding:0 14px;font-size:11px}
+  .nl-btn{width:100%;min-height:42px;margin-top:10px;padding:0 16px;font-size:12px;letter-spacing:1.5px}
   .nl-x{top:6px;right:6px;width:30px;height:30px;background:transparent;backdrop-filter:none}
 }
 
