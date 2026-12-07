@@ -49,3 +49,11 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Menus on the homepage and the Christmas page are picked by restaurant and pulled live from that restaurant's menu page (`menu_picker()` in `build.py`, script in `js/main.js`)
 - Marylebone is shown as "Delamina" with "in Marylebone" small underneath; headings never end in a full stop (both applied in `finish()`)
 - To give a seasonal page its own tab in the main menu, set `SEASONAL_TAB` in `build.py`
+
+## Images and AI files (7 December)
+
+- Every photo is served as WebP at several sizes. After adding or replacing a photo in `images/`, run `python3 tools/make_webp.py`, then `python3 build.py`. The build swaps the tags over automatically (`_img()` in `build.py`).
+- `llms.txt` is the short summary for AI assistants; `llms-full.txt` has every menu and FAQ in plain text. Both are rebuilt from `data/menus.json` and the FAQs on every build.
+- `robots.txt` lists the AI search crawlers as welcome.
+- Structured data now also covers: a "book a table" action per restaurant, every menu (not only à la carte), the cookbook, and Limor Chen as founder.
+- Still to add at launch: each restaurant's map coordinates (copy from its Google Business Profile into `restaurant_ld()`).

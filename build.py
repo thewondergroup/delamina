@@ -107,13 +107,14 @@ MEGA = {
 
 def head(title, desc, body_class=""):
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="{IMG['logo']}">
+<link rel="apple-touch-icon" href="{IMG['logo']}">
 <link rel="preload" href="fonts/inconsolata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -171,7 +172,8 @@ FOOTER = f"""<footer class="site-footer" id="contact">
     <div class="foot-grid">
       <div class="col">
         <p style="max-width:300px">Seasonal dishes inspired by our Eastern Mediterranean home cooking. Family run, three London restaurants.</p>
-        <div class="foot-links" style="margin-top:10px"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="faq.html">FAQs</a><a href="our-story.html#join">Join the team</a><a href="{NEWSLETTER}" target="_blank" rel="noopener">Newsletter</a></div>
+        <div class="foot-links" style="margin-top:10px"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{NEWSLETTER}" target="_blank" rel="noopener">Newsletter</a></div>
+        <nav class="foot-nav" aria-label="Footer"><a href="restaurants.html">Restaurants</a><a href="menus.html">Menus</a><a href="private-dining.html">Private dining</a><a href="whats-on.html">What's on</a><a href="christmas.html">Christmas</a><a href="brunch.html">Brunch</a><a href="pour-and-plate.html">Pour &amp; Plate</a><a href="our-story.html">Our story</a><a href="cookbook.html">Cookbook</a><a href="gift-cards.html">Gift cards</a><a href="faq.html">FAQs</a><a href="our-story.html#join">Join the team</a></nav>
       </div>
       <div class="col">
         <h4>Marylebone</h4>
@@ -236,9 +238,18 @@ def venue_card(key, area, name, blurb, addr, hrs, img, page):
 
 # ---------------------------------------------------------------- HOME (v3)
 # Flow: hero -> what's on -> menus -> founders -> private dining -> restaurants
+def _alt(t):
+    """Plain text for an image description."""
+    import re as _r, html as _h
+    t = _h.unescape(_r.sub(r"<[^>]+>", "", t))
+    if t.lower().endswith("delamina"):
+        t = _r.sub(r"\s*(at)?\s*Delamina\s*$", "", t)
+    return _h.escape(t, quote=True)
+
+
 def wcard(cls, href, img, when, title, text, cta, pos="center"):
     return f"""<a class="wcard {cls}" href="{href}">
-      <img src="{img}" alt="" loading="lazy" style="object-position:{pos}">
+      <img src="{img}" alt="{_alt(title)} at Delamina" loading="lazy" style="object-position:{pos}">
       <div class="wcard-text">
         <span class="wcard-when">{when}</span>
         <h3>{title}</h3>
@@ -335,7 +346,7 @@ home += f"""
   </video>
   <div class="hx-shade"></div>
   <div class="hx-center">
-    <h1 class="hx-logo"><span class="sr-only">Delamina</span>{LOGO}</h1>
+    <h1 class="hx-logo"><span class="sr-only">Delamina: Eastern Mediterranean restaurants in London</span>{LOGO}</h1>
     <p class="hx-tag">Seasonal dishes inspired by our Eastern Mediterranean home cooking</p>
     <p class="hx-sub">Three sister restaurants from Limor &amp; Amir's family kitchen, each with a character of its own</p>
   </div>
@@ -403,7 +414,7 @@ home += f"""
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Our restaurants</span><h2>Find your Delamina</h2></div>
-      <p>Three sister restaurants. The cooking style is shared; the menu, the room and the mood are each restaurant's own.</p>
+      <p>Eastern Mediterranean restaurants in Marylebone, Shoreditch and Covent Garden, open every day. Three sister restaurants: the cooking style is shared; the menu, the room and the mood are each restaurant's own.</p>
     </div>
     <div class="find-grid">
       {find_card('mary','Marylebone','Delamina in Marylebone',IMG['mary_exterior'],'56–58 Marylebone Lane, London W1U 2NX','Mon–Fri 12–3.30pm &amp; 5–9.30pm<br>Sat &amp; Sun brunch from 10.30am, dinner from 5pm',('020 3026 6810','+442030266810'),'marylebone.html')}
@@ -567,7 +578,7 @@ def venue_page(key):
     for l, hsh in v["menus"]:
         im = MENU_IMG[hsh]
         im = IMG[im[key] if isinstance(im, dict) else im]
-        mcards += f'<a class="mcx" href="{v["menu"]}#{hsh}"><img src="{im}" alt="" loading="lazy"><span>{l}<b aria-hidden="true">&rarr;</b></span></a>'
+        mcards += f'<a class="mcx" href="{v["menu"]}#{hsh}"><img src="{im}" alt="{l} menu at {v["name"]}" loading="lazy" data-sizes="(max-width: 860px) 50vw, 20vw"><span>{l}<b aria-hidden="true">&rarr;</b></span></a>'
     bank = " Brunch is also served on bank holidays." if key in ("mary", "east") else ""
     hours_rows = "".join(f'<div class="hr-row"><span>{d}</span><span>{t}</span></div>' for d, t in v["hours"])
     today = _json.dumps(v["today"]).replace('"', "&quot;")
@@ -680,7 +691,7 @@ def rpanel(key):
     img = IMG[{"mary": "mary_exterior", "east": "east_2", "town": "drawing"}[key]]
     today = _json.dumps(v["today"]).replace('"', "&quot;")
     return f"""<article class="rpanel">
-      <img src="{img}" alt="{v["name"]}" loading="lazy">
+      <img src="{img}" alt="{v["name"]}" loading="lazy" data-sizes="(max-width: 960px) 100vw, 60vw">
       <video muted loop playsinline preload="none" data-hover="video/{v["video"]}-mobile.mp4" aria-hidden="true"></video>
       <div class="rpanel-body">
         <span class="rpanel-area">{v["area"]}</span>
@@ -1025,7 +1036,7 @@ story += FOOTER
 def wo_card(cls, href, img, when, title, text, cta, pos="center", id_=""):
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     return f"""<a class="wcard {cls}"{f' id="{id_}"' if id_ else ''} href="{href}"{ext}>
-      <img src="{img}" alt="" loading="lazy" style="object-position:{pos}">
+      <img src="{img}" alt="{_alt(title)} at Delamina" loading="lazy" style="object-position:{pos}"{' data-sizes="100vw"' if "feature" in cls else ""}>
       <div class="wcard-text">
         <span class="wcard-when">{when}</span>
         <h3>{title}</h3>
@@ -1532,12 +1543,26 @@ HOURS_LD = {
     "east": [(_WK, "12:00", "23:30"), (["Saturday"], "11:00", "23:30"), (["Sunday"], "11:00", "22:30")],
     "town": [(_WK + ["Saturday"], "12:00", "23:30"), (["Sunday"], "12:00", "18:00")],
 }
+LIMOR_LD = {
+    "@type": "Person", "@id": SITE_URL + "/our-story.html#limor-chen", "name": "Limor Chen", "jobTitle": "Co-founder and Executive Chef",
+    "worksFor": {"@id": SITE_URL + "/#org"}, "url": SITE_URL + "/our-story.html",
+    "description": "Co-founder and Executive Chef of Delamina, and author of the cookbook My Tel Aviv Table. Self-taught, she is the driving force behind the menus at all three restaurants.",
+}
 ORG_LD = {
     "@type": "Organization", "@id": SITE_URL + "/#org", "name": "Delamina", "alternateName": "Delamina Kitchen", "url": SITE_URL + "/",
     "logo": SITE_URL + "/images/delamina-logo.svg", "sameAs": [INSTAGRAM],
-    "description": "Family-run group of three Eastern Mediterranean restaurants in London, founded by husband and wife Limor and Amir.",
-    "founder": {"@type": "Person", "name": "Limor Chen", "jobTitle": "Co-founder and Executive Chef"},
+    "description": "Family-run group of three Eastern Mediterranean restaurants in London (Marylebone, Shoreditch and Covent Garden), founded by husband and wife Limor and Amir.",
+    "founder": [{"@id": SITE_URL + "/our-story.html#limor-chen", "@type": "Person", "name": "Limor Chen"}, {"@type": "Person", "name": "Amir"}],
+    "foundingLocation": {"@type": "Place", "name": "London, United Kingdom"},
+    "areaServed": {"@type": "City", "name": "London"},
+    "subOrganization": [{"@id": SITE_URL + "/" + p + "#restaurant"} for p in ("marylebone.html", "east.html", "townhouse.html")],
 }
+_FEATURES = {
+    "mary": ["Weekend brunch", "Private dining room", "Exclusive hire", "Vegetarian options", "Vegan options", "Gluten-free options"],
+    "east": ["Weekend brunch", "Private dining rooms", "Exclusive hire", "Vegetarian options", "Vegan options", "Gluten-free options"],
+    "town": ["Pre-theatre menu", "Private dining rooms", "Exclusive hire", "Cocktail bar", "Vegetarian options", "Vegan options", "Gluten-free options"],
+}
+_AREA = {"mary": "Marylebone", "east": "Shoreditch", "town": "Covent Garden"}
 
 
 def restaurant_ld(key):
@@ -1550,7 +1575,13 @@ def restaurant_ld(key):
         "hasMap": "https://www.google.com/maps/search/?api=1&query=" + v["mapq"],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for d, o, c in HOURS_LD[key]],
         "acceptsReservations": BOOK[key], "menu": _abs(v["menu"]), "hasMenu": _abs(v["menu"]) + "#menu",
-        "parentOrganization": {"@id": SITE_URL + "/#org"}, "sameAs": [INSTAGRAM],
+        "parentOrganization": {"@id": SITE_URL + "/#org"}, "sameAs": [INSTAGRAM], "currenciesAccepted": "GBP",
+        "containedInPlace": {"@type": "Place", "name": _AREA[key] + ", London"},
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in _FEATURES[key]],
+        "potentialAction": {"@type": "ReserveAction", "name": "Book a table",
+                            "target": {"@type": "EntryPoint", "urlTemplate": BOOK[key], "inLanguage": "en-GB",
+                                       "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]},
+                            "result": {"@type": "FoodEstablishmentReservation", "name": "Table reservation at " + v["name"]}},
         "description": _plain(v["desc"]) if v.get("desc") else _plain(v["tag"]),
     }
 
@@ -1558,25 +1589,67 @@ def restaurant_ld(key):
 _DIET = {"V": "https://schema.org/VegetarianDiet", "VG": "https://schema.org/VeganDiet", "GF": "https://schema.org/GlutenFreeDiet"}
 
 
-def menu_ld(key):
-    v = VENUES[key]
+def _item_ld(it):
+    name = _plain(it.get("name") or it["text"])
+    item = {"@type": "MenuItem", "name": name}
+    if it.get("name") and it.get("text"):
+        item["description"] = _plain(it["text"])
+    price = str(it.get("price", "")).strip()
+    if _re.fullmatch(r"\d+(\.\d+)?", price):
+        item["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "GBP"}
+    diets = [_DIET[t] for t in it.get("tags", []) if t in _DIET]
+    if diets:
+        item["suitableForDiet"] = diets
+    return item
+
+
+def _list_menu_ld(v, sections, label, frag):
+    secs = [{"@type": "MenuSection", "name": _plain(sec["title"]), "hasMenuItem": [_item_ld(it) for it in sec.get("items", [])]} for sec in sections]
+    return {"@type": "Menu", "@id": _abs(v["menu"]) + "#" + frag, "name": f'{v["name"]} {label}', "url": _abs(v["menu"]) + "#" + frag, "inLanguage": "en-GB", "hasMenuSection": secs}
+
+
+def _set_menu_ld(v, sets, label, frag):
     secs = []
-    for sec in MENUS[v["data"]]["alc"]:
-        items = []
-        for it in sec.get("items", []):
-            name = _plain(it.get("name") or it["text"])
-            item = {"@type": "MenuItem", "name": name}
-            if it.get("name") and it.get("text"):
-                item["description"] = _plain(it["text"])
-            price = str(it.get("price", "")).strip()
-            if _re.fullmatch(r"\d+(\.\d+)?", price):
-                item["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "GBP"}
-            diets = [_DIET[t] for t in it.get("tags", []) if t in _DIET]
-            if diets:
-                item["suitableForDiet"] = diets
-            items.append(item)
-        secs.append({"@type": "MenuSection", "name": _plain(sec["title"]), "hasMenuItem": items})
-    return {"@type": "Menu", "@id": _abs(v["menu"]) + "#menu", "name": v["name"] + " à la carte menu", "url": _abs(v["menu"]), "inLanguage": "en-GB", "hasMenuSection": secs}
+    for st in sets:
+        sec = {"@type": "MenuSection", "name": _plain(st["title"]),
+               "hasMenuItem": [{"@type": "MenuItem", "name": _plain(b["text"])} for b in st.get("blocks", []) if b.get("k") == "item" and b.get("text")]}
+        price = _re.search(r"\d+(\.\d+)?", str(st.get("price", "")))
+        if price:
+            sec["offers"] = {"@type": "Offer", "price": price.group(0), "priceCurrency": "GBP", "description": "Price per guest"}
+        secs.append(sec)
+    return {"@type": "Menu", "@id": _abs(v["menu"]) + "#" + frag, "name": f'{v["name"]} {label}', "url": _abs(v["menu"]) + "#" + frag, "inLanguage": "en-GB", "hasMenuSection": secs}
+
+
+def menu_ld(key):
+    """All of one restaurant's menus (except the wine list) for search engines and AI assistants."""
+    v = VENUES[key]
+    M = MENUS[v["data"]]
+    out = [_list_menu_ld(v, M["alc"], "à la carte menu", "menu")]
+    if "brunch" in M:
+        out.append(_list_menu_ld(v, M["brunch"], "brunch menu", "brunch"))
+    if "weekend" in M:
+        out.append(_list_menu_ld(v, M["weekend"], "weekend brunch menu", "weekend"))
+    if "pretheatre" in M:
+        out.append(_set_menu_ld(v, M["pretheatre"], "pre-theatre menu", "pre-theatre"))
+    out.append(_set_menu_ld(v, M["sharing"], "sharing menus", "sharing"))
+    out.append(_set_menu_ld(v, M["xmas"], "Christmas Feast menu", "christmas"))
+    return out
+
+
+BOOK_LD = {
+    "@type": "Book", "@id": SITE_URL + "/cookbook.html#book", "name": "My Tel Aviv Table", "url": SITE_URL + "/cookbook.html",
+    "author": {"@id": SITE_URL + "/our-story.html#limor-chen", "@type": "Person", "name": "Limor Chen"},
+    "isbn": "9781848994171", "bookFormat": "https://schema.org/Hardcover", "inLanguage": "en", "genre": "Cookbook",
+    "about": ["Eastern Mediterranean cooking", "Tel Aviv food", "Delamina restaurants"],
+    "award": "Publishers Weekly Top 10 Food & Cookery Pick for 2023",
+    "description": "The debut cookbook from Limor Chen, co-founder and Executive Chef of Delamina, with recipes for all tastes, occasions and cooking abilities, brought to life by her family stories.",
+    "image": SITE_URL + "/images/cauliflower.jpg",
+    "review": {"@type": "Review", "author": {"@type": "Person", "name": "Claudia Roden"}, "reviewBody": "Limor’s beautiful book bursts with exciting combinations and enticing flavours"},
+    "offers": [{"@type": "Offer", "url": u, "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": n}} for n, u in (
+        ("Waterstones", "https://www.waterstones.com/book/my-tel-aviv-table/limor-chen/9781848994171"),
+        ("Barnes & Noble", "https://www.barnesandnoble.com/w/my-tel-aviv-table-limor-chen/1143276315?ean=9781848994171"),
+        ("Amazon", "https://www.amazon.co.uk/My-Tel-Aviv-Table-sun-soaked/dp/1848994176"))],
+}
 
 
 # ---- FAQs. Every answer here is taken from the menus, the booking pages or the current Delamina site.
@@ -1584,6 +1657,7 @@ _ML = '<a href="menus.html">menus</a>'
 FAQS = {
     "mary": [
         ("Where is Delamina in Marylebone?", "Delamina in Marylebone is at 56–58 Marylebone Lane, London W1U 2NX, a step off Marylebone High Street. The nearest station is Bond Street (Elizabeth, Central and Jubilee lines)."),
+        ("Is Delamina in Marylebone near Oxford Street?", "Yes. Marylebone Lane runs north from Oxford Street, so the restaurant is a few minutes' walk from Bond Street station, Selfridges and Wigmore Hall."),
         ("What are the opening times at Delamina in Marylebone?", "Booking times are Monday to Friday 12–3.30pm and 5–9.30pm, Saturday 10.30am–3.15pm and 5–9.30pm, and Sunday 10.30am–3.15pm and 5–9pm. The restaurant stays open for two hours after the last booking."),
         ("Does Delamina in Marylebone serve brunch?", 'Yes. <a href="brunch.html">Brunch</a> is served on Saturdays, Sundays and bank holidays from 10.30am to 3.15pm, with shakshuka, mazetim and the all-day Delamina classics.'),
         ("How do I book a table at Delamina in Marylebone?", f'Book online through the <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone booking page</a>, or call 020 3026 6810.'),
@@ -1592,6 +1666,7 @@ FAQS = {
     ],
     "east": [
         ("Where is Delamina EAST?", "Delamina EAST is at 151–153 Commercial Street, London E1 6BJ, between Spitalfields and Shoreditch High Street. Shoreditch High Street (Overground) and Liverpool Street stations are both a short walk."),
+        ("Is Delamina EAST near Spitalfields Market?", "Yes. Old Spitalfields Market is a couple of minutes' walk along Commercial Street, with Brick Lane and Liverpool Street station close by."),
         ("What are the opening times at Delamina EAST?", "Booking times are Monday to Friday 12–9.30pm, Saturday 11am–9.30pm and Sunday 11am–8.30pm. The restaurant stays open for two hours after the last booking."),
         ("Does Delamina EAST serve brunch?", 'Yes. <a href="brunch.html">Weekend brunch</a> specials are served on Saturdays, Sundays and bank holidays from 11am until 3.30pm, alongside the full menu.'),
         ("How do I book a table at Delamina EAST?", f'Book online through the <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST booking page</a>, or call 020 7078 0770.'),
@@ -1600,6 +1675,7 @@ FAQS = {
     ],
     "town": [
         ("Where is Delamina Townhouse?", "Delamina Townhouse is at 13–15 Tavistock Street, London WC2E 7PS, in a Georgian townhouse in Covent Garden's theatre district. The nearest station is Covent Garden (Piccadilly line)."),
+        ("Is Delamina Townhouse near the Royal Opera House?", "Yes. Tavistock Street is moments from the Royal Opera House and the Covent Garden Piazza, and a short walk from the theatres around the Strand, Drury Lane and Aldwych."),
         ("What are the opening times at Delamina Townhouse?", "Booking times are Monday to Saturday 12–9.30pm and Sunday 12–4pm. The restaurant stays open for two hours after the last booking."),
         ("Is there a pre-theatre menu at Delamina Townhouse?", 'Yes. The <a href="menu-townhouse.html#pre-theatre">pre-theatre menu</a> is £27.5 per person: kubaneh to share, then a starter and a main.'),
         ("How do I book a table at Delamina Townhouse?", f'Book online through the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse booking page</a>, or call 020 4586 5555.'),
@@ -1609,6 +1685,9 @@ FAQS = {
     "pd": [
         ("How many guests can Delamina host for a private event?", "From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. The Drawing Room and the Arts Room at the Townhouse hold up to 50 each, and the Garden Room at EAST holds up to 30."),
         ("Which Delamina restaurants have private dining rooms?", "All three: Delamina in Marylebone (Marylebone Lane, W1), Delamina EAST (Commercial Street, Shoreditch, E1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively."),
+        ("Is there a private dining room in Marylebone?", 'Yes. At Delamina in Marylebone the Family Room downstairs seats 25 to 35 guests, and both floors can be hired exclusively for up to 75 seated or 120 standing. See <a href="#marylebone">private dining in Marylebone</a>.'),
+        ("Is there a private dining room in Shoreditch?", 'Yes. Delamina EAST on Commercial Street has three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. See <a href="#shoreditch">private dining in Shoreditch</a>.'),
+        ("Is there a private dining room in Covent Garden?", 'Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 50 each. See <a href="#covent-garden">private dining in Covent Garden</a>.'),
         ("What do private dining menus cost?", 'Events are served from set sharing menus priced per guest. The sample menus and current pricing are in the <a href="#brochure">private dining brochure</a>.'),
         ("Can you cater for vegetarian, vegan and gluten-free guests?", "Yes. Vegetarian, vegan and gluten-free guests are covered as standard on the sharing menus. Tell the team about any allergies when you enquire."),
         ("How do I enquire about private dining?", 'Use the <a href="#enquire">enquiry form</a> on this page, or call the restaurant directly. The <a href="#brochure">private dining brochure</a> has the sample menus, pricing and floor plans.'),
@@ -1633,6 +1712,7 @@ FAQS = {
 FAQ_GROUPS = [
     ("Visiting", [
         ("Where are the Delamina restaurants?", 'There are three, all in London: <a href="marylebone.html">Delamina in Marylebone</a> at 56–58 Marylebone Lane, W1U 2NX; <a href="east.html">Delamina EAST</a> at 151–153 Commercial Street, Shoreditch, E1 6BJ; and <a href="townhouse.html">Delamina Townhouse</a> at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.'),
+        ("Which Delamina is closest to me?", "Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland."),
         ("What kind of food does Delamina serve?", "Eastern Mediterranean food: seasonal dishes inspired by co-founder Limor Chen's home cooking. Expect charcoal grilling and roasting, plenty of herbs and spices, many vegetarian dishes, and plates made for sharing."),
         ("What are Delamina's opening times?", "Marylebone takes bookings Monday to Friday 12–3.30pm and 5–9.30pm, with brunch from 10.30am at weekends. EAST takes bookings from 12pm on weekdays and 11am at weekends, until 9.30pm (8.30pm on Sundays). The Townhouse takes bookings Monday to Saturday 12–9.30pm and Sunday 12–4pm. Each restaurant stays open for two hours after the last booking."),
         ("How do I book a table?", f'Book online for <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a>, <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
@@ -1729,6 +1809,49 @@ VENUE_OF = {"marylebone.html": "mary", "east.html": "east", "townhouse.html": "t
 MENU_OF = {"menu-marylebone.html": "mary", "menu-east.html": "east", "menu-townhouse.html": "town"}
 
 
+def _scan_webp():
+    """images/w/<name>-<width>.webp (made by tools/make_webp.py) -> {original path: (width, height, [widths])}"""
+    import glob
+    root = os.path.dirname(os.path.abspath(__file__))
+    found = {}
+    for f in glob.glob(os.path.join(root, "images", "w", "*.webp")):
+        stem, w = os.path.splitext(os.path.basename(f))[0].rsplit("-", 1)
+        found.setdefault(stem, []).append(int(w))
+    out = {}
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for stem, widths in found.items():
+        orig = "images/thumb/" + stem[6:] + ".jpg" if stem.startswith("thumb-") else "images/" + stem + ".jpg"
+        full = os.path.join(root, orig)
+        if not os.path.exists(full):
+            continue
+        size = Image.open(full).size if Image else (0, 0)
+        out[orig] = (size[0], size[1], stem, sorted(widths))
+    return out
+
+
+_WEBP = _scan_webp()
+
+
+def _img(m):
+    tag = m.group(0)
+    src = _re.search(r'src="(images/[^"]+\.jpg)"', tag)
+    if not src or src.group(1) not in _WEBP or "srcset=" in tag:
+        return tag
+    w, h, stem, widths = _WEBP[src.group(1)]
+    best = max([x for x in widths if x <= 1400] or widths[:1])
+    srcset = ", ".join(f"images/w/{stem}-{x}.webp {x}w" for x in widths)
+    hero = "hero-video" in tag or 'fetchpriority="high"' in tag
+    hint = _re.search(r' data-sizes="([^"]+)"', tag)
+    if hint:
+        tag = tag.replace(hint.group(0), "")
+    sizes = hint.group(1) if hint else "100vw" if hero else "(max-width: 960px) 100vw, 320px" if stem.startswith("thumb-") else "(max-width: 760px) 100vw, 50vw"
+    extra = f' srcset="{srcset}" sizes="{sizes}"' + (f' width="{w}" height="{h}"' if w and "width=" not in tag else "") + ("" if "decoding=" in tag else ' decoding="async"')
+    return tag.replace(src.group(0), f'src="images/w/{stem}-{best}.webp"{extra}', 1)
+
+
 def finish(name, page):
     """Last step for every page: FAQ block, search tags, social tags and structured data."""
     if name in FAQ_ON:
@@ -1746,6 +1869,17 @@ def finish(name, page):
     # House style: no full stop at the end of a heading; "in Marylebone" sits small under the name
     page = _re.sub(r"\.(\s*</h[1-3]>)", r"\1", page)
     page = _re.sub(r"(<h[1-3][^>]*>(?:\s*<a[^>]*>)?)Delamina in Marylebone", r'\1Delamina <small class="vn-in">in Marylebone</small>', page)
+    # Lighter images: WebP at several sizes, with dimensions so the page does not jump while loading
+    page = _re.sub(r"<img\b[^>]*>", _img, page)
+    preload = ""
+    pv = _re.search(r'<video class="hero-video"[^>]*>', page)
+    if pv:
+        d = _re.search(r'poster="([^"]+)"', pv.group(0))
+        mo = _re.search(r'data-poster-mobile="([^"]+)"', pv.group(0))
+        if d:
+            preload += f'<link rel="preload" as="image" href="{d.group(1)}" fetchpriority="high"{" media=\"(min-width: 761px)\"" if mo else ""}>\n'
+        if mo:
+            preload += f'<link rel="preload" as="image" href="{mo.group(1)}" fetchpriority="high" media="(max-width: 760px)">\n'
     url = _abs(name)
     img = SITE_URL + "/" + IMG[OG_IMG.get(name, "spread")]
     graph = [ORG_LD]
@@ -1755,7 +1889,11 @@ def finish(name, page):
     if name in VENUE_OF:
         graph.append(restaurant_ld(VENUE_OF[name]))
     if name in MENU_OF:
-        graph.append(menu_ld(MENU_OF[name]))
+        graph += menu_ld(MENU_OF[name])
+    if name in ("our-story.html", "cookbook.html"):
+        graph.append(LIMOR_LD)
+    if name == "cookbook.html":
+        graph.append(BOOK_LD)
     if name in FAQ_ON:
         graph.append(faq_ld(FAQS[FAQ_ON[name][0]]))
     if name == "faq.html":
@@ -1778,7 +1916,7 @@ def finish(name, page):
     ]
     if name == "404.html":
         tags.insert(0, f'<base href="{BASE_PATH}">')
-    return page.replace("</head>", "\n".join(t for t in tags if t) + "\n</head>", 1)
+    return page.replace("</head>", preload + "\n".join(t for t in tags if t) + "\n</head>", 1)
 
 
 # Old addresses on the current site, pointed at their new pages
@@ -1794,7 +1932,10 @@ def write_extras(here, names):
     today = __import__("datetime").date.today().isoformat()
     urls = "".join(f"<url><loc>{_abs(n)}</loc><lastmod>{today}</lastmod></url>\n" for n in names if n not in NOINDEX)
     open(os.path.join(here, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    open(os.path.join(here, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"\nSitemap: {SITE_URL}/sitemap.xml\n" if LIVE else ""))
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Amazonbot", "Bingbot"]
+    open(os.path.join(here, "robots.txt"), "w").write(
+        "User-agent: *\nAllow: /\n\n# AI search engines and assistants are welcome to read and cite this site\n"
+        + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n" + (f"\nSitemap: {SITE_URL}/sitemap.xml\n" if LIVE else ""))
     for old, new in REDIRECTS.items():
         os.makedirs(os.path.join(here, old), exist_ok=True)
         open(os.path.join(here, old, "index.html"), "w").write(
@@ -1823,7 +1964,50 @@ def write_extras(here, names):
     for k in ("pd", "xmas", "brunch"):
         L += [f"- {_plain(q)} {_plain(a)}" for q, a in FAQS[k]]
     L += ["", "## Pages", ""] + [f"- [{META[n][0].split(' | ')[0]}]({_abs(n)}): {META[n][1]}" for n in names if n in META and n not in NOINDEX] + [""]
+    L += ["## Optional", "", f"- [Full menus and FAQs in plain text]({SITE_URL}/llms-full.txt): every dish and price at each restaurant", ""]
     open(os.path.join(here, "llms.txt"), "w").write("\n".join(L))
+
+    def money(p):
+        p = str(p or "").strip()
+        return ("£" + p) if _re.fullmatch(r"\d+(\.\d+)?", p) else p
+
+    def list_md(sections):
+        out = []
+        for sec in sections:
+            out += ["", f"#### {_plain(sec['title'])}"]
+            for it in sec.get("items", []):
+                text = _plain((it.get("name") + ": " if it.get("name") else "") + it.get("text", ""))
+                tags = f" ({', '.join(it['tags'])})" if it.get("tags") else ""
+                out.append(f"- {text}{tags}" + (f" — {money(it['price'])}" if it.get("price") else ""))
+        return out
+
+    def sets_md(sets):
+        out = []
+        for st in sets:
+            out += ["", f"#### {_plain(st['title'])}" + (f" — {money(st['price'])} per guest" if st.get("price") else "")]
+            out += [f"- {_plain(b['text'])}" for b in st.get("blocks", []) if b.get("k") == "item" and b.get("text")]
+        return out
+
+    F = ["# Delamina: full menus and FAQs", "",
+         "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London: Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden. This file lists every menu with prices, and the answers to common questions.", "",
+         "These are sample menus. Dishes and prices change with the seasons and may differ slightly on the day. Tags: VG vegan, V vegetarian, GF gluten-free, DF dairy-free.", ""]
+    for k in ("mary", "east", "town"):
+        v = VENUES[k]
+        M = MENUS[v["data"]]
+        F += [f"## {v['name']}", "", f"{v['addr']}, {v['post']}. Phone {v['phone'][0]}. Book: {BOOK[k]}", "", "### À la carte"] + list_md(M["alc"])
+        if "brunch" in M:
+            F += ["", "### Brunch (Saturdays, Sundays and bank holidays)"] + list_md(M["brunch"])
+        if "weekend" in M:
+            F += ["", "### Weekend brunch (Saturdays, Sundays and bank holidays)"] + list_md(M["weekend"])
+        if "pretheatre" in M:
+            F += ["", "### Pre-theatre menu"] + sets_md(M["pretheatre"])
+        F += ["", "### Sharing menus (per guest)"] + sets_md(M["sharing"]) + ["", "### Christmas Feast (23 November to 24 December, groups of 8 or more)"] + sets_md(M["xmas"]) + [""]
+    F += ["## Questions and answers", ""]
+    for _, group in FAQ_GROUPS:
+        F += [f"**{_plain(q)}** {_plain(a)}" + "\n" for q, a in group]
+    for k in ("mary", "east", "town", "pd", "xmas", "brunch"):
+        F += [f"**{_plain(q)}** {_plain(a)}" + "\n" for q, a in FAQS[k]]
+    open(os.path.join(here, "llms-full.txt"), "w").write("\n".join(F))
 
 
 import hashlib as _hashlib

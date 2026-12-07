@@ -36,6 +36,7 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 ## Key facts
 
 - Where are the Delamina restaurants? There are three, all in London: Delamina in Marylebone at 56–58 Marylebone Lane, W1U 2NX; Delamina EAST at 151–153 Commercial Street, Shoreditch, E1 6BJ; and Delamina Townhouse at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.
+- Which Delamina is closest to me? Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland.
 - What kind of food does Delamina serve? Eastern Mediterranean food: seasonal dishes inspired by co-founder Limor Chen's home cooking. Expect charcoal grilling and roasting, plenty of herbs and spices, many vegetarian dishes, and plates made for sharing.
 - What are Delamina's opening times? Marylebone takes bookings Monday to Friday 12–3.30pm and 5–9.30pm, with brunch from 10.30am at weekends. EAST takes bookings from 12pm on weekdays and 11am at weekends, until 9.30pm (8.30pm on Sundays). The Townhouse takes bookings Monday to Saturday 12–9.30pm and Sunday 12–4pm. Each restaurant stays open for two hours after the last booking.
 - How do I book a table? Book online for Marylebone, EAST or the Townhouse, or call the restaurant.
@@ -55,6 +56,9 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 - Who owns Delamina? Delamina is family run by husband and wife Limor and Amir. It began as a residency at Shoreditch House. Read our story.
 - How many guests can Delamina host for a private event? From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. The Drawing Room and the Arts Room at the Townhouse hold up to 50 each, and the Garden Room at EAST holds up to 30.
 - Which Delamina restaurants have private dining rooms? All three: Delamina in Marylebone (Marylebone Lane, W1), Delamina EAST (Commercial Street, Shoreditch, E1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively.
+- Is there a private dining room in Marylebone? Yes. At Delamina in Marylebone the Family Room downstairs seats 25 to 35 guests, and both floors can be hired exclusively for up to 75 seated or 120 standing. See private dining in Marylebone.
+- Is there a private dining room in Shoreditch? Yes. Delamina EAST on Commercial Street has three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. See private dining in Shoreditch.
+- Is there a private dining room in Covent Garden? Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 50 each. See private dining in Covent Garden.
 - What do private dining menus cost? Events are served from set sharing menus priced per guest. The sample menus and current pricing are in the private dining brochure.
 - Can you cater for vegetarian, vegan and gluten-free guests? Yes. Vegetarian, vegan and gluten-free guests are covered as standard on the sharing menus. Tell the team about any allergies when you enquire.
 - How do I enquire about private dining? Use the enquiry form on this page, or call the restaurant directly. The private dining brochure has the sample menus, pricing and floor plans.
@@ -91,3 +95,7 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 - [Delamina Townhouse menu](https://www.delaminakitchen.co.uk/menu-townhouse.html): The Delamina Townhouse menus with prices: à la carte, the £27.5 pre-theatre menu, sharing menus, the Christmas Feast, cocktails and wine.
 - [FAQs](https://www.delaminakitchen.co.uk/faq.html): Answers to common questions about Delamina's three London restaurants: opening times, booking, dietary options, brunch, private dining and Christmas.
 - [My Tel Aviv Table](https://www.delaminakitchen.co.uk/cookbook.html): My Tel Aviv Table is the debut cookbook from Limor Chen, co-founder and Executive Chef of Delamina. Signed copies at the restaurants, and on sale online.
+
+## Optional
+
+- [Full menus and FAQs in plain text](https://www.delaminakitchen.co.uk/llms-full.txt): every dish and price at each restaurant
