@@ -1269,8 +1269,8 @@ cookbook += f"""
        ["Filled with the fragrant, vibrant and health-conscious cooking style that put the Delaminas on the London culinary map, this cookbook will take you on a journey through the cultural melting pot of cuisines that make up Tel Aviv.",
         "My Tel Aviv Table has recipes for all tastes, occasions and cooking abilities, brought to life by Limor’s family stories and experiences."],
        "Where to buy",
-       [("In the restaurants", "Copies signed by Limor"), ("Online", "Waterstones, Barnes &amp; Noble, Amazon"), ("Format", "Cloth-bound hardback")],
-       '<a class="btn btn-dark" href="https://www.waterstones.com/books/search/term/my+tel+aviv+table" target="_blank" rel="noopener">Waterstones</a><a class="btn" href="https://www.amazon.co.uk/s?k=My+Tel+Aviv+Table+Limor+Chen" target="_blank" rel="noopener">Amazon</a><a class="btn" href="https://www.barnesandnoble.com/s/my+tel+aviv+table" target="_blank" rel="noopener">Barnes &amp; Noble</a>')}
+       [("In the restaurants", "Copies signed by Limor"), ("UK", "Waterstones"), ("US", "Barnes &amp; Noble"), ("Format", "Cloth-bound hardback")],
+       '<a class="btn btn-dark" href="https://www.waterstones.com/book/my-tel-aviv-table/limor-chen/9781848994171" target="_blank" rel="noopener">Buy in the UK</a><a class="btn" href="https://www.barnesandnoble.com/w/my-tel-aviv-table-limor-chen/1143276315?ean=9781848994171" target="_blank" rel="noopener">Buy in the US</a><a class="btn" href="https://www.amazon.co.uk/My-Tel-Aviv-Table-sun-soaked/dp/1848994176" target="_blank" rel="noopener">Amazon</a>')}
 
 {duo(dimg(IMG['cauliflower'], "Charred cauliflower, a Delamina signature"), "Publishers Weekly Top 10 Food &amp; Cookery Pick for 2023", "Inside the book", [], "", "duo-olive",
      extra='''<ul class="book-list">
