@@ -610,15 +610,13 @@ def venue_page(key):
 </section>
 
 <section id="menus" class="vp-menu">
-  <div class="wrap vp-menu-grid">
-    {reel(*v["menu_reel"])}
-    <div class="vp-menu-body">
-      <span class="eyebrow">Menus</span>
-      <h2>On the menu at {short}</h2>
-      <div class="mcx-grid">{mcards}</div>
-      <p class="mnote">Sample menus. Dishes and prices change with the seasons.</p>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Menus</span><h2>On the menu at {short}</h2></div>
+      <p>Sample menus. Dishes and prices change with the seasons.</p>
     </div>
   </div>
+  <div class="mcx-row">{mcards}</div>
 </section>
 
 {reels(v["reels"])}

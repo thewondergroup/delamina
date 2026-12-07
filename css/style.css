@@ -947,3 +947,10 @@ video.hero-img{background:var(--sand)}
 .duo-olive .duo-quote{border-left-color:var(--charcoal)}
 
 .site-header .hdr-cta:hover,.site-header .hdr-cta[aria-expanded="true"]{background:var(--offwhite);border-color:var(--offwhite);color:var(--charcoal)}
+
+/* Restaurant pages: menus as a full-width row of picture links (no video) */
+.vp-menu{padding-bottom:clamp(56px,6vw,96px)}
+.mcx-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:0 4px}
+.mcx-row .mcx,.mcx-row .mcx:first-child{grid-column:auto;aspect-ratio:auto;height:clamp(320px,34vw,540px)}
+.mcx-row .mcx span{left:clamp(14px,1.6vw,26px);right:clamp(14px,1.6vw,26px);bottom:clamp(14px,1.5vw,24px);font-family:var(--mono);font-size:clamp(16px,1.5vw,23px);font-weight:400;letter-spacing:.06em;line-height:1.15}
+@media (max-width:860px){.mcx-row{grid-auto-flow:row;grid-template-columns:1fr 1fr}.mcx-row .mcx{height:44vw}.mcx-row .mcx:first-child{grid-column:1/-1;height:56vw}.mcx-row .mcx span{font-size:17px}}
