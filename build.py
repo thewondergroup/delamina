@@ -203,7 +203,7 @@ FOOTER = f"""<footer class="site-footer" id="contact">
   </div>
 </footer>
 <aside class="nl-pop" aria-label="Newsletter" hidden>
-  <button class="nl-x" type="button" aria-label="Close"><span aria-hidden="true"></span></button>
+  <button class="nl-x" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
   <div class="nl-img"><img src="images/thumb/cheers.jpg" alt="" loading="lazy"></div>
   <div class="nl-body">
     <span class="nl-eyebrow">The Delamina newsletter</span>
@@ -1808,6 +1808,14 @@ def write_extras(here, names):
     open(os.path.join(here, "llms.txt"), "w").write("\n".join(L))
 
 
+import hashlib as _hashlib
+
+
+def _ver(path):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "rb") as fh:
+        return _hashlib.md5(fh.read()).hexdigest()[:8]
+
+
 pages = {
     "index.html": home, "marylebone.html": marylebone, "east.html": east, "townhouse.html": townhouse,
     "private-dining.html": pd, "our-story.html": story, "whats-on.html": won, "gift-cards.html": gifts, "privacy.html": privacy,
@@ -1816,6 +1824,7 @@ pages = {
 here = os.path.dirname(os.path.abspath(__file__))
 for name, html in pages.items():
     html = finish(name, html)
+    html = html.replace('href="css/style.css"', f'href="css/style.css?v={_ver("css/style.css")}"').replace('src="js/main.js"', f'src="js/main.js?v={_ver("js/main.js")}"')
     with open(os.path.join(here, name), "w") as f:
         f.write(html)
     print("wrote", name, len(html))

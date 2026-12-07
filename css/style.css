@@ -902,11 +902,9 @@ video.hero-img{background:var(--sand)}
 .nl-btn b{font-size:18px;font-weight:400;transition:transform .25s}
 .nl-btn:hover{background:var(--offwhite);color:var(--charcoal)}
 .nl-btn:hover b{transform:translateX(4px)}
-.nl-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:0;background:rgba(33,37,41,.55);backdrop-filter:blur(6px);cursor:pointer;transition:background .25s}
-.nl-x:hover{background:var(--charcoal)}
-.nl-x span,.nl-x span::after{position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--offwhite);content:''}
-.nl-x span{transform:translate(-50%,-50%) rotate(45deg)}
-.nl-x span::after{transform:translate(-50%,-50%) rotate(90deg)}
+.nl-x{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--charcoal);color:var(--offwhite);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:background .25s,color .25s}
+.nl-x:hover{background:var(--offwhite);color:var(--charcoal)}
+.nl-x svg{display:block}
 @media (max-width:560px){
   .nl-pop{left:12px;right:12px;bottom:12px;width:auto;display:grid;grid-template-columns:84px 1fr}
   .nl-img{height:auto;min-height:100%}
@@ -915,7 +913,8 @@ video.hero-img{background:var(--sand)}
   .nl-title{margin-top:0;font-size:18px}
   .nl-body p{margin-top:5px;font-size:13px;line-height:1.4}
   .nl-btn{width:100%;min-height:42px;margin-top:10px;padding:0 16px;font-size:12px;letter-spacing:1.5px}
-  .nl-x{top:6px;right:6px;width:30px;height:30px;background:transparent;backdrop-filter:none}
+  .nl-x{top:8px;right:8px;width:32px;height:32px}
+  .nl-x svg{width:13px;height:13px}
 }
 
 /* Menus: pick a restaurant, then a menu */
