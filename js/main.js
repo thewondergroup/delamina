@@ -187,6 +187,9 @@
     window.addEventListener('scroll', broSync, { passive: true });
   }
 
+  // The old site linked to /#our-story
+  if (location.hash === '#our-story') { var os = document.getElementById('story'); if (os) os.scrollIntoView(); }
+
   // Book a table: choose a restaurant
   document.querySelectorAll('.hdr-book').forEach(function (hb) {
     var b = hb.querySelector('button'), m = hb.querySelector('.book-menu');

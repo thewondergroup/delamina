@@ -32,6 +32,20 @@
   <nav class="mobile-nav" aria-label="Mobile"><div class="mn-list"><div class="mn-item"><button class="mn-top" type="button" aria-expanded="false">Restaurants<span class="mn-ico" aria-hidden="true"></span></button><div class="mn-sub"><div><a href="marylebone.html">Delamina in Marylebone</a><a href="east.html">Delamina EAST</a><a href="townhouse.html">Delamina Townhouse</a><a href="restaurants.html">All restaurants</a></div></div></div><div class="mn-item"><button class="mn-top" type="button" aria-expanded="false">Menus<span class="mn-ico" aria-hidden="true"></span></button><div class="mn-sub"><div><a href="menu-marylebone.html">Marylebone menus</a><a href="menu-east.html">EAST menus</a><a href="menu-townhouse.html">Townhouse menus</a><a href="menus.html">All menus</a></div></div></div><div class="mn-item"><button class="mn-top" type="button" aria-expanded="false">Private Dining<span class="mn-ico" aria-hidden="true"></span></button><div class="mn-sub"><div><a href="private-dining.html#marylebone">Marylebone</a><a href="private-dining.html#shoreditch">Shoreditch</a><a href="private-dining.html#covent-garden">Covent Garden</a><a href="private-dining.html#enquire">Make an enquiry</a><a href="private-dining.html">Private dining overview</a></div></div></div><div class="mn-item"><button class="mn-top" type="button" aria-expanded="false">What's On<span class="mn-ico" aria-hidden="true"></span></button><div class="mn-sub"><div><a href="christmas.html">Christmas at Delamina</a><a href="brunch.html">Brunch at Delamina</a><a href="pour-and-plate.html">Pour &amp; Plate</a><a href="whats-on.html#new-year">New Year's Eve</a><a href="whats-on.html">Everything that's on</a></div></div></div><div class="mn-item"><a class="mn-top" href="our-story.html">Our Story</a></div><div class="mn-item"><a class="mn-top" href="gift-cards.html">Gift Cards</a></div></div><div class="mn-books"><span>Book a table</span><a href="https://www.sevenrooms.com/explore/delaminamarylebone/reservations/create/search/?venues=delaminamarylebone,delaminatownhouse,delaminaeast" target="_blank" rel="noopener">Marylebone</a><a href="https://www.sevenrooms.com/explore/delaminaeast/reservations/create/search/?venues=delaminaeast,delaminatownhouse,delaminamarylebone" target="_blank" rel="noopener">EAST</a><a href="https://www.sevenrooms.com/explore/delaminatownhouse/reservations/create/search/?venues=delaminatownhouse,delaminamarylebone,delaminaeast" target="_blank" rel="noopener">Townhouse</a></div></nav>
 </header>
 
+<script>
+(function () {
+  // Old menu PDFs from the previous site (/wp-content/uploads/...pdf) go to the matching menu page
+  var p = decodeURIComponent(location.pathname).toLowerCase(), to = null;
+  if (/\.pdf$/.test(p)) {
+    var v = /(^|[-_\/ ])east([-_. ]|$)/.test(p) || /\/brunch\.pdf$/.test(p) ? 'menu-east.html' : /townhouse|[-_\/]dt[-_]/.test(p) ? 'menu-townhouse.html' : /marylebone|[-_\/]dm[-_]/.test(p) ? 'menu-marylebone.html' : null;
+    var t = /christmas|xmas/.test(p) ? '#christmas' : /brunch|weekend/.test(p) ? (v === 'menu-east.html' ? '#weekend' : '#brunch') : /theatre/.test(p) ? '#pre-theatre'
+          : /wine|cocktail|drinks/.test(p) ? (v === 'menu-townhouse.html' ? '#drinks' : '#wine') : /sharing|group/.test(p) ? '#sharing' : '';
+    if (v === 'menu-townhouse.html' && t === '#brunch') t = '';
+    to = v ? v + t : (/christmas|xmas/.test(p) ? 'christmas.html' : 'menus.html');
+  }
+  if (to) location.replace(document.baseURI + to);
+})();
+</script>
 <main class="rest"><section class="rest-head" style="padding:clamp(80px,12vw,160px) 0"><div class="wrap">
   <div><span class="eyebrow">404</span><h1>That page has moved</h1></div>
   <p>Try the <a href="index.html" style="text-decoration:underline">homepage</a>, the <a href="menus.html" style="text-decoration:underline">menus</a> or <a href="restaurants.html" style="text-decoration:underline">our restaurants</a>.</p>
@@ -82,6 +96,6 @@
     <a class="nl-btn" href="https://www.sevenrooms.com/explore/delaminagroup/subscription" target="_blank" rel="noopener">Subscribe <b aria-hidden="true">&rarr;</b></a>
   </div>
 </aside>
-<script src="js/main.js?v=daf765f1"></script>
+<script src="js/main.js?v=8a2fee31"></script>
 </body>
 </html>

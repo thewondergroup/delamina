@@ -1695,6 +1695,20 @@ faq_page += FOOTER
 
 notfound = head("Page not found | Delamina", "Page not found.") + header("", announce=False)
 notfound += """
+<script>
+(function () {
+  // Old menu PDFs from the previous site (/wp-content/uploads/...pdf) go to the matching menu page
+  var p = decodeURIComponent(location.pathname).toLowerCase(), to = null;
+  if (/\\.pdf$/.test(p)) {
+    var v = /(^|[-_\\/ ])east([-_. ]|$)/.test(p) || /\\/brunch\\.pdf$/.test(p) ? 'menu-east.html' : /townhouse|[-_\\/]dt[-_]/.test(p) ? 'menu-townhouse.html' : /marylebone|[-_\\/]dm[-_]/.test(p) ? 'menu-marylebone.html' : null;
+    var t = /christmas|xmas/.test(p) ? '#christmas' : /brunch|weekend/.test(p) ? (v === 'menu-east.html' ? '#weekend' : '#brunch') : /theatre/.test(p) ? '#pre-theatre'
+          : /wine|cocktail|drinks/.test(p) ? (v === 'menu-townhouse.html' ? '#drinks' : '#wine') : /sharing|group/.test(p) ? '#sharing' : '';
+    if (v === 'menu-townhouse.html' && t === '#brunch') t = '';
+    to = v ? v + t : (/christmas|xmas/.test(p) ? 'christmas.html' : 'menus.html');
+  }
+  if (to) location.replace(document.baseURI + to);
+})();
+</script>
 <main class="rest"><section class="rest-head" style="padding:clamp(80px,12vw,160px) 0"><div class="wrap">
   <div><span class="eyebrow">404</span><h1>That page has moved</h1></div>
   <p>Try the <a href="index.html" style="text-decoration:underline">homepage</a>, the <a href="menus.html" style="text-decoration:underline">menus</a> or <a href="restaurants.html" style="text-decoration:underline">our restaurants</a>.</p>
@@ -1785,8 +1799,12 @@ def write_extras(here, names):
         os.makedirs(os.path.join(here, old), exist_ok=True)
         open(os.path.join(here, old, "index.html"), "w").write(
             f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delamina</title><link rel="canonical" href="{_abs(new.split("#")[0])}">'
-            f'<meta http-equiv="refresh" content="0; url=../{new}"><script>location.replace("../{new}")</script></head>'
+            f'<script>var m={{"#menu":"#menus","#contact":"#find","#private-dining":"#rooms"}};location.replace("../{new}"+({"m[location.hash]||" if "#" not in new else ""}""))</script>'
+            f'<meta http-equiv="refresh" content="0; url=../{new}"></head>'
             f'<body><p><a href="../{new}">This page has moved.</a></p></body></html>\n')
+    lines = [f"/{old}  /{new}  301\n/{old}/  /{new}  301" for old, new in REDIRECTS.items()]
+    lines += ["/wp-content/uploads/*christmas*.pdf  /christmas.html  301", "/wp-content/uploads/*.pdf  /menus.html  301"]
+    open(os.path.join(here, "_redirects"), "w").write("# Old addresses from the previous Delamina site. Used by hosts that read a _redirects file.\n" + "\n".join(lines) + "\n")
     # Plain-text summary for AI assistants
     L = ["# Delamina", "",
          "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London, founded by husband and wife Limor and Amir. Limor Chen is co-founder and Executive Chef, and the author of the cookbook My Tel Aviv Table.", "",

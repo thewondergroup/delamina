@@ -1,0 +1,25 @@
+# Old addresses from the previous Delamina site. Used by hosts that read a _redirects file.
+/delamina-in-marylebone  /marylebone.html  301
+/delamina-in-marylebone/  /marylebone.html  301
+/delamina-east  /east.html  301
+/delamina-east/  /east.html  301
+/delamina-townhouse  /townhouse.html  301
+/delamina-townhouse/  /townhouse.html  301
+/private-dining  /private-dining.html  301
+/private-dining/  /private-dining.html  301
+/christmas  /christmas.html  301
+/christmas/  /christmas.html  301
+/gift-cards  /gift-cards.html  301
+/gift-cards/  /gift-cards.html  301
+/brunch-landing-page  /brunch.html  301
+/brunch-landing-page/  /brunch.html  301
+/brunch  /brunch.html  301
+/brunch/  /brunch.html  301
+/join-us  /our-story.html#join  301
+/join-us/  /our-story.html#join  301
+/privacy-policy  /privacy.html  301
+/privacy-policy/  /privacy.html  301
+/my-tel-aviv-table-book  /cookbook.html  301
+/my-tel-aviv-table-book/  /cookbook.html  301
+/wp-content/uploads/*christmas*.pdf  /christmas.html  301
+/wp-content/uploads/*.pdf  /menus.html  301
