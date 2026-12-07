@@ -67,19 +67,24 @@
   // Background videos: phones get the vertical cut; reduced motion shows the still
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqv = window.matchMedia('(max-width: 760px)');
+  // The still shows straight away; the film only starts once the rest of the page has loaded,
+  // and not at all on data-saver or very slow connections, or when reduced motion is on.
+  var conn = navigator.connection || {};
+  var slow = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
   document.querySelectorAll('video[data-desktop]').forEach(function (v) {
     var pick = function () {
       var want = mqv.matches ? v.dataset.mobile : v.dataset.desktop;
-      if (mqv.matches && v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
       if (v.getAttribute('data-current') !== want) {
         v.setAttribute('data-current', want);
         v.src = want;
-        if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
       }
     };
-    pick();
-    if (mqv.addEventListener) mqv.addEventListener('change', pick);
-    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    if (mqv.matches && v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
+    if (reduce || slow) { v.removeAttribute('autoplay'); return; }
+    var go = function () { setTimeout(pick, 150); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    if (mqv.addEventListener) mqv.addEventListener('change', function () { if (v.getAttribute('data-current')) pick(); });
   });
   if (reduce) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 
@@ -247,7 +252,7 @@
         if (!src) throw new Error('pane');
         live.innerHTML = src.innerHTML;
         live.classList.remove('loading', 'clamp');
-        var tall = !fixed && live.scrollHeight > 820;
+        var tall = (!fixed || root.hasAttribute('data-clamp')) && live.scrollHeight > 820;
         live.classList.toggle('clamp', tall);
         if (more) { more.hidden = !tall; more.querySelector('button').textContent = 'Show the whole menu'; }
       }).catch(function () { if (mine === run) live.classList.remove('loading'); });
