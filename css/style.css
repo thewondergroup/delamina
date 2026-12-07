@@ -1,5 +1,5 @@
-@font-face{font-family:'Inconsolata';src:url('../fonts/inconsolata.woff2') format('woff2');font-weight:200 900;font-stretch:50% 200%;font-style:normal;font-display:swap}
-@font-face{font-family:'Open Sans';src:url('../fonts/open-sans.woff2') format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Inconsolata';src:url('../fonts/inconsolata.woff2') format('woff2');font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('../fonts/open-sans.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 /* Delamina — site styles
    Brand tokens pulled from delaminakitchen.co.uk (Elementor kit) */
 :root{
@@ -982,3 +982,7 @@ video.hero-img{background:var(--sand)}
 .foot-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;max-width:320px;font-size:14px}
 .foot-nav a{color:var(--offwhite);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(246,246,243,.4)}
 .foot-nav a:hover{text-decoration-color:var(--offwhite)}
+
+/* Hero still: the right picture for the screen, painted before any script runs */
+.hero-video{background:var(--pd) center/cover no-repeat}
+@media (max-width:760px){.hero-video{background-image:var(--pm,var(--pd))}}

@@ -21,6 +21,6 @@ for src in sorted(glob.glob(os.path.join(here, "images", "*.jpg")) + glob.glob(o
         dst = os.path.join(out, f"{name}-{w}.webp")
         if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
             continue
-        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(dst, "WEBP", quality=80 if w <= 900 else 68, method=6)
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(dst, "WEBP", quality=80 if w <= 760 else 72 if w <= 900 else 68, method=6)
         made += 1
 print("made", made, "files")

@@ -341,9 +341,7 @@ home += f"""
 <main>
 <section class="hx">
   <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero-poster.jpg" aria-hidden="true"
-    data-desktop="video/hero.mp4" data-mobile="video/hero-mobile.mp4" data-poster-mobile="images/hero-poster-mobile.jpg">
-    <source src="video/hero.mp4" type="video/mp4">
-  </video>
+    data-desktop="video/hero.mp4" data-mobile="video/hero-mobile.mp4" data-poster-mobile="images/hero-poster-mobile.jpg"></video>
   <div class="hx-shade"></div>
   <div class="hx-center">
     <h1 class="hx-logo"><span class="sr-only">Delamina: Eastern Mediterranean restaurants in London</span>{LOGO}</h1>
@@ -1918,6 +1916,22 @@ def _img(m):
     return tag.replace(src.group(0), f'src="images/w/{stem}-{best}.webp"{extra}', 1)
 
 
+_STILL_JS = ('<script>(function(v){v.poster=matchMedia("(max-width: 760px)").matches&&v.dataset.posterMobile||v.dataset.poster})'
+             '(document.currentScript.previousElementSibling)</script>')
+
+
+def _hero_still(m):
+    """Hero video: only the still that fits the screen is downloaded (phones no longer fetch the desktop one)."""
+    tag = m.group(0)
+    d = _re.search(r' poster="([^"]+)"', tag)
+    if not d:
+        return tag
+    mo = _re.search(r'data-poster-mobile="([^"]+)"', tag)
+    style = f"--pd:url({d.group(1)})" + (f";--pm:url({mo.group(1)})" if mo else "")
+    tag = tag.replace(d.group(0), f' data-poster="{d.group(1)}" style="{style}"', 1)
+    return tag + _STILL_JS
+
+
 def finish(name, page):
     """Last step for every page: FAQ block, search tags, social tags and structured data."""
     if name in FAQ_ON:
@@ -1946,6 +1960,7 @@ def finish(name, page):
             preload += f'<link rel="preload" as="image" href="{d.group(1)}" fetchpriority="high"{" media=\"(min-width: 761px)\"" if mo else ""}>\n'
         if mo:
             preload += f'<link rel="preload" as="image" href="{mo.group(1)}" fetchpriority="high" media="(max-width: 760px)">\n'
+    page = _re.sub(r'<video class="hero-video"[^>]*>\s*</video>', _hero_still, page)
     url = _abs(name)
     img = SITE_URL + "/" + IMG[OG_IMG.get(name, "spread")]
     graph = [ORG_LD]

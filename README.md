@@ -57,3 +57,10 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - `robots.txt` lists the AI search crawlers as welcome.
 - Structured data now also covers: a "book a table" action per restaurant, every menu (not only à la carte), the cookbook, and Limor Chen as founder.
 - Still to add at launch: each restaurant's map coordinates (copy from its Google Business Profile into `restaurant_ld()`).
+
+## Speed notes (7 Dec)
+
+- Fonts are trimmed to the weights the site uses (Inconsolata 200 to 700, Open Sans 400 to 700). If a design change needs a heavier or wider cut, replace the files in `fonts/` and update the two `@font-face` lines at the top of `css/style.css`.
+- Hero videos carry no `src` in the page: `js/main.js` adds it after the page has loaded. Don't add a `<source>` tag inside a hero `<video>`, or the video downloads before everything else.
+- The hero still is chosen for the screen size by `_hero_still()` in `build.py` (phones fetch only the phone still).
+- Phone-sized photos (900px) are saved at quality 72 in `tools/make_webp.py`.

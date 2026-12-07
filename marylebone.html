@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="preload" href="fonts/inconsolata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=fdf3992c">
+<link rel="stylesheet" href="css/style.css?v=c9514ea2">
 <link rel="preload" as="image" href="video/hero-marylebone.jpg" fetchpriority="high" media="(min-width: 761px)">
 <link rel="preload" as="image" href="video/hero-marylebone-mobile.jpg" fetchpriority="high" media="(max-width: 760px)">
 <meta name="robots" content="noindex, follow">
@@ -37,7 +37,7 @@
 
 <main class="vp">
 <section class="hx vp-hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="video/hero-marylebone.jpg" aria-hidden="true" data-desktop="video/hero-marylebone.mp4" data-mobile="video/hero-marylebone-mobile.mp4" data-poster-mobile="video/hero-marylebone-mobile.jpg"></video>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" data-poster="video/hero-marylebone.jpg" style="--pd:url(video/hero-marylebone.jpg);--pm:url(video/hero-marylebone-mobile.jpg)" aria-hidden="true" data-desktop="video/hero-marylebone.mp4" data-mobile="video/hero-marylebone-mobile.mp4" data-poster-mobile="video/hero-marylebone-mobile.jpg"></video><script>(function(v){v.poster=matchMedia("(max-width: 760px)").matches&&v.dataset.posterMobile||v.dataset.poster})(document.currentScript.previousElementSibling)</script>
   <div class="hx-shade"></div>
   <div class="hx-center">
     
