@@ -49,6 +49,15 @@ IMG = {
     "fish_table": "images/fish-table.jpg",
     "prawns_blue": "images/prawns-blue.jpg",
     "wine_glass": "images/wine-glass.jpg",
+    "art_dining": "images/art-dining.jpg",
+    "art_reclining": "images/art-reclining.jpg",
+    "art_seated": "images/art-seated.jpg",
+    "art_rope": "images/art-rope.jpg",
+    "east_rope": "images/east-rope.jpg",
+    "family_tiberias": "images/family-tiberias.jpg",
+    "family_telaviv": "images/family-telaviv.jpg",
+    "family_uruguay": "images/family-uruguay.jpg",
+    "family_album": "images/family-album.jpg",
     "tuna": "images/tuna.jpg",
     "xmas_dish": "images/xmas-dish.jpg",
 }
@@ -82,6 +91,7 @@ MOBILE_SUBS = {
     "restaurants": [("Delamina in Marylebone", "marylebone.html"), ("Delamina EAST", "east.html"), ("Delamina Townhouse", "townhouse.html"), ("All restaurants", "restaurants.html")],
     "menus": [("Marylebone menus", "menu-marylebone.html"), ("EAST menus", "menu-east.html"), ("Townhouse menus", "menu-townhouse.html"), ("All menus", "menus.html")],
     "private-dining": [("Marylebone", "private-dining.html#marylebone"), ("Shoreditch", "private-dining.html#shoreditch"), ("Covent Garden", "private-dining.html#covent-garden"), ("Make an enquiry", "private-dining.html#enquire"), ("Private dining overview", "private-dining.html")],
+    "story": [("Limor &amp; Amir", "our-story.html"), ("Limor&rsquo;s art", "art.html"), ("The cookbook", "cookbook.html"), ("Join us", "join-us.html"), ("Our story", "our-story.html")],
     "whats-on": [("Christmas at Delamina", "christmas.html"), ("Brunch at Delamina", "brunch.html"), ("Pour &amp; Plate", "pour-and-plate.html"), ("New Year's Eve", "new-years-eve.html"), ("Everything that's on", "whats-on.html")],
 }
 
@@ -101,6 +111,7 @@ MEGA = {
     "restaurants": '<div class="mega-grid mega-3">' + mcard("marylebone.html", "mary-exterior", "Marylebone", "Delamina in Marylebone", "56–58 Marylebone Lane, W1") + mcard("east.html", "east_2", "Shoreditch", "Delamina EAST", "151–153 Commercial Street, E1") + mcard("townhouse.html", "drawing", "Covent Garden", "Delamina Townhouse", "13–15 Tavistock Street, WC2") + "</div>",
     "menus": '<div class="mega-grid mega-3">' + mcol("burrata", "Marylebone", "Delamina in Marylebone", "menu-marylebone.html", [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("prawns-blue", "Shoreditch", "Delamina EAST", "menu-east.html", [("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("fish-table", "Covent Garden", "Delamina Townhouse", "menu-townhouse.html", [("À la carte", "a-la-carte"), ("Pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), ("Christmas", "christmas"), ("Cocktails &amp; wine", "drinks")]) + "</div>",
     "private-dining": '<div class="mega-grid mega-4">' + mcard("private-dining.html#marylebone", "mary-interior", "Marylebone", "Up to 120 guests", "The Family Room, or both floors") + mcard("private-dining.html#shoreditch", "garden", "Shoreditch", "Up to 30 guests", "Green Room, Family Room, Garden Room") + mcard("private-dining.html#covent-garden", "snug", "Covent Garden", "Up to 50 guests", "Big Snug, Drawing Room, Arts Room") + '<div class="mega-cta"><span class="mega-title">Planning something?</span><span class="mega-text">Tell us the occasion and the numbers and we\'ll suggest the room.</span><a class="btn btn-solid btn-sm" href="private-dining.html#enquire">Make an enquiry</a><a class="btn btn-sm" href="private-dining.html#brochure">Get the brochure</a></div></div>',
+    "story": '<div class="mega-grid mega-4">' + mcard("our-story.html", "founders", "Our story", "Limor &amp; Amir", "Husband and wife, and three London restaurants") + mcard("art.html", "art-dining", "Art", "Limor&rsquo;s art", "Sculpture and rope work in every restaurant") + mcard("cookbook.html", "cauliflower", "Cookbook", "My Tel Aviv Table", "Limor&rsquo;s debut cookbook") + mcard("join-us.html", "family-tiberias", "Join us", "Come and work with us", "Front of house and kitchen vacancies") + "</div>",
     "whats-on": '<div class="mega-grid mega-4">' + mcard("christmas.html", "xmas-table", "Now booking", "Christmas at Delamina", "Feast menus from £64 per guest") + mcard("new-years-eve.html", "cheers", "31 December", "New Year\'s Eve", "Open as usual, à la carte") + mcard("brunch.html", "brunch", "Every weekend", "Weekend brunch", "Marylebone and EAST") + mcard("pour-and-plate.html", "wine", "Wine dinners", "Pour &amp; Plate", "One producer, one long table") + "</div>",
 }
 
@@ -173,7 +184,7 @@ FOOTER = f"""<footer class="site-footer" id="contact">
       <div class="col">
         <p style="max-width:300px">Seasonal dishes inspired by our Eastern Mediterranean home cooking. Family run, three London restaurants.</p>
         <div class="foot-links" style="margin-top:10px"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{NEWSLETTER}" target="_blank" rel="noopener">Newsletter</a></div>
-        <nav class="foot-nav" aria-label="Footer"><a href="restaurants.html">Restaurants</a><a href="menus.html">Menus</a><a href="private-dining.html">Private dining</a><a href="whats-on.html">What's on</a><a href="christmas.html">Christmas</a><a href="new-years-eve.html">New Year&rsquo;s Eve</a><a href="brunch.html">Brunch</a><a href="pour-and-plate.html">Pour &amp; Plate</a><a href="our-story.html">Our story</a><a href="cookbook.html">Cookbook</a><a href="gift-cards.html">Gift cards</a><a href="faq.html">FAQs</a><a href="our-story.html#join">Join the team</a></nav>
+        <nav class="foot-nav" aria-label="Footer"><a href="restaurants.html">Restaurants</a><a href="menus.html">Menus</a><a href="private-dining.html">Private dining</a><a href="whats-on.html">What's on</a><a href="christmas.html">Christmas</a><a href="new-years-eve.html">New Year&rsquo;s Eve</a><a href="brunch.html">Brunch</a><a href="pour-and-plate.html">Pour &amp; Plate</a><a href="our-story.html">Our story</a><a href="art.html">Limor&rsquo;s art</a><a href="cookbook.html">Cookbook</a><a href="gift-cards.html">Gift cards</a><a href="faq.html">FAQs</a><a href="join-us.html">Join us</a></nav>
       </div>
       <div class="col">
         <h4>Marylebone</h4>
@@ -570,6 +581,31 @@ MENU_IMG = {"a-la-carte": {"mary": "burrata", "east": "prawns_blue", "town": "tu
             "christmas": "xmas_table", "wine": "wine", "pre-theatre": "fish_table", "drinks": "wine_glass"}
 
 
+FAMILY = {
+    "mary": ("family_tiberias", "Limor&rsquo;s family in Tiberias in the 1960s",
+             "Limor as a child with her family, including her mum and grandmother. This picture was taken in Tiberias in the 1960s, and it is the photograph on our business card."),
+    "east": ("family_uruguay", "Amir&rsquo;s family in Uruguay in the 1940s",
+             "Amir&rsquo;s family, with his dad and grandparents circled in white. This picture was taken in Uruguay in the 1940s, and it is the photograph on our business card."),
+    "town": ("family_telaviv", "Amir&rsquo;s family in Tel Aviv in the 1960s",
+             "Amir&rsquo;s grandfather and father with, in the middle, his great uncle, who is a survivor of Schindler&rsquo;s List. This picture was taken in Tel Aviv in the 1960s, and it is the photograph on our business card."),
+}
+
+
+def family_block(key):
+    img, alt, text = FAMILY[key]
+    return f"""<section class="fam">
+  <div class="wrap fam-grid">
+    <figure class="fam-photo reveal"><img src="{IMG[img]}" alt="{alt}" loading="lazy" data-sizes="(max-width: 860px) 90vw, 46vw"></figure>
+    <div class="fam-body">
+      <span class="eyebrow">From the family album</span>
+      <h2>The photograph on our card</h2>
+      <p>{text}</p>
+      <a class="link" href="our-story.html#family">Our story</a>
+    </div>
+  </div>
+</section>"""
+
+
 def venue_page(key):
     v = VENUES[key]
     mcards = ""
@@ -633,6 +669,8 @@ def venue_page(key):
 </section>
 
 {reels(v["reels"])}
+
+{family_block(key)}
 
 <section class="won vp-won">
   <div class="wrap">
@@ -966,6 +1004,10 @@ def newsband(title="Hear it first", text="New menus, Pour &amp; Plate dates and 
 
 
 # ---------------------------------------------------------------- OUR STORY
+# The owners' own words on the wine list (10 Dec 2026)
+WINE_BLURB = ("The wine list was created to complement our vibrant and layered Eastern Mediterranean dishes, as well as introduce diners to excellent small-production wines from lesser-known regions and winemakers.",
+              "Our aim was to keep the wine pricing within reach of most diners, hence the added challenge of sourcing wines of distinction at an affordable price.")
+WINE_INTRO = " ".join(WINE_BLURB)
 def road_step(num, img, eyebrow, title, text, href="", cta=""):
     pic = f'<img src="{img}" alt="{title}" loading="lazy">'
     pic = f'<a class="fcard-img" href="{href}">{pic}</a>' if href else f'<span class="fcard-img">{pic}</span>'
@@ -1004,6 +1046,19 @@ story += f"""
   </div>
 </section>
 
+<section id="family" class="find fam-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">The family</span><h2>The photographs on our walls and cards</h2></div>
+      <p>Each restaurant&rsquo;s business card carries a photograph from Limor&rsquo;s or Amir&rsquo;s family.</p>
+    </div>
+    <div class="fam-wall">
+      {"".join(f'<figure class="reveal"><div class="fam-photo"><img src="{IMG[FAMILY[k][0]]}" alt="{FAMILY[k][1]}" loading="lazy" data-sizes="(max-width: 700px) 90vw, 44vw"></div><figcaption><b>{nm}</b>{FAMILY[k][2].replace(", and it is the photograph on our business card", "")}</figcaption></figure>' for k, nm in (("mary", "Delamina in Marylebone"), ("east", "Delamina EAST"), ("town", "Delamina Townhouse")))}
+      <figure class="reveal"><div class="fam-photo"><img src="{IMG['family_album']}" alt="A family gathered around a table, from the family album" loading="lazy" data-sizes="(max-width: 700px) 90vw, 44vw"></div><figcaption><b>From the family album</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 {duo('<div class="duo-pair">' + reel("fish", "Seabass on the charcoal grill") + reel("lamb", "Lamb, off the grill") + '</div>', "Limor's kitchen",
      "Self-taught, intuitive, and generous with herbs and spice",
      ["Limor is the driving force behind the menu, drawing on her eclectic heritage — she was born to a family of middle eastern and European origin — and inspired by her father, a passionate cook who exposed her to the myriad flavours, herbs and spices of the region.",
@@ -1011,8 +1066,8 @@ story += f"""
      '<a class="btn" href="menus.html">See the menus</a>', "duo-dark flip")}
 
 {duo(dimg(IMG['pour'], "Wine being poured at the table"), "The drinks",
-     "Wines from the eastern Mediterranean, cocktails from the spice rack",
-     ["The food is accompanied by a carefully-curated drinks list that includes exciting wines from the eastern Mediterranean, alongside house cocktails that incorporate the same aromatic ingredients used in the kitchen."],
+     "Small-production wines at prices within reach, cocktails from the spice rack",
+     [WINE_BLURB[0], WINE_BLURB[1], "The house cocktails incorporate the same aromatic ingredients used in the kitchen."],
      '<a class="btn btn-dark" href="menu-marylebone.html#wine">The wine list</a><a class="btn" href="menu-townhouse.html#drinks">House cocktails</a>')}
 
 {duo(dimg(IMG['cauliflower'], "Charred cauliflower, a Delamina signature"), "The cookbook", "My Tel Aviv Table",
@@ -1020,11 +1075,11 @@ story += f"""
      '<a class="btn btn-dark" href="cookbook.html">About the cookbook</a>', "duo-olive flip",
      extra='<blockquote class="duo-quote">&ldquo;Limor&rsquo;s beautiful book bursts with exciting combinations and enticing flavours&rdquo;<cite>Claudia Roden</cite></blockquote>')}
 
-{reels([("mazetim", "The whole table"), ("egg", "Egg shawarma, weekend brunch"), ("cheers", "To a good evening"), ("dessert", "Save room")], "At the table", "Made to share, every day")}
+{duo(dimg(IMG['art_dining'], "Framed works by Limor along the dining room wall at Delamina Townhouse", wide=True), "Limor&rsquo;s art", "The art on the walls is Limor&rsquo;s too",
+     ["Limor is a sculptor as well as a chef. Her sculpture, rope work and installations are part of all three restaurants."],
+     '<a class="btn btn-dark" href="art.html">See Limor&rsquo;s art</a>', "duo-light")}
 
-{duo(dimg(IMG['limor'], "Limor bringing dishes out from the kitchen"), "Join us", "Come and work with us",
-     ["We're looking for people as colourful and interesting as the flavours on the menu. Front of house and kitchen roles, across all three restaurants."],
-     '<a class="btn btn-solid" href="https://www.delaminakitchen.co.uk/join-us/" target="_blank" rel="noopener">Current roles</a>', "duo-light", "join")}
+{reels([("mazetim", "The whole table"), ("egg", "Egg shawarma, weekend brunch"), ("cheers", "To a good evening"), ("dessert", "Save room")], "At the table", "Made to share, every day")}
 </main>
 """
 story += FOOTER
@@ -1224,7 +1279,7 @@ pour += f"""
      f'<a class="btn btn-solid" href="{NEWSLETTER}" target="_blank" rel="noopener">Join the mailing list</a>', "", "next")}
 
 {duo(dimg(IMG['wine_glass'], "A glass of white wine at the table"), "Between editions", "What we pour every day.",
-     ["The wine lists lean towards the eastern Mediterranean, with plenty by the glass and carafe. The house cocktails use the same herbs and spices as the kitchen."],
+     [WINE_BLURB[0], WINE_BLURB[1] + " The house cocktails use the same herbs and spices as the kitchen."],
      '<a class="btn btn-dark" href="menu-marylebone.html#wine">Marylebone wine list</a><a class="btn" href="menu-east.html#wine">EAST wine list</a><a class="btn" href="menu-townhouse.html#drinks">Townhouse cocktails &amp; wine</a>', "duo-light flip", "wine")}
 
 {reels([("champagne", "A glass to start"), ("fish", "From the charcoal grill"), ("mazetim", "One long evening"), ("dessert", "Save room")])}
@@ -1482,7 +1537,7 @@ menu_marylebone = menu_page("mary", "marylebone", "Delamina in Marylebone", "Mar
     ("brunch", "Brunch", M.get("brunch_sub", ""), r_list(M["brunch"])),
     ("sharing", "Sharing menus", "For the whole table. Prices are per guest.", r_sets(M["sharing"])),
     ("christmas", "Christmas", "", r_sets(M["xmas"])),
-    ("wine", "Wine", "", r_wine(M["wine"])),
+    ("wine", "Wine", WINE_INTRO, r_wine(M["wine"])),
 ], '<p class="mp-note">We do not accept cash payment.</p>')
 
 M = MENUS["east"]
@@ -1491,7 +1546,7 @@ menu_east = menu_page("east", "east", "Delamina EAST", "Shoreditch", [
     ("weekend", "Weekend brunch", "Saturdays and Sundays, served alongside the à la carte.", r_list(M["weekend"])),
     ("sharing", "Sharing menus", "For the whole table. Prices are per guest.", r_sets(M["sharing"])),
     ("christmas", "Christmas", "", r_sets(M["xmas"])),
-    ("wine", "Wine", "", r_wine(M["wine"])),
+    ("wine", "Wine", WINE_INTRO, r_wine(M["wine"])),
 ], '<p class="mp-note">We do not accept cash payment.</p>')
 
 M = MENUS["townhouse"]
@@ -1500,7 +1555,7 @@ menu_townhouse = menu_page("town", "townhouse", "Delamina Townhouse", "Covent Ga
     ("pre-theatre", "Pre-theatre", "", r_sets(M["pretheatre"])),
     ("sharing", "Sharing menu", "For the whole table.", r_sets(M["sharing"])),
     ("christmas", "Christmas", "", r_sets(M["xmas"])),
-    ("drinks", "Cocktails &amp; wine", "", r_list(M["cocktails"]) + '<p class="mp-note">Classic cocktails and a large selection of spirits (50ml) are also available.</p>' + r_wine(M["wine"], "Glass 125ml, carafe 375ml. Dessert wines by the 75ml glass.")),
+    ("drinks", "Cocktails &amp; wine", "", r_list(M["cocktails"]) + '<p class="mp-note">Classic cocktails and a large selection of spirits (50ml) are also available.</p>' + f'<p class="mp-intro mp-wine-intro">{WINE_INTRO}</p>' + r_wine(M["wine"], "Glass 125ml, carafe 375ml. Dessert wines by the 75ml glass.")),
 ])
 
 
@@ -1574,6 +1629,8 @@ META = {
     "brunch.html": ("Brunch at Delamina | Weekend brunch, Marylebone & Shoreditch", "Eastern Mediterranean weekend brunch at Delamina in Marylebone and Delamina EAST: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays."),
     "pour-and-plate.html": ("Pour & Plate | Wine dinners at Delamina, London", "Pour & Plate is Delamina's series of wine dinners: one producer, their wines and a menu written to match. Dates go to the mailing list first."),
     "our-story.html": ("Our story | Limor & Amir | Delamina", "Delamina is run by husband and wife Limor and Amir. It began as a residency at Shoreditch House and is now three London restaurants and a cookbook."),
+    "art.html": ("Limor Chen's art | Sculpture and rope work | Delamina", "Limor Chen, co-founder and Executive Chef of Delamina, is also a sculptor. Her sculpture, rope work and installations are part of all three restaurants."),
+    "join-us.html": ("Join us | Restaurant jobs in London | Delamina", "Front of house and kitchen vacancies at Delamina in Marylebone, Shoreditch and Covent Garden. Email your CV to team@delaminakitchen.co.uk."),
     "cookbook.html": ("My Tel Aviv Table | Cookbook by Limor Chen | Delamina", "My Tel Aviv Table is the debut cookbook from Limor Chen, co-founder and Executive Chef of Delamina. Signed copies at the restaurants, and on sale online."),
     "gift-cards.html": ("Gift cards & My Tel Aviv Table cookbook | Delamina", "Delamina e-gift cards for Marylebone, EAST and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table."),
     "faq.html": ("FAQs | Booking, menus, brunch and private dining | Delamina", "Answers to common questions about Delamina's three London restaurants: opening times, booking, dietary options, brunch, private dining and Christmas."),
@@ -1583,12 +1640,13 @@ OG_IMG = {
     "index.html": "spread", "marylebone.html": "mary_exterior", "east.html": "east_1", "townhouse.html": "drawing", "restaurants.html": "mary_exterior",
     "menus.html": "dips", "menu-marylebone.html": "dips", "menu-east.html": "prawns_spread", "menu-townhouse.html": "fish_table", "private-dining.html": "garden",
     "whats-on.html": "xmas_table", "christmas.html": "xmas_table", "new-years-eve.html": "cheers", "brunch.html": "brunch", "pour-and-plate.html": "wine", "our-story.html": "founders",
-    "gift-cards.html": "cauliflower", "cookbook.html": "cauliflower", "faq.html": "spread", "privacy.html": "spread",
+    "gift-cards.html": "cauliflower", "cookbook.html": "cauliflower", "art.html": "art_dining", "join-us.html": "family_tiberias", "faq.html": "spread", "privacy.html": "spread",
 }
 CRUMB_PARENT = {
     "marylebone.html": ("Restaurants", "restaurants.html"), "east.html": ("Restaurants", "restaurants.html"), "townhouse.html": ("Restaurants", "restaurants.html"),
     "menu-marylebone.html": ("Menus", "menus.html"), "menu-east.html": ("Menus", "menus.html"), "menu-townhouse.html": ("Menus", "menus.html"),
     "christmas.html": ("What's on", "whats-on.html"), "new-years-eve.html": ("What's on", "whats-on.html"), "brunch.html": ("What's on", "whats-on.html"), "pour-and-plate.html": ("What's on", "whats-on.html"),
+    "art.html": ("Our story", "our-story.html"), "join-us.html": ("Our story", "our-story.html"), "cookbook.html": ("Our story", "our-story.html"),
 }
 NOINDEX = {"privacy.html", "404.html"}   # privacy is still a placeholder
 
@@ -1601,8 +1659,8 @@ HOURS_LD = {
 }
 LIMOR_LD = {
     "@type": "Person", "@id": SITE_URL + "/our-story.html#limor-chen", "name": "Limor Chen", "jobTitle": "Co-founder and Executive Chef",
-    "worksFor": {"@id": SITE_URL + "/#org"}, "url": SITE_URL + "/our-story.html",
-    "description": "Co-founder and Executive Chef of Delamina, and author of the cookbook My Tel Aviv Table. Self-taught, she is the driving force behind the menus at all three restaurants.",
+    "worksFor": {"@id": SITE_URL + "/#org"}, "url": SITE_URL + "/our-story.html", "sameAs": ["https://www.limorchenart.com/"],
+    "description": "Co-founder and Executive Chef of Delamina, author of the cookbook My Tel Aviv Table, and a sculptor whose work is in all three restaurants. Self-taught as a cook, she is the driving force behind the menus.",
 }
 ORG_LD = {
     "@type": "Organization", "@id": SITE_URL + "/#org", "name": "Delamina", "alternateName": "Delamina Kitchen", "url": SITE_URL + "/",
@@ -1798,6 +1856,8 @@ FAQ_GROUPS = [
     ("Gifts and the cookbook", [
         ("Does Delamina sell gift cards?", 'Yes. E-gift cards are available for all three restaurants on the <a href="gift-cards.html">gift cards page</a>.'),
         ("Where can I buy the Delamina cookbook?", '<em>My Tel Aviv Table</em> by Limor Chen is available from Waterstones, Barnes &amp; Noble and Amazon, and signed copies are sold at the restaurants. See the <a href="cookbook.html">cookbook</a>.'),
+        ("Who made the art in the Delamina restaurants?", 'Much of it is by co-founder Limor Chen, who is a sculptor as well as a chef. Her sculpture, rope work and installations are in all three restaurants. See <a href="art.html">Limor&rsquo;s art</a>.'),
+        ("How do I apply for a job at Delamina?", 'Front of house and kitchen vacancies are on the <a href="join-us.html">Join us</a> page. Email your CV to team@delaminakitchen.co.uk.'),
         ("Who owns Delamina?", 'Delamina is family run by husband and wife Limor and Amir. It began as a residency at Shoreditch House. Read <a href="our-story.html">our story</a>.'),
     ]),
 ]
@@ -2004,7 +2064,7 @@ def finish(name, page):
 REDIRECTS = {
     "delamina-in-marylebone": "marylebone.html", "delamina-east": "east.html", "delamina-townhouse": "townhouse.html",
     "private-dining": "private-dining.html", "christmas": "christmas.html", "gift-cards": "gift-cards.html",
-    "brunch-landing-page": "brunch.html", "brunch": "brunch.html", "join-us": "our-story.html#join",
+    "brunch-landing-page": "brunch.html", "brunch": "brunch.html", "join-us": "join-us.html",
     "privacy-policy": "privacy.html", "my-tel-aviv-table-book": "cookbook.html",
 }
 
@@ -2099,10 +2159,127 @@ def _ver(path):
         return _hashlib.md5(fh.read()).hexdigest()[:8]
 
 
+# ---------------------------------------------------------------- LIMOR'S ART
+ART_SITE = "https://www.limorchenart.com/"
+ART_SERIES = [("In Her Power", "in-her-power"), ("Reflection", "reflection"), ("Mother Earth", "mother-earth"), ("Fragility", "fragility"),
+              ("Momentary Respite", "momentary-respite"), ("Quiet Rhythm", "quiet-rhythm"), ("Installations", "installations")]
+
+
+def art_place(img, alt, area, name, text, href, cta, pos="center"):
+    return f"""<article class="fcard reveal">
+      <a class="fcard-img" href="{href}"><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></a>
+      <span class="eyebrow">{area}</span>
+      <h3>{name}</h3>
+      <p>{text}</p>
+      <a class="go" href="{href}">{cta} <b aria-hidden="true">&rarr;</b></a>
+    </article>"""
+
+
+_series = "".join(f'<a href="{ART_SITE}{slug}" target="_blank" rel="noopener">{label}</a>' for label, slug in ART_SERIES)
+
+art = head("Limor's art — Delamina", "Limor Chen, co-founder and Executive Chef of Delamina, is also a sculptor. Her sculpture, rope work and installations are part of all three restaurants.")
+art += header("story")
+art += f"""
+<main>
+{page_hero(kb_img(IMG['art_dining'], "center 45%"), "Limor&rsquo;s art", "The art of Limor Chen", "Limor is a sculptor as well as a chef, and her work is part of all three restaurants.", low=True)}
+
+{duo(dimg(IMG['art_seated'], "Sculpture of a seated figure by Limor Chen", pos="center 25%").replace('class="duo-media', 'class="duo-media keep'), "The artist",
+     "A sculptor as well as a chef",
+     ["Limor trained as a sculptor in London and holds an MA in Fine Art from Middlesex University. Her first degree, in sociology and anthropology at Tel-Aviv University, still shapes the work, which explores social, psychological and existential themes.",
+      "She works with texture and organic forms, setting contrasting materials and colours against elements found in nature. She began working with rope after a residency at ICA Singapore, and her larger installations are designed to be immersive.",
+      "Her work has been shown at Woolff Gallery, Westbrook Gallery and Blyth Gallery in London, at Art London, Art Ireland and the Glasgow Art Fair, and at ICA Singapore. It is held in private collections in the UK, Switzerland, Greece, Australia, Italy and the USA."],
+     f'<a class="btn btn-dark" href="{ART_SITE}" target="_blank" rel="noopener">Visit limorchenart.com</a>')}
+
+<section class="find st-road">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">In the restaurants</span><h2>Made for the rooms you eat in</h2></div>
+      <p>Each restaurant has work by Limor on its walls, shelves or ceiling.</p>
+    </div>
+    <div class="find-grid">
+      {art_place(IMG['art_dining'], "Framed works by Limor Chen along the dining room wall at Delamina Townhouse", "Covent Garden", "Delamina Townhouse", "A series of framed works runs along the dining room wall, with sculpture and rope work in the Arts Room upstairs.", "townhouse.html", "Visit the Townhouse")}
+      {art_place(IMG['east_rope'], "The dining room at Delamina EAST, with knotted rope and hanging plants", "Shoreditch", "Delamina EAST", "Knotted rope and hanging plants in the dining room on Commercial Street.", "east.html", "Visit EAST", "left center")}
+      {art_place(IMG['mary_interior'], "The dining room at Delamina in Marylebone", "Marylebone", "Delamina in Marylebone", "A ceiling installation hangs over the dining room on Marylebone Lane.", "marylebone.html", "Visit Marylebone", "center top")}
+    </div>
+  </div>
+</section>
+
+<section class="find art-works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">The work</span><h2>Sculpture and rope</h2></div>
+    </div>
+    <div class="art-pair">
+      <figure class="reveal"><img src="{IMG['art_reclining']}" alt="Sculpture of a reclining figure by Limor Chen" loading="lazy" data-sizes="(max-width: 760px) 92vw, 62vw"><figcaption>Sculpture, Delamina Townhouse</figcaption></figure>
+      <figure class="reveal"><img src="{IMG['art_rope']}" alt="Framed rope work by Limor Chen" loading="lazy" data-sizes="(max-width: 760px) 92vw, 28vw"><figcaption>Rope work, Delamina Townhouse</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="find art-more">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">See more</span><h2>The full body of work</h2></div>
+      <p>Limor&rsquo;s own website has each series in full, along with her installations.</p>
+    </div>
+    <div class="chips">{_series}</div>
+    <div class="btn-row"><a class="btn btn-solid" href="{ART_SITE}" target="_blank" rel="noopener">Visit limorchenart.com</a><a class="btn" href="our-story.html">Our story</a><a class="btn" href="cookbook.html">The cookbook</a></div>
+  </div>
+</section>
+</main>
+"""
+art += FOOTER
+
+
+# ---------------------------------------------------------------- JOIN US
+JOIN_MAIL = "team@delaminakitchen.co.uk"
+
+
+def role_card(img, alt, title, subject, pos="center"):
+    href = f"mailto:{JOIN_MAIL}?subject=CV%20Application%3A%20{subject}"
+    return f"""<article class="fcard reveal">
+      <span class="fcard-img"><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></span>
+      <span class="eyebrow">Vacancies currently available</span>
+      <h3>{title}</h3>
+      <p>Email us your CV and tell us which restaurant you would like to work at: Marylebone, Shoreditch or Covent Garden.</p>
+      <div class="btn-row"><a class="btn btn-solid btn-sm" href="{href}">Email us your CV</a></div>
+    </article>"""
+
+
+join = head("Join us — Delamina", "Front of house and kitchen vacancies at Delamina's London restaurants. Email your CV to team@delaminakitchen.co.uk.")
+join += header("story")
+join += f"""
+<main>
+{page_hero(kb_img(IMG['family_tiberias'], "center 30%"), "Join us", "Come and work with us", "Front of house and kitchen vacancies currently available.", low=True)}
+
+{intro("Join the team", "We are looking for people who are as colourful and interesting as the flavours we bring together in our menu",
+       ["Front of house and kitchen vacancies currently available.",
+        "If you are as excited about food as we are and have a passion for hospitality, you could be our perfect team mate!"],
+       "How to apply",
+       [("Send", "Your CV"), ("To", f'<a href="mailto:{JOIN_MAIL}?subject=CV%20Application">{JOIN_MAIL}</a>'), ("Tell us", "The role and the restaurant you have in mind")],
+       f'<a class="btn btn-dark" href="mailto:{JOIN_MAIL}?subject=CV%20Application">Email us your CV</a>')}
+
+<section id="roles" class="find st-road">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Join us</span><h2>Current roles</h2></div>
+      <p>Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden.</p>
+    </div>
+    <div class="find-grid find-2 roles">
+      {role_card(IMG['town_2'], "A member of the team carrying a tray of glasses at Delamina Townhouse", "Front of house", "Front%20of%20house", "center 25%")}
+      {role_card(IMG['lamb'], "A plate of lamb from the Delamina kitchen", "Kitchen", "Kitchen")}
+    </div>
+  </div>
+</section>
+</main>
+"""
+join += FOOTER
+
+
 pages = {
     "index.html": home, "marylebone.html": marylebone, "east.html": east, "townhouse.html": townhouse,
     "private-dining.html": pd, "our-story.html": story, "whats-on.html": won, "gift-cards.html": gifts, "privacy.html": privacy,
-    "restaurants.html": restaurants, "christmas.html": xmas, "brunch.html": brunch, "pour-and-plate.html": pour, "menus.html": menus_hub, "menu-marylebone.html": menu_marylebone, "menu-east.html": menu_east, "menu-townhouse.html": menu_townhouse, "faq.html": faq_page, "cookbook.html": cookbook, "new-years-eve.html": nye, "404.html": notfound,
+    "restaurants.html": restaurants, "christmas.html": xmas, "brunch.html": brunch, "pour-and-plate.html": pour, "menus.html": menus_hub, "menu-marylebone.html": menu_marylebone, "menu-east.html": menu_east, "menu-townhouse.html": menu_townhouse, "faq.html": faq_page, "cookbook.html": cookbook, "new-years-eve.html": nye, "art.html": art, "join-us.html": join, "404.html": notfound,
 }
 here = os.path.dirname(os.path.abspath(__file__))
 for name, html in pages.items():

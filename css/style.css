@@ -986,3 +986,34 @@ video.hero-img{background:var(--sand)}
 /* Hero still: the right picture for the screen, painted before any script runs */
 .hero-video{background:var(--pd) center/cover no-repeat}
 @media (max-width:760px){.hero-video{background-image:var(--pm,var(--pd))}}
+
+/* FAMILY PHOTOGRAPHS, LIMOR'S ART, JOIN US (10 Dec) */
+.fam{background:var(--light);padding:clamp(56px,7vw,112px) 0}
+.fam-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,104px);align-items:center}
+.fam-photo{margin:0;padding:clamp(8px,1vw,14px);background:#fff;box-shadow:0 14px 40px rgba(33,37,41,.14)}
+.fam-photo img{display:block;width:100%;height:auto}
+.fam-body .eyebrow{display:block;margin-bottom:14px}
+.fam-body h2{font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.1}
+.fam-body p{margin-top:18px;max-width:520px;font-size:17px}
+.fam-body .link{display:inline-block;margin-top:24px}
+@media (max-width:860px){.fam-grid{grid-template-columns:1fr}}
+.fam-sec{scroll-margin-top:80px}
+.fam-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px) clamp(20px,3vw,48px);align-items:start}
+.fam-wall figure{margin:0}
+.fam-wall figcaption{margin-top:16px;font-size:15px;max-width:560px}
+.fam-wall figcaption b{display:block;margin-bottom:6px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive-dark)}
+@media (max-width:700px){.fam-wall{grid-template-columns:1fr}}
+.art-works{padding-bottom:0}
+.art-pair{display:grid;grid-template-columns:2.34fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:start}
+.art-pair figure{margin:0}
+.art-pair img{display:block;width:100%;height:auto}
+.art-pair figcaption{margin-top:12px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe-text)}
+@media (max-width:760px){.art-pair{grid-template-columns:1fr;gap:28px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{padding:11px 16px;border:1px solid var(--sand);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:border-color .2s,background .2s}
+.chips a:hover{border-color:var(--charcoal);background:var(--light)}
+.art-more .btn-row{margin-top:32px}
+.roles .fcard p{max-width:460px}
+.mp-intro{max-width:680px;margin-left:auto;margin-right:auto}
+.mp-wine-intro{margin-top:44px}
+@media (max-width:860px){.duo-media.keep{aspect-ratio:4/5}}

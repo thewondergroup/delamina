@@ -64,3 +64,11 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Hero videos carry no `src` in the page: `js/main.js` adds it after the page has loaded. Don't add a `<source>` tag inside a hero `<video>`, or the video downloads before everything else.
 - The hero still is chosen for the screen size by `_hero_still()` in `build.py` (phones fetch only the phone still).
 - Phone-sized photos (900px) are saved at quality 72 in `tools/make_webp.py`.
+
+## Added 10 Dec
+
+- `art.html`: Limor's art. Facts are taken from limorchenart.com. Photos: `images/art-*.jpg` and `images/east-rope.jpg`. Better in-situ photos of EAST and the Marylebone ceiling installation are due from the client; swap them into the three cards under "In the restaurants".
+- `join-us.html`: the current roles page (front of house and kitchen), applications by email to team@delaminakitchen.co.uk. The old `/join-us/` address forwards here. To list specific vacancies, add `role_card(...)` lines in `build.py`.
+- Family photographs: `FAMILY` in `build.py` holds each restaurant's business card photo and its caption (the owners' wording). Shown on each restaurant page and on Our Story (`#family`). `images/family-uruguay.jpg` is cut from a small caption sheet and should be replaced with the original scan. `images/family-album.jpg` has no caption yet.
+- Wine: `WINE_BLURB` in `build.py` is the owners' wording, used on the three wine lists, Our Story and Pour & Plate.
+
