@@ -77,3 +77,11 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Townhouse cocktails and wine list replaced from the owners' Word document "WINE + NEW COCKTAILS" (`data/menus.json`, keys `townhouse.cocktails` and `townhouse.wine`).
 - Art page copy is now the owners' wording (heading, intro, bio).
 
+## 11 Dec review with Amir (applied 15 Dec)
+
+- Order is always EAST, Marylebone, Townhouse.
+- Private dining: occasions come before the brochure; brochure block is one line; space descriptions are the owners' wording. No Green Room in Marylebone. Townhouse Drawing Room and Arts Room hold 30 each, no exclusive hire of the house. EAST whole restaurant seats 60.
+- The family photograph block is no longer on the restaurant pages (Our Story only). `family_block()` is still in `build.py` if it is wanted back.
+- Newsletter pop-up now has name and email fields and keeps the visitor on the page. IT DOES NOT SAVE ANYTHING YET: `js/main.js` has a placeholder where the SevenRooms sign-up code goes. The footer and "Join the mailing list" links still open the SevenRooms sign-up page.
+- Still to do from that meeting: the photo session (menu cards and "Happening at" cards use photos from the wrong restaurants, cookbook cover and book photos, a Shoreditch House picture, the EAST card photo without circles), a name for the front section at EAST, and the EAST, Townhouse, What's On and art pages, which were not reached.
+

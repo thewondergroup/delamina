@@ -6,15 +6,6 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 
 ## Restaurants
 
-### Delamina in Marylebone (Marylebone)
-- Address: 56–58 Marylebone Lane, London W1U 2NX
-- Phone: 020 3026 6810
-- Email: info@delaminamarylebone.co.uk
-- Booking times: Monday – Friday 12 – 3.30pm · 5 – 9.30pm; Saturday Brunch 10.30am – 3.15pm · 5 – 9.30pm; Sunday Brunch 10.30am – 3.15pm · 5 – 9pm. Open for two hours after the last booking.
-- Book a table: https://www.sevenrooms.com/explore/delaminamarylebone/reservations/create/search/?venues=delaminamarylebone,delaminatownhouse,delaminaeast
-- Page: https://www.delaminakitchen.co.uk/marylebone.html
-- Menus with prices: https://www.delaminakitchen.co.uk/menu-marylebone.html
-
 ### Delamina EAST (Shoreditch)
 - Address: 151–153 Commercial Street, London E1 6BJ
 - Phone: 020 7078 0770
@@ -23,6 +14,15 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 - Book a table: https://www.sevenrooms.com/explore/delaminaeast/reservations/create/search/?venues=delaminaeast,delaminatownhouse,delaminamarylebone
 - Page: https://www.delaminakitchen.co.uk/east.html
 - Menus with prices: https://www.delaminakitchen.co.uk/menu-east.html
+
+### Delamina in Marylebone (Marylebone)
+- Address: 56–58 Marylebone Lane, London W1U 2NX
+- Phone: 020 3026 6810
+- Email: info@delaminamarylebone.co.uk
+- Booking times: Monday – Friday 12 – 3.30pm · 5 – 9.30pm; Saturday Brunch 10.30am – 3.15pm · 5 – 9.30pm; Sunday Brunch 10.30am – 3.15pm · 5 – 9pm. Open for two hours after the last booking.
+- Book a table: https://www.sevenrooms.com/explore/delaminamarylebone/reservations/create/search/?venues=delaminamarylebone,delaminatownhouse,delaminaeast
+- Page: https://www.delaminakitchen.co.uk/marylebone.html
+- Menus with prices: https://www.delaminakitchen.co.uk/menu-marylebone.html
 
 ### Delamina Townhouse (Covent Garden)
 - Address: 13–15 Tavistock Street, London WC2E 7PS
@@ -35,16 +35,17 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 
 ## Key facts
 
-- Where are the Delamina restaurants? There are three, all in London: Delamina in Marylebone at 56–58 Marylebone Lane, W1U 2NX; Delamina EAST at 151–153 Commercial Street, Shoreditch, E1 6BJ; and Delamina Townhouse at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.
-- Which Delamina is closest to me? Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland.
+- Where are the Delamina restaurants? There are three, all in London: Delamina EAST at 151–153 Commercial Street, Shoreditch, E1 6BJ; Delamina in Marylebone at 56–58 Marylebone Lane, W1U 2NX; and Delamina Townhouse at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.
+- Is Delamina child friendly? Our restaurants are busy and space is tight, so we don't recommend coming with young children in the evening or at our busiest times. If you plan to bring a pram, please let us know in advance so we can make sure there is space for it.
+- Which Delamina is closest to me? Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland.
 - What kind of food does Delamina serve? Eastern Mediterranean food: seasonal dishes inspired by co-founder Limor Chen's home cooking. Expect charcoal grilling and roasting, plenty of herbs and spices, many vegetarian dishes, and plates made for sharing.
 - What are Delamina's opening times? Marylebone takes bookings Monday to Friday 12–3.30pm and 5–9.30pm, with brunch from 10.30am at weekends. EAST takes bookings from 12pm on weekdays and 11am at weekends, until 9.30pm (8.30pm on Sundays). The Townhouse takes bookings Monday to Saturday 12–9.30pm and Sunday 12–4pm. Each restaurant stays open for two hours after the last booking.
-- How do I book a table? Book online for Marylebone, EAST or the Townhouse, or call the restaurant.
+- How do I book a table? Book online for EAST, Marylebone or the Townhouse, or call the restaurant.
 - Is Delamina open on New Year's Eve? Yes. All three restaurants are open as usual on New Year's Eve with the full à la carte menu. See New Year's Eve at Delamina.
 - Is there a service charge? A discretionary service charge is added to the bill and is shared in full between the team.
 - Does Delamina have vegetarian, vegan and gluten-free options? Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on every menu.
 - Can Delamina cater for allergies? The food is prepared in a kitchen where nuts and other allergens are present. Tell your server about any allergy or intolerance before you order.
-- Does Delamina serve brunch? Yes, at Marylebone and EAST on Saturdays, Sundays and bank holidays. See brunch at Delamina.
+- Does Delamina serve brunch? Yes, at EAST and Marylebone on Saturdays, Sundays and bank holidays. See brunch at Delamina.
 - Is there a pre-theatre menu? Yes, at Delamina Townhouse in Covent Garden: £27.5 per person for kubaneh to share, a starter and a main. See the pre-theatre menu.
 - Where can I see the menus and prices? Every current menu is on the menus page, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and the wine lists.
 - What is Pour & Plate? Pour & Plate is Delamina's series of wine dinners. Dates are announced to the mailing list first.
@@ -57,54 +58,54 @@ The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and r
 - Who made the art in the Delamina restaurants? Co-founder Limor Chen, who is an established artist as well as a chef. Every piece in the restaurants was made by her for the space it lives in. See Limor’s art.
 - How do I apply for a job at Delamina? Front of house and kitchen vacancies are on the Join us page. Email your CV to team@delaminakitchen.co.uk.
 - Who owns Delamina? Delamina is family run by husband and wife Limor and Amir. It began as a residency at Shoreditch House. Read our story.
-- How many guests can Delamina host for a private event? From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. The Drawing Room and the Arts Room at the Townhouse hold up to 50 each, and the Garden Room at EAST holds up to 30.
-- Which Delamina restaurants have private dining rooms? All three: Delamina in Marylebone (Marylebone Lane, W1), Delamina EAST (Commercial Street, Shoreditch, E1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively.
+- How many guests can Delamina host for a private event? From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. At EAST the Garden Room holds up to 30 and the whole restaurant seats up to 60. The Drawing Room and the Arts Room at the Townhouse hold up to 30 each.
+- Which Delamina restaurants have private dining rooms? All three: Delamina EAST (Commercial Street, Shoreditch, E1), Delamina in Marylebone (Marylebone Lane, W1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively.
 - Is there a private dining room in Marylebone? Yes. At Delamina in Marylebone the Family Room downstairs seats 25 to 35 guests, and both floors can be hired exclusively for up to 75 seated or 120 standing. See private dining in Marylebone.
 - Is there a private dining room in Shoreditch? Yes. Delamina EAST on Commercial Street has three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. See private dining in Shoreditch.
-- Is there a private dining room in Covent Garden? Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 50 each. See private dining in Covent Garden.
+- Is there a private dining room in Covent Garden? Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 30 each. See private dining in Covent Garden.
 - What do private dining menus cost? Events are served from set sharing menus priced per guest. The sample menus and current pricing are in the private dining brochure.
 - Can you cater for vegetarian, vegan and gluten-free guests? Yes. Vegetarian, vegan and gluten-free guests are covered as standard on the sharing menus. Tell the team about any allergies when you enquire.
 - How do I enquire about private dining? Use the enquiry form on this page, or call the restaurant directly. The private dining brochure has the sample menus, pricing and floor plans.
 - Can I book a Christmas party at Delamina? Yes. The Christmas Feast runs from 23 November to 24 December for groups of 8 up to exclusive hire, from £64 per guest.
-- When is the Delamina Christmas menu available? The Christmas Feast is served from 23 November to 24 December 2026 at Delamina in Marylebone, Delamina EAST and Delamina Townhouse.
-- How much is the Christmas menu at Delamina? The Christmas Feast is £67 per guest at Marylebone, £64 per guest at EAST and £69 per guest at the Townhouse.
+- When is the Delamina Christmas menu available? The Christmas Feast is served from 23 November to 24 December 2026 at Delamina EAST, Delamina in Marylebone and Delamina Townhouse.
+- How much is the Christmas menu at Delamina? The Christmas Feast is £64 per guest at EAST, £67 per guest at Marylebone and £69 per guest at the Townhouse.
 - How many people do I need for the Christmas Feast? The Feast is for groups of 8 or more, up to exclusive hire of the restaurant.
 - What is on the Christmas Feast menu? A sharing menu: house dips and starters, then platters of charcoal-grilled sirloin, salmon and duck breast with spiced vegetables, and desserts to finish. Dishes vary a little between the three restaurants.
 - Are there vegetarian and vegan options on the Christmas menu? Yes. Vegetarian and vegan guests have their own dishes at each course.
 - How do I book a Christmas party at Delamina? Email the restaurant you would like with your date and numbers, or use the private dining enquiry form.
-- Is Delamina open on New Year's Eve? Yes. Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden are all open as usual on New Year's Eve, Thursday 31 December 2026.
+- Is Delamina open on New Year's Eve? Yes. Delamina EAST in Shoreditch, Delamina in Marylebone and Delamina Townhouse in Covent Garden are all open as usual on New Year's Eve, Thursday 31 December 2026.
 - Is there a set menu at Delamina on New Year's Eve? No. All three restaurants serve the full à la carte menu on New Year's Eve, as on any other evening.
-- How do I book a table for New Year's Eve? Book online in the usual way for Marylebone, EAST or the Townhouse, or call the restaurant.
+- How do I book a table for New Year's Eve? Book online in the usual way for EAST, Marylebone or the Townhouse, or call the restaurant.
 - Can I book a private space for New Year's Eve? Each restaurant has private spaces for groups. Use the private dining enquiry form and the team will tell you what is free on the night.
 - When is brunch served at Delamina? On Saturdays, Sundays and bank holidays: 10.30am to 3.15pm at Delamina in Marylebone, and 11am to 3.30pm at Delamina EAST in Shoreditch.
-- Which Delamina restaurants serve brunch? Delamina in Marylebone (56–58 Marylebone Lane, W1) and Delamina EAST (151–153 Commercial Street, Shoreditch, E1).
+- Which Delamina restaurants serve brunch? Delamina EAST (151–153 Commercial Street, Shoreditch, E1) and Delamina in Marylebone (56–58 Marylebone Lane, W1).
 - What is on the Delamina brunch menu? Eastern Mediterranean brunch dishes such as shakshuka, egg dishes served with a spread of mazetim and warm pita, and halva French toast, alongside the all-day Delamina menu. See the Marylebone and EAST brunch menus.
-- Do I need to book for brunch? Booking is recommended. Book Marylebone or EAST online.
+- Do I need to book for brunch? Booking is recommended. Book EAST or Marylebone online.
 - Is there a brunch menu for groups? Yes. Delamina in Marylebone has two brunch sharing menus for groups, at £33 and £39 per guest.
 
 ## Pages
 
-- [Delamina](https://www.delaminakitchen.co.uk/): Eastern Mediterranean home cooking from Limor and Amir at three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden.
-- [Delamina in Marylebone](https://www.delaminakitchen.co.uk/marylebone.html): Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, a short walk from Bond Street. Book a table, see the menus or plan a private event.
+- [Delamina](https://www.delaminakitchen.co.uk/): Eastern Mediterranean home cooking from Limor and Amir at three London restaurants: EAST in Shoreditch, Marylebone and the Townhouse in Covent Garden.
+- [Delamina in Marylebone](https://www.delaminakitchen.co.uk/marylebone.html): Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, two minutes' walk from Bond Street. Book a table, see the menus or plan a private event.
 - [Delamina EAST](https://www.delaminakitchen.co.uk/east.html): Delamina EAST on Commercial Street, Shoreditch: Eastern Mediterranean sharing plates, weekend brunch and three private dining rooms near Spitalfields.
-- [Delamina Townhouse](https://www.delaminakitchen.co.uk/townhouse.html): A Georgian townhouse on Tavistock Street, Covent Garden. Eastern Mediterranean cooking, a £27.5 pre-theatre menu, cocktails and private rooms for up to 50.
-- [Private dining in London](https://www.delaminakitchen.co.uk/private-dining.html): Private dining rooms and exclusive hire in Marylebone, Shoreditch and Covent Garden. Rooms for 8 to 120 guests with Eastern Mediterranean sharing menus.
+- [Delamina Townhouse](https://www.delaminakitchen.co.uk/townhouse.html): A Georgian townhouse on Tavistock Street, Covent Garden. Eastern Mediterranean cooking, a £27.5 pre-theatre menu, cocktails and private spaces for up to 30.
+- [Private dining in London](https://www.delaminakitchen.co.uk/private-dining.html): Private dining rooms and exclusive hire in Shoreditch, Marylebone and Covent Garden. Rooms for 8 to 120 guests with Eastern Mediterranean sharing menus.
 - [Our story](https://www.delaminakitchen.co.uk/our-story.html): Delamina is run by husband and wife Limor and Amir. It began as a residency at Shoreditch House and is now three London restaurants and a cookbook.
 - [What's on at Delamina](https://www.delaminakitchen.co.uk/whats-on.html): What's on at Delamina: the Christmas Feast, weekend brunch, Pour & Plate wine dinners, New Year's Eve and pre-theatre dining in Covent Garden.
-- [Gift cards & My Tel Aviv Table cookbook](https://www.delaminakitchen.co.uk/gift-cards.html): Delamina e-gift cards for Marylebone, EAST and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table.
-- [Our restaurants](https://www.delaminakitchen.co.uk/restaurants.html): Delamina's three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden. Addresses, booking times and links to each.
+- [Gift cards & My Tel Aviv Table cookbook](https://www.delaminakitchen.co.uk/gift-cards.html): Delamina e-gift cards for EAST, Marylebone and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table.
+- [Our restaurants](https://www.delaminakitchen.co.uk/restaurants.html): Delamina's three London restaurants: EAST in Shoreditch, Marylebone and the Townhouse in Covent Garden. Addresses, booking times and links to each.
 - [Christmas at Delamina](https://www.delaminakitchen.co.uk/christmas.html): The Delamina Christmas Feast: a sharing menu of charcoal-grilled sirloin, salmon and duck from £64 per guest. 23 November to 24 December, groups of 8 and up.
-- [Brunch at Delamina](https://www.delaminakitchen.co.uk/brunch.html): Eastern Mediterranean weekend brunch at Delamina in Marylebone and Delamina EAST: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays.
+- [Brunch at Delamina](https://www.delaminakitchen.co.uk/brunch.html): Eastern Mediterranean weekend brunch at Delamina EAST and Delamina in Marylebone: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays.
 - [Pour & Plate](https://www.delaminakitchen.co.uk/pour-and-plate.html): Pour & Plate is Delamina's series of wine dinners: one producer, their wines and a menu written to match. Dates go to the mailing list first.
-- [Menus](https://www.delaminakitchen.co.uk/menus.html): The current menus at Delamina in Marylebone, EAST and Townhouse, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine.
+- [Menus](https://www.delaminakitchen.co.uk/menus.html): The current menus at Delamina EAST, Marylebone and Townhouse, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine.
 - [Delamina in Marylebone menu](https://www.delaminakitchen.co.uk/menu-marylebone.html): The Delamina in Marylebone menus with prices: à la carte, weekend brunch, sharing menus for groups, the Christmas Feast and the wine list.
 - [Delamina EAST menu](https://www.delaminakitchen.co.uk/menu-east.html): The Delamina EAST menus with prices: à la carte, weekend brunch specials, sharing menus for groups, the Christmas Feast and the wine list.
 - [Delamina Townhouse menu](https://www.delaminakitchen.co.uk/menu-townhouse.html): The Delamina Townhouse menus with prices: à la carte, the £27.5 pre-theatre menu, sharing menus, the Christmas Feast, cocktails and wine.
 - [FAQs](https://www.delaminakitchen.co.uk/faq.html): Answers to common questions about Delamina's three London restaurants: opening times, booking, dietary options, brunch, private dining and Christmas.
 - [My Tel Aviv Table](https://www.delaminakitchen.co.uk/cookbook.html): My Tel Aviv Table is the debut cookbook from Limor Chen, co-founder and Executive Chef of Delamina. Signed copies at the restaurants, and on sale online.
-- [New Year's Eve at Delamina](https://www.delaminakitchen.co.uk/new-years-eve.html): Delamina in Marylebone, Delamina EAST and Delamina Townhouse are open as usual on New Year's Eve, Thursday 31 December 2026, with the full à la carte menu.
+- [New Year's Eve at Delamina](https://www.delaminakitchen.co.uk/new-years-eve.html): Delamina EAST, Delamina in Marylebone and Delamina Townhouse are open as usual on New Year's Eve, Thursday 31 December 2026, with the full à la carte menu.
 - [Limor Chen's art](https://www.delaminakitchen.co.uk/art.html): Limor Chen, co-founder and Executive Chef of Delamina, is also an established artist. Every artwork in the three restaurants was made by her for the space it lives in.
-- [Join us](https://www.delaminakitchen.co.uk/join-us.html): Front of house and kitchen vacancies at Delamina in Marylebone, Shoreditch and Covent Garden. Email your CV to team@delaminakitchen.co.uk.
+- [Join us](https://www.delaminakitchen.co.uk/join-us.html): Front of house and kitchen vacancies at Delamina in Shoreditch, Marylebone and Covent Garden. Email your CV to team@delaminakitchen.co.uk.
 
 ## Optional
 

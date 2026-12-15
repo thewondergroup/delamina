@@ -88,9 +88,9 @@ NAV = [
 
 # Dropdowns in the phone menu (the last link in each is the "see all" link)
 MOBILE_SUBS = {
-    "restaurants": [("Delamina in Marylebone", "marylebone.html"), ("Delamina EAST", "east.html"), ("Delamina Townhouse", "townhouse.html"), ("All restaurants", "restaurants.html")],
-    "menus": [("Marylebone menus", "menu-marylebone.html"), ("EAST menus", "menu-east.html"), ("Townhouse menus", "menu-townhouse.html"), ("All menus", "menus.html")],
-    "private-dining": [("Marylebone", "private-dining.html#marylebone"), ("Shoreditch", "private-dining.html#shoreditch"), ("Covent Garden", "private-dining.html#covent-garden"), ("Make an enquiry", "private-dining.html#enquire"), ("Private dining overview", "private-dining.html")],
+    "restaurants": [("Delamina EAST", "east.html"), ("Delamina in Marylebone", "marylebone.html"), ("Delamina Townhouse", "townhouse.html"), ("All restaurants", "restaurants.html")],
+    "menus": [("EAST menus", "menu-east.html"), ("Marylebone menus", "menu-marylebone.html"), ("Townhouse menus", "menu-townhouse.html"), ("All menus", "menus.html")],
+    "private-dining": [("Shoreditch", "private-dining.html#shoreditch"), ("Marylebone", "private-dining.html#marylebone"), ("Covent Garden", "private-dining.html#covent-garden"), ("Make an enquiry", "private-dining.html#enquire"), ("Private dining overview", "private-dining.html")],
     "story": [("Limor &amp; Amir", "our-story.html"), ("Limor&rsquo;s art", "art.html"), ("The cookbook", "cookbook.html"), ("Join us", "join-us.html"), ("Our story", "our-story.html")],
     "whats-on": [("Christmas at Delamina", "christmas.html"), ("Brunch at Delamina", "brunch.html"), ("Pour &amp; Plate", "pour-and-plate.html"), ("New Year's Eve", "new-years-eve.html"), ("Everything that's on", "whats-on.html")],
 }
@@ -108,9 +108,9 @@ def mcol(img, eyebrow, title, page, links):
 
 
 MEGA = {
-    "restaurants": '<div class="mega-grid mega-3">' + mcard("marylebone.html", "mary-exterior", "Marylebone", "Delamina in Marylebone", "56–58 Marylebone Lane, W1") + mcard("east.html", "east_2", "Shoreditch", "Delamina EAST", "151–153 Commercial Street, E1") + mcard("townhouse.html", "drawing", "Covent Garden", "Delamina Townhouse", "13–15 Tavistock Street, WC2") + "</div>",
-    "menus": '<div class="mega-grid mega-3">' + mcol("burrata", "Marylebone", "Delamina in Marylebone", "menu-marylebone.html", [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("prawns-blue", "Shoreditch", "Delamina EAST", "menu-east.html", [("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("fish-table", "Covent Garden", "Delamina Townhouse", "menu-townhouse.html", [("À la carte", "a-la-carte"), ("Pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), ("Christmas", "christmas"), ("Cocktails &amp; wine", "drinks")]) + "</div>",
-    "private-dining": '<div class="mega-grid mega-4">' + mcard("private-dining.html#marylebone", "mary-interior", "Marylebone", "Up to 120 guests", "The Family Room, or both floors") + mcard("private-dining.html#shoreditch", "garden", "Shoreditch", "Up to 30 guests", "Green Room, Family Room, Garden Room") + mcard("private-dining.html#covent-garden", "snug", "Covent Garden", "Up to 50 guests", "Big Snug, Drawing Room, Arts Room") + '<div class="mega-cta"><span class="mega-title">Planning something?</span><span class="mega-text">Tell us the occasion and the numbers and we\'ll suggest the room.</span><a class="btn btn-solid btn-sm" href="private-dining.html#enquire">Make an enquiry</a><a class="btn btn-sm" href="private-dining.html#brochure">Get the brochure</a></div></div>',
+    "restaurants": '<div class="mega-grid mega-3">' + mcard("east.html", "east_2", "Shoreditch", "Delamina EAST", "151–153 Commercial Street, E1") + mcard("marylebone.html", "mary-exterior", "Marylebone", "Delamina in Marylebone", "56–58 Marylebone Lane, W1") + mcard("townhouse.html", "drawing", "Covent Garden", "Delamina Townhouse", "13–15 Tavistock Street, WC2") + "</div>",
+    "menus": '<div class="mega-grid mega-3">' + mcol("prawns-blue", "Shoreditch", "Delamina EAST", "menu-east.html", [("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("burrata", "Marylebone", "Delamina in Marylebone", "menu-marylebone.html", [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")]) + mcol("fish-table", "Covent Garden", "Delamina Townhouse", "menu-townhouse.html", [("À la carte", "a-la-carte"), ("Pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), ("Christmas", "christmas"), ("Cocktails &amp; wine", "drinks")]) + "</div>",
+    "private-dining": '<div class="mega-grid mega-4">' + mcard("private-dining.html#shoreditch", "garden", "Shoreditch", "Up to 60 guests", "Green Room, Family Room, Garden Room") + mcard("private-dining.html#marylebone", "mary-interior", "Marylebone", "Up to 120 guests", "The Family Room, or both floors") + mcard("private-dining.html#covent-garden", "snug", "Covent Garden", "Up to 30 guests", "Big Snug, Drawing Room, Arts Room") + '<div class="mega-cta"><span class="mega-title">Planning something?</span><span class="mega-text">Tell us the occasion and the numbers and we\'ll suggest the space.</span><a class="btn btn-solid btn-sm" href="private-dining.html#enquire">Make an enquiry</a><a class="btn btn-sm" href="private-dining.html#brochure">Get the brochure</a></div></div>',
     "story": '<div class="mega-grid mega-4">' + mcard("our-story.html", "founders", "Our story", "Limor &amp; Amir", "Husband and wife, and three London restaurants") + mcard("art.html", "art-dining", "Art", "Limor&rsquo;s art", "Every artwork in our restaurants was created by Limor for the room it lives in") + mcard("cookbook.html", "cauliflower", "Cookbook", "My Tel Aviv Table", "Limor&rsquo;s debut cookbook") + mcard("join-us.html", "family-tiberias", "Join us", "Come and work with us", "Front of house and kitchen vacancies") + "</div>",
     "whats-on": '<div class="mega-grid mega-4">' + mcard("christmas.html", "xmas-table", "Now booking", "Christmas at Delamina", "Feast menus from £64 per guest") + mcard("new-years-eve.html", "cheers", "31 December", "New Year\'s Eve", "Open as usual, à la carte") + mcard("brunch.html", "brunch", "Every weekend", "Weekend brunch", "Marylebone and EAST") + mcard("pour-and-plate.html", "wine", "Wine dinners", "Pour &amp; Plate", "One producer, one long table") + "</div>",
 }
@@ -133,7 +133,7 @@ def head(title, desc, body_class=""):
 """
 
 
-BOOK_CHOICES = [("mary", "Delamina", "in Marylebone, W1"), ("east", "Delamina EAST", "Shoreditch, E1"), ("town", "Delamina Townhouse", "Covent Garden, WC2")]
+BOOK_CHOICES = [("east", "Delamina EAST", "Shoreditch, E1"), ("mary", "Delamina", "in Marylebone, W1"), ("town", "Delamina Townhouse", "Covent Garden, WC2")]
 # Set to ("christmas", "christmas.html", "Christmas") to give a seasonal page its own tab in the main menu
 SEASONAL_TAB = None
 
@@ -187,18 +187,18 @@ FOOTER = f"""<footer class="site-footer" id="contact">
         <nav class="foot-nav" aria-label="Footer"><a href="restaurants.html">Restaurants</a><a href="menus.html">Menus</a><a href="private-dining.html">Private dining</a><a href="whats-on.html">What's on</a><a href="christmas.html">Christmas</a><a href="new-years-eve.html">New Year&rsquo;s Eve</a><a href="brunch.html">Brunch</a><a href="pour-and-plate.html">Pour &amp; Plate</a><a href="our-story.html">Our story</a><a href="art.html">Limor&rsquo;s art</a><a href="cookbook.html">Cookbook</a><a href="gift-cards.html">Gift cards</a><a href="faq.html">FAQs</a><a href="join-us.html">Join us</a></nav>
       </div>
       <div class="col">
-        <h4>Marylebone</h4>
-        <span>56–58 Marylebone Lane<br>London W1U 2NX</span>
-        <a href="tel:+442030266810">020 3026 6810</a>
-        <span class="hrs">Mon–Fri 12–3.30pm, 5–9.30pm<br>Sat 10.30am–3.15pm, 5–9.30pm<br>Sun 10.30am–3.15pm, 5–9pm</span>
-        <a href="marylebone.html" class="small" style="text-decoration:underline;text-underline-offset:4px">Restaurant page</a>
-      </div>
-      <div class="col">
         <h4>EAST</h4>
         <span>151–153 Commercial Street<br>London E1 6BJ</span>
         <a href="tel:+442070780770">020 7078 0770</a>
         <span class="hrs">Mon–Fri 12–9.30pm<br>Sat 11am–9.30pm<br>Sun 11am–8.30pm</span>
         <a href="east.html" class="small" style="text-decoration:underline;text-underline-offset:4px">Restaurant page</a>
+      </div>
+      <div class="col">
+        <h4>Marylebone</h4>
+        <span>56–58 Marylebone Lane<br>London W1U 2NX</span>
+        <a href="tel:+442030266810">020 3026 6810</a>
+        <span class="hrs">Mon–Fri 12–3.30pm, 5–9.30pm<br>Sat 10.30am–3.15pm, 5–9.30pm<br>Sun 10.30am–3.15pm, 5–9pm</span>
+        <a href="marylebone.html" class="small" style="text-decoration:underline;text-underline-offset:4px">Restaurant page</a>
       </div>
       <div class="col">
         <h4>Townhouse</h4>
@@ -208,7 +208,7 @@ FOOTER = f"""<footer class="site-footer" id="contact">
         <a href="townhouse.html" class="small" style="text-decoration:underline;text-underline-offset:4px">Restaurant page</a>
       </div>
     </div>
-    <p class="foot-note"><b>Times shown are booking times.</b> We stay open for two hours after the last booking, and last orders are 15 minutes after the last booking time. Brunch is also served on bank holidays in Marylebone and at EAST.</p>
+    <p class="foot-note"><b>Times shown are booking times.</b> We stay open for two hours after the last booking, and last orders are 15 minutes after the last booking time. Brunch is also served on bank holidays at EAST and in Marylebone.</p>
     <div class="foot-bottom">
       <span>© 2026 Delamina Kitchen</span>
       <span><a href="faq.html">FAQs</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></span>
@@ -222,7 +222,12 @@ FOOTER = f"""<footer class="site-footer" id="contact">
     <span class="nl-eyebrow">The Delamina newsletter</span>
     <strong class="nl-title">Hear it first</strong>
     <p>New menus, events and first word on Christmas. Once or twice a month.</p>
-    <a class="nl-btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Subscribe <b aria-hidden="true">&rarr;</b></a>
+    <form class="nl-form">
+      <label class="sr-only" for="nl-name">Name</label><input id="nl-name" type="text" placeholder="Name" autocomplete="name" required>
+      <label class="sr-only" for="nl-email">Email</label><input id="nl-email" type="email" placeholder="Email" autocomplete="email" required>
+      <button class="nl-btn" type="submit">Subscribe <b aria-hidden="true">&rarr;</b></button>
+    </form>
+    <p class="nl-msg" role="status"></p>
   </div>
 </aside>
 <script src="js/main.js"></script>
@@ -300,21 +305,21 @@ def menu_picker(fixed="", clamp=False):
     """Choose a restaurant, then a menu; the page shows that restaurant's real menu.
     fixed: show only this menu (e.g. "christmas") and hide the menu buttons."""
     vb, mb, fall = "", "", ""
-    for i, k in enumerate(("mary", "east", "town")):
+    for i, k in enumerate(("east", "mary", "town")):
         page, name, tabs = MENU_TABS[k]
         n, a = _VSHORT[k]
         vb += f'<button class="mpick-v" type="button" data-venue="{k}" data-page="{page}" data-book="{BOOK[k]}" data-name="{name}" aria-pressed="{"true" if i == 0 else "false"}">{n}<small>{a}</small></button>'
         btns = "".join(f'<button class="mpick-m" type="button" data-pane="{h}" aria-pressed="{"true" if j == 0 else "false"}">{l}</button>' for j, (l, h) in enumerate(tabs))
         mb += f'<div class="mpick-menus" data-for="{k}"{"" if i == 0 else " hidden"}>{btns}</div>'
         fall += f'<a class="btn" href="{page}{"#" + fixed if fixed else ""}">{name} menus</a>'
-    first = MENU_TABS["mary"]
+    first = MENU_TABS["east"]
     return f"""<div class="mpick" data-mpick{f' data-fixed="{fixed}"' if fixed else ''}{' data-clamp' if clamp else ''}>
       <div class="mpick-row"><span class="mpick-lbl">Restaurant</span><div class="mpick-venues">{vb}</div></div>
       {'' if fixed else f'<div class="mpick-row"><span class="mpick-lbl">Menu</span>{mb}</div>'}
       <div class="mlive" aria-live="polite"><div class="mlive-fallback btn-row">{fall}</div></div>
       <div class="mlive-more" hidden><button class="btn btn-sm" type="button">Show the whole menu</button></div>
       <p class="mnote">Sample menus. Dishes and prices change with the seasons and may differ slightly on the day.</p>
-      <div class="btn-row mpick-go"><a class="btn btn-solid" data-mpick-open href="{first[0]}{"#" + fixed if fixed else ""}">Open the full menus</a><a class="btn" data-mpick-book href="{BOOK["mary"]}" target="_blank" rel="noopener">Book a table</a></div>
+      <div class="btn-row mpick-go"><a class="btn btn-solid" data-mpick-open href="{first[0]}{"#" + fixed if fixed else ""}">Open the full menus</a><a class="btn" data-mpick-book href="{BOOK["east"]}" target="_blank" rel="noopener">Book a table</a></div>
     </div>"""
 
 
@@ -344,8 +349,8 @@ def find_card(key, area, name, img, addr, hrs, phone, page, pos="center"):
     </article>"""
 
 
-home = head("Delamina — Eastern Mediterranean restaurants in Marylebone, Shoreditch & Covent Garden",
-            "Seasonal Eastern Mediterranean home cooking from Limor and Amir, at three London restaurants: Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden.",
+home = head("Delamina — Eastern Mediterranean restaurants in Shoreditch, Marylebone & Covent Garden",
+            "Seasonal Eastern Mediterranean home cooking from Limor and Amir, at three London restaurants: Delamina EAST in Shoreditch, Delamina in Marylebone and Delamina Townhouse in Covent Garden.",
             body_class="home")
 home += header("", announce=False)
 home += f"""
@@ -360,8 +365,8 @@ home += f"""
     <p class="hx-sub">Three sister restaurants from Limor &amp; Amir's family kitchen, each with a character of its own</p>
   </div>
   <nav class="bookbar" aria-label="Book a table">
-    <a href="{BOOK['mary']}" target="_blank" rel="noopener"><span class="bb-k">Book a table</span><span class="bb-v">Marylebone</span><span class="bb-a">Delamina, 56–58 Marylebone Lane, W1</span><b aria-hidden="true">&rarr;</b></a>
     <a href="{BOOK['east']}" target="_blank" rel="noopener"><span class="bb-k">Book a table</span><span class="bb-v">Shoreditch</span><span class="bb-a">Delamina EAST, Commercial Street, E1</span><b aria-hidden="true">&rarr;</b></a>
+    <a href="{BOOK['mary']}" target="_blank" rel="noopener"><span class="bb-k">Book a table</span><span class="bb-v">Marylebone</span><span class="bb-a">Delamina, 56–58 Marylebone Lane, W1</span><b aria-hidden="true">&rarr;</b></a>
     <a href="{BOOK['town']}" target="_blank" rel="noopener"><span class="bb-k">Book a table</span><span class="bb-v">Covent Garden</span><span class="bb-a">Delamina Townhouse, Tavistock Street, WC2</span><b aria-hidden="true">&rarr;</b></a>
   </nav>
 </section>
@@ -374,7 +379,7 @@ home += f"""
     </div>
     <div class="won-grid">
       {wcard('wcard-feature','christmas.html',IMG['xmas_table'],'Now booking','Christmas at Delamina','Feast sharing menus from £64 per guest, for tables of eight up to the whole restaurant.','Festive menus &amp; parties')}
-      {wcard('','brunch.html',IMG['brunch'],'Weekends &amp; bank holidays','Weekend brunch','Shakshuka, the Jaffa–Tel Aviv breakfast and halva French toast, at Marylebone and EAST.','Brunch at Delamina')}
+      {wcard('','brunch.html',IMG['brunch'],'Weekends &amp; bank holidays','Weekend brunch','Shakshukas and mazetim alongside house classics, at EAST and Marylebone.','Brunch at Delamina')}
       {wcard('','menu-townhouse.html#pre-theatre',IMG['fish_table'],'Before the show','Pre-theatre, £27.5','Two courses before the curtain at the Townhouse, moments from the Royal Opera House.','Pre-theatre menu')}
       {wcard('','pour-and-plate.html',IMG['wine'],'Wine dinners','Pour &amp; Plate','One producer, one long table, and a menu to match the bottles.','Next edition')}
       {wcard('','new-years-eve.html',IMG['cheers'],'31 December','New Year\u2019s Eve','All three restaurants are open as usual, with the full à la carte menu.','New Year&rsquo;s Eve at Delamina','center 60%')}
@@ -408,14 +413,14 @@ home += f"""
     <span class="eyebrow">Private dining &amp; events</span>
     <h2 class="pdx-big reveal">A room of your own, and a table to share</h2>
     <div class="pdx-sub reveal">
-      <p>From birthdays and baby showers to engagements, anniversaries and work events. Spaces for 8 to 120 guests in Marylebone, Shoreditch and Covent Garden.</p>
+      <p>From birthdays and baby showers to engagements, anniversaries and work events. Spaces for 8 to 120 guests in Shoreditch, Marylebone and Covent Garden.</p>
       <div class="btn-row"><a class="btn btn-dark" href="private-dining.html#brochure">Get the brochure</a><a class="btn" href="private-dining.html#enquire">Make an enquiry</a><a class="btn" href="private-dining.html">More information</a></div>
     </div>
   </div>
   <div class="wrap pd3">
+    {pd_card(IMG['garden'], 'Delamina EAST', 'Shoreditch', 'up to 60', 'private-dining.html#shoreditch')}
     {pd_card(IMG['mary_interior'], 'Delamina', 'in Marylebone', 'up to 120', 'private-dining.html#marylebone')}
-    {pd_card(IMG['garden'], 'Delamina EAST', 'Shoreditch', 'up to 30', 'private-dining.html#shoreditch')}
-    {pd_card(IMG['drawing'], 'Delamina Townhouse', 'Covent Garden', 'up to 50', 'private-dining.html#covent-garden')}
+    {pd_card(IMG['drawing'], 'Delamina Townhouse', 'Covent Garden', 'up to 30', 'private-dining.html#covent-garden')}
   </div>
 </section>
 
@@ -423,11 +428,11 @@ home += f"""
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Our restaurants</span><h2>Find your Delamina</h2></div>
-      <p>Eastern Mediterranean restaurants in Marylebone, Shoreditch and Covent Garden, open every day. Three sister restaurants: the cooking style is shared; the menu, the room and the mood are each restaurant's own.</p>
+      <p>Eastern Mediterranean restaurants in Shoreditch, Marylebone and Covent Garden, open every day. Three sister restaurants: the cooking style is shared; the menu, the room and the mood are each restaurant's own.</p>
     </div>
     <div class="find-grid">
-      {find_card('mary','Marylebone','Delamina in Marylebone',IMG['mary_exterior'],'56–58 Marylebone Lane, London W1U 2NX','Mon–Fri 12–3.30pm &amp; 5–9.30pm<br>Sat &amp; Sun brunch from 10.30am, dinner from 5pm',('020 3026 6810','+442030266810'),'marylebone.html')}
       {find_card('east','Shoreditch','Delamina EAST',IMG['east_2'],'151–153 Commercial Street, London E1 6BJ','Mon–Fri 12–9.30pm<br>Sat 11am–9.30pm · Sun 11am–8.30pm',('020 7078 0770','+442070780770'),'east.html','center 40%')}
+      {find_card('mary','Marylebone','Delamina in Marylebone',IMG['mary_exterior'],'56–58 Marylebone Lane, London W1U 2NX','Mon–Fri 12–3.30pm &amp; 5–9.30pm<br>Sat &amp; Sun brunch from 10.30am, dinner from 5pm',('020 3026 6810','+442030266810'),'marylebone.html')}
       {find_card('town','Covent Garden','Delamina Townhouse',IMG['drawing'],'13–15 Tavistock Street, London WC2E 7PS','Mon–Sat 12–9.30pm<br>Sun 12–4pm',('020 4586 5555','+442045865555'),'townhouse.html')}
     </div>
   </div>
@@ -490,9 +495,9 @@ VENUES = {
         area="Marylebone", name="Delamina in Marylebone",
         title="Delamina in Marylebone — Eastern Mediterranean restaurant, Marylebone Lane",
         desc="Delamina in Marylebone: Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, with private dining for 8 to 120.",
-        tag="Our neighbourhood restaurant, a step off Marylebone High Street",
-        statement="Two floors on Marylebone Lane, a charcoal grill, and a table that fills up with plates",
-        about="Come for a long lunch, a candlelit dinner or brunch at the weekend, when the shakshuka and the Jaffa–Tel Aviv breakfast take over until mid-afternoon. Downstairs, the Family Room seats up to 35 for parties.",
+        tag="A Marylebone Village landmark, a step off the high street",
+        statement="A buzzy restaurant on two floors of Marylebone Lane, with a charcoal grill and a table that fills up with plates",
+        about="Come for a vibrant lunch, a candlelit dinner or brunch at the weekend, when the shakshukas and the mazetim take over until mid-afternoon.",
         facts=["Lunch &amp; dinner daily", "Brunch at weekends &amp; bank holidays", "Private rooms for 8 to 120", "Card payments only"],
         addr="56–58 Marylebone Lane", post="London W1U 2NX", phone=("020 3026 6810", "+442030266810"),
         hours=[("Monday – Friday", "12 – 3.30pm · 5 – 9.30pm"), ("Saturday", "Brunch 10.30am – 3.15pm · 5 – 9.30pm"), ("Sunday", "Brunch 10.30am – 3.15pm · 5 – 9pm")],
@@ -501,17 +506,16 @@ VENUES = {
         menu_reel=("lamb", "Lamb, off the grill"),
         menus=[("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")],
         reels=[("egg", "Egg shawarma, weekend brunch"), ("fish", "Seabass on the charcoal grill"), ("cocktail", "Something to start"), ("dessert", "Save room")],
-        won=[("menu-marylebone.html#brunch", "brunch", "Weekends &amp; bank holidays", "Weekend brunch", "From 10.30am: shakshuka, the Jaffa–Tel Aviv breakfast and halva French toast.", "Brunch menu", "center"),
+        won=[("menu-marylebone.html#brunch", "brunch", "Weekends &amp; bank holidays", "Weekend brunch", "From 10.30am: shakshukas and mazetim alongside house classics.", "Brunch menu", "center"),
              ("menu-marylebone.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £67 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "cheers", "31 December", "New Year’s Eve", "Open as usual, with the full à la carte menu.", "Details", "center 60%")],
         pd_title="The Family Room downstairs, or both floors to yourselves",
         pd_text="Sample menus and floor plans are in the private dining brochure.",
-        rooms=[("The Green Room", "8 – 10 guests", "One table and a closed door, for a small dinner."),
-               ("The Family Room", "25 – 35 guests", "Downstairs, at long tables. Birthdays, team dinners, the whole family."),
+        rooms=[("The Family Room", "25 – 35 guests", "Downstairs, with views of the semi-open kitchen. Mediterranean vibes and a flexible layout."),
                ("Exclusive hire", "75 seated · 120 standing", "Both floors, the bar and the kitchen.")],
         pd_img="mary_interior", pd_anchor="marylebone",
         find="A step off Marylebone High Street",
-        travel="Bond Street station (Elizabeth, Central and Jubilee lines) is about five minutes' walk.",
+        travel="Bond Street station (Elizabeth, Central and Jubilee lines) is just two minutes' walk away. Baker Street is about ten minutes' walk.",
         mapq="Delamina+Marylebone+56-58+Marylebone+Lane+London+W1U+2NX",
     ),
     "east": dict(
@@ -533,12 +537,12 @@ VENUES = {
         won=[("menu-east.html#weekend", "brunch", "Saturdays &amp; Sundays", "Weekend brunch", "Brunch specials until 3.30pm, alongside the full menu.", "Weekend menu", "center"),
              ("menu-east.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £64 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "cheers", "31 December", "New Year’s Eve", "Open as usual, with the full à la carte menu.", "Details", "center 60%")],
-        pd_title="Three private rooms, or the whole restaurant",
+        pd_title="Three private spaces, or the whole restaurant",
         pd_text="Sample menus and floor plans are in the private dining brochure.",
-        rooms=[("The Green Room", "up to 10 guests", "One table, tucked away. Dinners, meetings, small birthdays."),
-               ("The Family Room", "up to 14 guests", "Semi-private, for long-table lunches and dinners."),
-               ("The Garden Room", "up to 30 guests", "Seated dinners for thirty, or drinks and canapés standing."),
-               ("Exclusive hire", "the whole restaurant", "For launches and Christmas parties.")],
+        rooms=[("The Green Room", "up to 10 guests", "One large table, fully private."),
+               ("The Family Room", "up to 14 guests", "Semi-private, one long table."),
+               ("The Garden Room", "up to 30 guests", "A semi-private, plant-filled room for seated dinners of 30 or a canapé party. It can be taken with the front section for added privacy and more seating."),
+               ("The whole restaurant", "up to 60 seated guests", "A flexible space for a larger event.")],
         pd_img="garden", pd_anchor="shoreditch",
         find="Between Spitalfields and Shoreditch High Street",
         travel="Shoreditch High Street (Overground) and Liverpool Street (Elizabeth, Central, Circle and Metropolitan lines, National Rail) are both a short walk.",
@@ -548,11 +552,11 @@ VENUES = {
         slug="townhouse.html", menu="menu-townhouse.html", data="townhouse", video="hero-townhouse",
         area="Covent Garden", name="Delamina Townhouse",
         title="Delamina Townhouse — Eastern Mediterranean restaurant, Covent Garden",
-        desc="Delamina Townhouse: a restored Georgian townhouse on Tavistock Street, Covent Garden. Pre-theatre menu, cocktails and private rooms for up to 50.",
+        desc="Delamina Townhouse: a restored Georgian townhouse on Tavistock Street, Covent Garden. Pre-theatre menu, cocktails and private spaces for up to 30.",
         tag="A calm Georgian oasis in the middle of Covent Garden",
         statement="A restored Georgian townhouse on Tavistock Street, moments from the Royal Opera House",
-        about="Lunch, dinner and a pre-theatre menu at £27.5, with house cocktails made from the same herbs and spices as the kitchen. The private rooms, the Big Snug, the Drawing Room and the Arts Room, host dinners and parties for up to 50.",
-        facts=["Pre-theatre menu, £27.5", "House cocktails", "Private rooms for up to 50", "Open Monday to Sunday"],
+        about="Lunch, dinner and a pre-theatre menu at £27.5, with house cocktails made from the same herbs and spices as the kitchen. The private spaces, the Big Snug, the Drawing Room and the Arts Room, host dinners and parties for up to 30.",
+        facts=["Pre-theatre menu, £27.5", "House cocktails", "Private spaces for up to 30", "Open Monday to Sunday"],
         addr="13–15 Tavistock Street", post="London WC2E 7PS", phone=("020 4586 5555", "+442045865555"),
         hours=[("Monday – Saturday", "12 – 9.30pm"), ("Sunday", "12 – 4pm")],
         today=["12 – 4pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm"],
@@ -563,12 +567,12 @@ VENUES = {
         won=[("menu-townhouse.html#pre-theatre", "fish_table", "Before the show", "Pre-theatre, £27.5", "Two courses before the curtain. Tell us your show time when you book.", "Pre-theatre menu", "center"),
              ("menu-townhouse.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £69 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "cheers", "31 December", "New Year’s Eve", "Open as usual, with the full à la carte menu.", "Details", "center 60%")],
-        pd_title="Three private rooms, or the whole house",
+        pd_title="Three private spaces in a listed Georgian townhouse",
         pd_text="Sample menus and floor plans are in the private dining brochure.",
-        rooms=[("The Big Snug", "up to 20 guests", "One long table and a closed door. Birthdays and board dinners."),
-               ("The Drawing Room", "up to 50 guests", "Tall windows over Tavistock Street. Seated, or standing with drinks."),
-               ("The Arts Room", "up to 50 guests", "Launches, Christmas parties, wedding breakfasts."),
-               ("Exclusive hire", "the whole house", "Every room, for your party.")],
+        rooms=[("The Big Snug", "up to 20 guests", "Low light, one long table, curtains shut."),
+               ("The Drawing Room", "up to 30 guests", "A Georgian masterpiece: large windows, panelled walls, a fireplace."),
+               ("The Arts Room", "up to 30 guests", "Period features meet modern art."),
+               ("Both rooms together", "a flexible space", "The Drawing Room and the Arts Room, taken together.")],
         pd_img="drawing", pd_anchor="covent-garden", tour="tour-townhouse",
         find="Two minutes from the Royal Opera House",
         travel="Covent Garden station (Piccadilly line) is a few minutes' walk. Charing Cross and Temple are also close.",
@@ -620,7 +624,7 @@ def venue_page(key):
     mlinks = "".join(f'<a class="mlink" href="{v["menu"]}#{h}">{l}</a>' for l, h in v["menus"])
     cards = "".join(wcard("", href, IMG[img], when, ttl, txt, cta, pos) for href, img, when, ttl, txt, cta, pos in v["won"])
     rooms_ = "".join(f'<div class="rr"><div class="rr-top"><h3>{n}</h3><span>{c}</span></div><p>{d}</p></div>' for n, c, d in v["rooms"])
-    others = "".join(find_card(k, o["area"], o["name"], IMG[{"mary": "mary_exterior", "east": "east_2", "town": "drawing"}[k]], o["addr"] + ", " + o["post"], "<br>".join(f"{d}: {t}" for d, t in o["hours"]), o["phone"], o["slug"]) for k, o in VENUES.items() if k != key)
+    others = "".join(find_card(k, o["area"], o["name"], IMG[{"mary": "mary_exterior", "east": "east_2", "town": "drawing"}[k]], o["addr"] + ", " + o["post"], "<br>".join(f"{d}: {t}" for d, t in o["hours"]), o["phone"], o["slug"]) for k, o in ((x, VENUES[x]) for x in ("east", "mary", "town")) if k != key)
     short = "EAST" if key == "east" else ("the Townhouse" if key == "town" else "Marylebone")
     h = head(v["title"], v["desc"])
     h += header("restaurants", BOOK[key])
@@ -669,8 +673,6 @@ def venue_page(key):
 </section>
 
 {reels(v["reels"])}
-
-{family_block(key)}
 
 <section class="won vp-won">
   <div class="wrap">
@@ -727,7 +729,7 @@ def rpanel(key):
     img = IMG[{"mary": "mary_exterior", "east": "east_2", "town": "drawing"}[key]]
     today = _json.dumps(v["today"]).replace('"', "&quot;")
     return f"""<article class="rpanel">
-      <img src="{img}" alt="{v["name"]}" {'fetchpriority="high"' if key == "mary" else 'loading="lazy"'} data-sizes="(max-width: 760px) 75vw, (max-width: 960px) 100vw, 60vw">
+      <img src="{img}" alt="{v["name"]}" {'fetchpriority="high"' if key == "east" else 'loading="lazy"'} data-sizes="(max-width: 760px) 75vw, (max-width: 960px) 100vw, 60vw">
       <video muted loop playsinline preload="none" data-hover="video/{v["video"]}-mobile.mp4" aria-hidden="true"></video>
       <div class="rpanel-body">
         <span class="rpanel-area">{v["area"]}</span>
@@ -742,7 +744,7 @@ def rpanel(key):
     </article>"""
 
 
-restaurants = head("Our restaurants — Delamina in Marylebone, EAST and Townhouse", "Delamina's three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden. Addresses, booking times and links to each.")
+restaurants = head("Our restaurants — Delamina EAST, Marylebone and Townhouse", "Delamina's three London restaurants: EAST in Shoreditch, Marylebone and the Townhouse in Covent Garden. Addresses, booking times and links to each.")
 restaurants += header("restaurants")
 restaurants += f"""
 <main class="rest">
@@ -753,8 +755,8 @@ restaurants += f"""
   </div>
 </section>
 <section class="rpanels">
-  {rpanel("mary")}
   {rpanel("east")}
+  {rpanel("mary")}
   {rpanel("town")}
 </section>
 </main>
@@ -783,13 +785,13 @@ def pd_venue(anchor, key, area, name, intro, rooms, img, flip=False, extra="", p
   </div>
   <div class="wrap pdv-body">
     {extra}
-    <div class="pdv-rooms">{cards}</div>
+    <div class="pdv-rooms n{len(rooms)}">{cards}</div>
   </div>
 </section>"""
 
 
 pd = head("Private Dining & Events — Delamina, London",
-          "Private dining rooms and exclusive hire at Delamina in Marylebone, Delamina EAST (Shoreditch) and Delamina Townhouse (Covent Garden). Nine rooms, 8 to 120 guests, sharing menus built for a crowd.")
+          "Private dining rooms and exclusive hire at Delamina EAST (Shoreditch), Delamina in Marylebone and Delamina Townhouse (Covent Garden). Nine spaces, 8 to 120 guests, menus built for sharing.")
 pd += header("private-dining")
 pd += f"""
 <main>
@@ -798,16 +800,25 @@ pd += f"""
   <div class="wrap">
     <span class="eyebrow">Private dining &amp; events</span>
     <h1>Three private dining destinations, one warm Eastern Mediterranean table</h1>
-    <p class="lede" style="max-width:640px">Nine spaces across Marylebone, Shoreditch and Covent Garden, for 8 to 120 guests, with sharing menus built for a crowd and a team who'll tailor the details.</p>
+    <p class="lede" style="max-width:640px">Nine spaces across Shoreditch, Marylebone and Covent Garden, for 8 to 120 guests, with menus built for sharing and a team who'll tailor the details.</p>
     <div class="btn-row" style="margin-top:8px"><a class="btn btn-solid" href="#brochure">Get the brochure</a><a class="btn btn-light" href="#enquire">Make an enquiry</a></div>
   </div>
 </section>
 
 <section class="section-tight bg-light">
-  <div class="wrap stats-row" id="occasions">
+  <div class="wrap stats-row">
     <div class="stat"><b>9</b><span>Spaces</span></div>
     <div class="stat"><b>8 – 120</b><span>Guests</span></div>
     <div class="stat"><b>3</b><span>Neighbourhoods</span></div>
+  </div>
+</section>
+
+<section id="occasions" class="section pd-occ">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0">
+      <div class="stack"><span class="eyebrow">Occasions</span><h2>From birthdays and baby showers to engagements, anniversaries and work events</h2></div>
+      <p class="lede" style="font-size:17px">Seated dinners served from our sharing menus, canapé parties, and exclusive hire for product launches and company events. Vegetarian, vegan and gluten-free guests are covered as standard. Tell us the occasion and the number and we'll suggest the space.</p>
+    </div>
   </div>
 </section>
 
@@ -816,19 +827,12 @@ pd += f"""
     <div class="bro-cover reveal" aria-hidden="true">
       <div class="bro-page">
         <img src="{IMG['drawing']}" alt="" loading="lazy">
-        <div>{LOGO}<b>Private dining<br>&amp; events</b><span>Marylebone &nbsp;·&nbsp; Shoreditch &nbsp;·&nbsp; Covent Garden</span></div>
+        <div>{LOGO}<b>Private dining<br>&amp; events</b><span>Shoreditch &nbsp;·&nbsp; Marylebone &nbsp;·&nbsp; Covent Garden</span></div>
       </div>
     </div>
     <div>
       <span class="eyebrow">The private dining brochure</span>
-      <h2>Sample menus and floor plans are only in the brochure</h2>
-      <p class="bro-lede">This page shows the spaces. The brochure has the rest: the sample sharing menus with pricing, and a floor plan for every space. Leave your details and it is yours.</p>
-      <ul class="bro-list">
-        <li>Sample sharing menus</li>
-        <li>Pricing per guest</li>
-        <li>Floor plans for each space</li>
-        <li>All nine spaces, with capacities</li>
-      </ul>
+      <h2>Download the brochure for detail on floor plans, sample menus and pricing</h2>
       <form data-demo class="bro-form">
         <label class="sr-only" for="b-name">Name</label><input id="b-name" type="text" placeholder="Name" autocomplete="name" required>
         <label class="sr-only" for="b-email">Email</label><input id="b-email" type="email" placeholder="Email" autocomplete="email" required>
@@ -840,37 +844,28 @@ pd += f"""
   </div>
 </section>
 
-<section class="section" style="padding-bottom:clamp(48px,6vw,80px)">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:0">
-      <div class="stack"><span class="eyebrow">Occasions</span><h2>From birthdays and baby showers to engagements, anniversaries and work events</h2></div>
-      <p class="lede" style="font-size:17px">Seated dinners served from our sharing menus, canapé parties, and exclusive hire for product launches and company celebrations. Vegetarian, vegan and gluten-free guests are covered as standard. Tell us the occasion and the number and we'll suggest the space.</p>
-    </div>
-  </div>
-</section>
+{pd_venue('shoreditch', 'east', 'Shoreditch &nbsp;·&nbsp; 151–153 Commercial Street', 'Delamina EAST',
+  'Three spaces: the Green Room for 10, the semi-private Family Room for 14 and the Garden Room for 30. Or the whole restaurant, for up to 60 seated guests.',
+  [("The Green Room", "Up to 10 guests", "One large table, fully private.", IMG['green']),
+   ("The Family Room", "Up to 14 guests", "Semi-private, one long table.", IMG['family']),
+   ("The Garden Room", "Up to 30 guests", "A semi-private, plant-filled room for seated dinners of 30 or a canapé party. It can be taken with the front section for added privacy and more seating, or as a pre-dinner reception space.", IMG['garden']),
+   ("The whole restaurant", "Up to 60 seated guests", "A flexible space for a larger event.", IMG['east_1'])], IMG['east_2'], pos="center 62%")}
 
 {pd_venue('marylebone', 'mary', 'Marylebone &nbsp;·&nbsp; 56–58 Marylebone Lane', 'Delamina in Marylebone',
   'The Family Room downstairs seats 25 to 35. Take both floors and it is 75 seated or 120 standing, the largest space in the group.',
-  [("The Green Room", "8 – 10 guests", "A snug corner for a small dinner: one table, the door closed.", ""),
-   ("The Family Room", "25 – 35 guests", "Downstairs, long tables, sharing menus. Birthdays, team dinners, the family.", ""),
-   ("Exclusive hire", "75 seated · 120 standing", "Both floors, the bar and the kitchen, all yours.", "")], IMG['mary_interior'])}
-
-{pd_venue('shoreditch', 'east', 'Shoreditch &nbsp;·&nbsp; 151–153 Commercial Street', 'Delamina EAST',
-  'Three spaces: the Green Room for 10, the semi-private Family Room for 14 and the Garden Room for 30. Or the whole restaurant, for a launch or a Christmas party.',
-  [("The Green Room", "Up to 10 guests", "One table, tucked away. Dinners, meetings, small birthdays.", IMG['green']),
-   ("The Family Room", "Up to 14 guests", "Semi-private, in the thick of it. Long-table lunches and dinners.", IMG['family']),
-   ("The Garden Room", "Up to 30 guests", "The big one. Seated dinners for 30, or a canapé party.", IMG['garden'])], IMG['east_2'], flip=True, pos="center 62%")}
+  [("The Family Room", "25 – 35 guests", "Downstairs, with views of the semi-open kitchen. Mediterranean vibes and a flexible layout.", ""),
+   ("Exclusive hire", "75 seated · 120 standing", "Both floors, the bar and the kitchen, all yours.", "")], IMG['mary_interior'], flip=True)}
 
 {pd_venue('covent-garden', 'town', 'Covent Garden &nbsp;·&nbsp; 13–15 Tavistock Street', 'Delamina Townhouse',
-  'One of the few proper Georgian townhouses left in Covent Garden. The Big Snug for 20, the Drawing Room and the Arts Room for 50 each, or exclusive hire of the house.',
-  [("The Big Snug", "Up to 20 guests", "Low light, one long table, the door closed. Birthdays and board dinners.", IMG['snug']),
-   ("The Drawing Room", "Up to 50 guests", "Tall windows over Tavistock Street. Seated dinners or canapé parties.", IMG['drawing']),
-   ("The Arts Room", "Up to 50 guests", "The top floor. Launches, Christmas parties and celebrations.", IMG['arts'])], IMG['town_2'],
+  'A listed Georgian townhouse in the centre of Covent Garden&rsquo;s Theatreland. The Big Snug for 20, the Drawing Room and the Arts Room for 30 each, or both as a flexible space.',
+  [("The Big Snug", "Up to 20 guests", "Low light, one long table, curtains shut.", IMG['snug']),
+   ("The Drawing Room", "Up to 30 guests", "A Georgian masterpiece: large windows, panelled walls, a fireplace.", IMG['drawing']),
+   ("The Arts Room", "Up to 30 guests", "Period features meet modern art.", IMG['arts'])], IMG['town_2'],
   extra=f'''<div class="tour-row">{tour("tour-townhouse", "Walk through with co-founder Amir", "1 min 28")}<div class="tour-text"><span class="eyebrow">Video tour &nbsp;·&nbsp; Delamina Townhouse</span><h3>Let co-founder Amir walk you through the Townhouse</h3><p>From the front door on Tavistock Street and up through every space, in a minute and a half.</p><div class="btn-row"><a class="btn btn-solid" href="#enquire">Enquire about the Townhouse</a></div></div></div>''')}
 
 <section id="menus" class="section-tight bg-olive band">
   <div class="wrap">
-    <div class="stack" style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Group menus</span><h2 style="color:var(--charcoal)">Sharing menus built for a crowd</h2><p style="max-width:600px;font-weight:400">Everything comes to the middle of the table: dips and warm bread, the cauliflower, salads, grills and desserts. Menus for every diet, and a drinks package if you'd like one. The sample menus are in the brochure.</p></div>
+    <div class="stack" style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Group menus</span><h2 style="color:var(--charcoal)">Menus built for sharing</h2><p style="max-width:600px;font-weight:400">Everything comes to the middle of the table: dips and warm bread, the cauliflower, salads, grills and desserts. Menus for every diet, and a drinks package if you'd like one. The sample menus are in the brochure.</p></div>
     <div class="btn-row"><a class="btn btn-dark" href="#brochure">Get the brochure</a><a class="btn" href="#enquire" style="border-color:var(--charcoal)">Ask for the menus</a></div>
   </div>
 </section>
@@ -882,14 +877,14 @@ pd += f"""
       <h2>Tell us about the occasion</h2>
       <p class="lede" style="font-size:17px">Choose a restaurant and your enquiry goes straight to its team. We'll come back within one working day with availability, the right space and the menus.</p>
       <div class="info" style="margin-top:8px">
-        <div class="k"><span class="eyebrow">Delamina in Marylebone</span><a href="tel:+442030266810">020 3026 6810</a><a href="mailto:info@delaminamarylebone.co.uk">info@delaminamarylebone.co.uk</a></div>
         <div class="k"><span class="eyebrow">Delamina EAST</span><a href="tel:+442070780770">020 7078 0770</a><a href="mailto:info@delaminaeast.co.uk">info@delaminaeast.co.uk</a></div>
+        <div class="k"><span class="eyebrow">Delamina in Marylebone</span><a href="tel:+442030266810">020 3026 6810</a><a href="mailto:info@delaminamarylebone.co.uk">info@delaminamarylebone.co.uk</a></div>
         <div class="k"><span class="eyebrow">Delamina Townhouse</span><a href="tel:+442045865555">020 4586 5555</a><a href="mailto:info@delaminatownhouse.co.uk">info@delaminatownhouse.co.uk</a></div>
       </div>
       <div class="panel bro-mini" style="margin-top:8px">
         <span class="eyebrow">Not ready to enquire?</span>
         <h3>Take the brochure first.</h3>
-        <p>Sample menus, pricing and floor plans, only in the brochure.</p>
+        <p>Floor plans, sample menus and pricing are in the brochure.</p>
         <form data-demo class="form-row" style="margin-top:4px">
           <label class="sr-only" for="b2-name">Name</label><input id="b2-name" type="text" placeholder="Name" autocomplete="name" required>
           <label class="sr-only" for="b2-email">Email</label><input id="b2-email" type="email" placeholder="Email" autocomplete="email" required>
@@ -903,7 +898,7 @@ pd += f"""
       <div class="field"><label for="e-name">Your name</label><input id="e-name" type="text" required></div>
       <div class="field"><label for="e-email">Email</label><input id="e-email" type="email" required></div>
       <div class="field"><label for="e-phone">Phone</label><input id="e-phone" type="tel"></div>
-      <div class="field"><label for="e-venue">Restaurant</label><select id="e-venue"><option>No preference — suggest one</option><option>Delamina in Marylebone</option><option>Delamina EAST (Shoreditch)</option><option>Delamina Townhouse (Covent Garden)</option></select></div>
+      <div class="field"><label for="e-venue">Restaurant</label><select id="e-venue"><option>No preference — suggest one</option><option>Delamina EAST (Shoreditch)</option><option>Delamina in Marylebone</option><option>Delamina Townhouse (Covent Garden)</option></select></div>
       <div class="field"><label for="e-date">Date</label><input id="e-date" type="date"></div>
       <div class="field"><label for="e-guests">Number of guests</label><input id="e-guests" type="number" min="8" max="120" placeholder="8 – 120"></div>
       <div class="field full"><label for="e-occ">Occasion</label><select id="e-occ"><option>Birthday</option><option>Engagement or anniversary</option><option>Baby shower</option><option>Work event or team party</option><option>Product launch</option><option>Christmas party</option><option>Exclusive hire</option><option>Something else</option></select></div>
@@ -938,6 +933,8 @@ def bar(cells):
 
 
 def page_hero(media, eyebrow, title, sub, strip="", low=False):
+    if sub.endswith(".") and ". " not in sub:
+        sub = sub[:-1]
     return f"""<section class="hx vp-hero{" hx-low" if low else ""}">
   {media}
   <div class="hx-shade ev-shade"></div>
@@ -1005,9 +1002,8 @@ def newsband(title="Hear it first", text="New menus, Pour &amp; Plate dates and 
 
 # ---------------------------------------------------------------- OUR STORY
 # The owners' own words on the wine list (10 Dec 2026)
-WINE_BLURB = ("The wine list was created to complement our vibrant and layered Eastern Mediterranean dishes, as well as introduce diners to excellent small-production wines from lesser-known regions and winemakers.",
-              "Our aim was to keep the wine pricing within reach of most diners, hence the added challenge of sourcing wines of distinction at an affordable price.")
-WINE_INTRO = " ".join(WINE_BLURB)
+WINE_BLURB = ("The wine list was created to complement our vibrant and layered Eastern Mediterranean dishes, as well as introduce diners to excellent small-production wines from lesser-known regions and winemakers.",)
+WINE_INTRO = WINE_BLURB[0]
 def road_step(num, img, eyebrow, title, text, href="", cta=""):
     pic = f'<img src="{img}" alt="{title}" loading="lazy">'
     pic = f'<a class="fcard-img" href="{href}">{pic}</a>' if href else f'<span class="fcard-img">{pic}</span>'
@@ -1025,12 +1021,12 @@ story = head("Our Story — Limor & Amir, Delamina", "Delamina is run by husband
 story += header("story")
 story += f"""
 <main>
-{page_hero(kb_img(IMG['limor_townhouse']), "Our story", "Home cooking, taken out to dinner", "Limor and Amir, husband and wife, and three London restaurants.", low=True)}
+{page_hero(kb_img(IMG['limor_townhouse']), "Our story", "Home cooking, taken out to dinner", "Limor and Amir, husband and wife, and three London restaurants", low=True)}
 
 {duo(dimg(IMG['founders_door'], "Limor and Amir outside the restaurant", pos="center 20%"), "Limor &amp; Amir",
      "Husband and wife, and three London restaurants",
      ["Delamina Townhouse is the latest opening from husband-and-wife duo Limor and Amir. Located in a characterful Georgian townhouse filled with period features and curated artworks, it has quickly become the go-to destination for Eastern Mediterranean cuisine in the heart of Covent Garden’s theatre district.",
-      "It continues the couple’s culinary journey, which began with a residency at Shoreditch House and followed with the launch of Delamina EAST in Shoreditch and Delamina in Marylebone."])}
+      "It continues the couple’s culinary journey, which began with a residency at Shoreditch House and followed with the launch of Delamina EAST in Shoreditch more than 10 years ago and Delamina in Marylebone two years later."])}
 
 <section class="find st-road">
   <div class="wrap">
@@ -1053,7 +1049,7 @@ story += f"""
       <p>Each restaurant&rsquo;s business card carries a photograph from Limor&rsquo;s or Amir&rsquo;s family.</p>
     </div>
     <div class="fam-wall">
-      {"".join(f'<figure class="reveal"><div class="fam-photo"><img src="{IMG[FAMILY[k][0]]}" alt="{FAMILY[k][1]}" loading="lazy" data-sizes="(max-width: 700px) 90vw, 44vw"></div><figcaption><b>{nm}</b>{FAMILY[k][2].replace(", and it is the photograph on our business card", "")}</figcaption></figure>' for k, nm in (("mary", "Delamina in Marylebone"), ("east", "Delamina EAST"), ("town", "Delamina Townhouse")))}
+      {"".join(f'<figure class="reveal"><div class="fam-photo"><img src="{IMG[FAMILY[k][0]]}" alt="{FAMILY[k][1]}" loading="lazy" data-sizes="(max-width: 700px) 90vw, 44vw"></div><figcaption><b>{nm}</b>{FAMILY[k][2].replace(", and it is the photograph on our business card", "")}</figcaption></figure>' for k, nm in (("east", "Delamina EAST"), ("mary", "Delamina in Marylebone"), ("town", "Delamina Townhouse")))}
       <figure class="reveal"><div class="fam-photo"><img src="{IMG['family_album']}" alt="A family gathered around a table, from the family album" loading="lazy" data-sizes="(max-width: 700px) 90vw, 44vw"></div><figcaption><b>From the family album</b></figcaption></figure>
     </div>
   </div>
@@ -1066,12 +1062,12 @@ story += f"""
      '<a class="btn" href="menus.html">See the menus</a>', "duo-dark flip")}
 
 {duo(dimg(IMG['pour'], "Wine being poured at the table"), "The drinks",
-     "Small-production wines at prices within reach, cocktails from the spice rack",
-     [WINE_BLURB[0], WINE_BLURB[1], "The house cocktails incorporate the same aromatic ingredients used in the kitchen."],
+     "Small-production wines, cocktails from the spice rack",
+     [WINE_BLURB[0], "The house cocktails incorporate the same aromatic ingredients used in the kitchen."],
      '<a class="btn btn-dark" href="menu-marylebone.html#wine">The wine list</a><a class="btn" href="menu-townhouse.html#drinks">House cocktails</a>')}
 
 {duo(dimg(IMG['cauliflower'], "Charred cauliflower, a Delamina signature"), "The cookbook", "My Tel Aviv Table",
-     ["Limor’s recently published debut cookbook is filled with the fragrant, vibrant and health-conscious cooking style that put the Delaminas on the London culinary map, brought to life by her family stories and experiences."],
+     ["Limor’s debut cookbook is filled with the fragrant, vibrant and health-conscious cooking style that put the Delaminas on the London culinary map, brought to life by her family stories and experiences."],
      '<a class="btn btn-dark" href="cookbook.html">About the cookbook</a>', "duo-olive flip",
      extra='<blockquote class="duo-quote">&ldquo;Limor&rsquo;s beautiful book bursts with exciting combinations and enticing flavours&rdquo;<cite>Claudia Roden</cite></blockquote>')}
 
@@ -1111,7 +1107,7 @@ won += f"""
 </section>
 <section class="wo-grid">
   {wo_card('wcard-feature', 'christmas.html', IMG['xmas_table'], '23 November to 24 December &nbsp;·&nbsp; Now booking', 'Christmas at Delamina', 'The Christmas Feast: charcoal-grilled sirloin, salmon and duck for the whole table, from £64 per guest.', 'See the Christmas Feast')}
-  {wo_card('', 'brunch.html', IMG['brunch'], 'Weekends &amp; bank holidays', 'Brunch at Delamina', 'Shakshuka, mazetim and the all-day classics, at Marylebone and EAST.', 'Brunch times &amp; menus')}
+  {wo_card('', 'brunch.html', IMG['brunch'], 'Weekends &amp; bank holidays', 'Brunch at Delamina', 'Shakshukas, mazetim and the all-day classics, at EAST and Marylebone.', 'Brunch times &amp; menus')}
   {wo_card('', 'pour-and-plate.html', IMG['wine'], 'Wine dinners', 'Pour &amp; Plate', 'One producer, their wines, and a menu written to match.', 'About the series')}
   {wo_card('', 'new-years-eve.html', IMG['cheers'], '31 December', 'New Year&rsquo;s Eve', 'Open as usual at all three restaurants, with the full à la carte menu.', 'New Year&rsquo;s Eve at Delamina', 'center 60%', 'new-year')}
   {wo_card('', 'menu-townhouse.html#pre-theatre', IMG['fish_table'], 'Before the show', 'Pre-theatre, £27.5', 'Kubaneh to share, then a starter and a main, at the Townhouse in Covent Garden.', 'Pre-theatre menu')}
@@ -1138,12 +1134,12 @@ def xmas_card(key):
     </article>"""
 
 
-xmas = head("Christmas at Delamina — the Christmas Feast 2026", "The Delamina Christmas Feast: a sharing menu of charcoal-grilled sirloin, salmon and duck, 23 November to 24 December at Marylebone, EAST and the Townhouse. Groups of 8 to exclusive hire.")
+xmas = head("Christmas at Delamina — the Christmas Feast 2026", "The Delamina Christmas Feast: a sharing menu of charcoal-grilled sirloin, salmon and duck, 23 November to 24 December at EAST, Marylebone and the Townhouse. Groups of 8 to exclusive hire.")
 xmas += header("whats-on")
 xmas += f"""
 <main>
 {page_hero(kb_img(IMG['xmas_cheers']), "Christmas 2026 &nbsp;·&nbsp; Now booking", "Christmas at Delamina", "The Christmas Feast: abundant dishes, bold flavours and the joy of sharing.",
-           bar([("Delamina in Marylebone", "£67 per guest", "menu-marylebone.html#christmas", False), ("Delamina EAST", "£64 per guest", "menu-east.html#christmas", False), ("Delamina Townhouse", "£69 per guest", "menu-townhouse.html#christmas", False), ("Parties &amp; exclusive hire", "Make an enquiry", "private-dining.html#enquire", False)]))}
+           bar([("Delamina EAST", "£64 per guest", "menu-east.html#christmas", False), ("Delamina in Marylebone", "£67 per guest", "menu-marylebone.html#christmas", False), ("Delamina Townhouse", "£69 per guest", "menu-townhouse.html#christmas", False), ("Parties &amp; exclusive hire", "Make an enquiry", "private-dining.html#enquire", False)]))}
 
 {intro("The Christmas Feast", "A feast for the middle of the table, for colleagues, friends and family.",
        ["The Feast is built from the dishes people come back for. It opens with the classic Delamina starters, moves on to platters of house-seasoned, charcoal-grilled sirloin, salmon and duck breast with fragrantly spiced vegetables, and finishes with a spread of desserts.",
@@ -1168,7 +1164,7 @@ xmas += f"""
       <div><span class="eyebrow">Where to celebrate</span><h2>Choose your Delamina</h2></div>
       <p>The Feast is served at all three. Email the restaurant with your date and numbers and the team will take it from there.</p>
     </div>
-    <div class="find-grid">{xmas_card("mary")}{xmas_card("east")}{xmas_card("town")}</div>
+    <div class="find-grid">{xmas_card("east")}{xmas_card("mary")}{xmas_card("town")}</div>
   </div>
 </section>
 
@@ -1194,19 +1190,19 @@ def brunch_list(venue, key, limit):
     return out
 
 
-brunch = head("Brunch at Delamina — weekend brunch in Marylebone and Shoreditch", "An Eastern Mediterranean brunch feast alongside the all-day Delamina classics. Saturdays, Sundays and bank holidays at Delamina in Marylebone and Delamina EAST.")
+brunch = head("Brunch at Delamina — weekend brunch in Shoreditch and Marylebone", "An Eastern Mediterranean brunch feast alongside the all-day Delamina classics. Saturdays, Sundays and bank holidays at Delamina EAST and Delamina in Marylebone.")
 brunch += header("whats-on")
 brunch += f"""
 <main>
 {page_hero(bgvideo("hero-marylebone"), "Saturdays, Sundays &amp; bank holidays", "Brunch at Delamina", "An Eastern Mediterranean brunch feast, alongside the all-day Delamina classics.",
-           bar([("Delamina in Marylebone", "From 10.30am", BOOK["mary"], False), ("Delamina EAST", "From 11am", BOOK["east"], False), ("What we serve", "The brunch menus", "#menus", False)]))}
+           bar([("Delamina EAST", "From 11am", BOOK["east"], False), ("Delamina in Marylebone", "From 10.30am", BOOK["mary"], False), ("What we serve", "The brunch menus", "#menus", False)]))}
 
 {intro("Weekend brunch", "Shakshuka in the pan, mazetim across the table, and nowhere you need to be.",
        ["Brunch at Delamina is built for sharing: eggs every way, a spread of mazetim with warm pita, and halva French toast for the table. The all-day Delamina classics are on too, for anyone who would rather have lunch.",
-        "It is served at Marylebone and at EAST in Shoreditch, every Saturday and Sunday and on bank holidays."],
+        "It is served at EAST in Shoreditch and at Marylebone, every Saturday and Sunday and on bank holidays."],
        "Booking times",
        [("Delamina in Marylebone", "10.30am – 3.15pm"), ("Delamina EAST", "11am – 3.30pm"), ("Days", "Saturdays, Sundays and bank holidays")],
-       f'<a class="btn btn-dark" href="{BOOK["mary"]}" target="_blank" rel="noopener">Book Marylebone</a><a class="btn" href="{BOOK["east"]}" target="_blank" rel="noopener">Book EAST</a>')}
+       f'<a class="btn btn-dark" href="{BOOK["east"]}" target="_blank" rel="noopener">Book EAST</a><a class="btn" href="{BOOK["mary"]}" target="_blank" rel="noopener">Book Marylebone</a>')}
 
 <section id="menus" class="bm">
   <div class="wrap">
@@ -1216,17 +1212,17 @@ brunch += f"""
     </div>
     <div class="bm-grid">
       <div class="bm-col reveal">
-        <h3>Delamina in Marylebone</h3>
-        <p class="bm-when">Saturday, Sunday &amp; bank holidays &nbsp;·&nbsp; 10.30am – 3.15pm</p>
-        <div class="ml">{brunch_list("marylebone", "brunch", 6)}</div>
-        <div class="btn-row"><a class="btn btn-solid btn-sm" href="menu-marylebone.html#brunch">Full brunch menu</a><a class="btn btn-sm" href="{BOOK["mary"]}" target="_blank" rel="noopener">Book a table</a></div>
-      </div>
-      <div class="bm-col reveal">
         <h3>Delamina EAST</h3>
         <p class="bm-when">Saturday, Sunday &amp; bank holidays &nbsp;·&nbsp; 11am – 3.30pm</p>
         <div class="ml">{brunch_list("east", "weekend", 6)}</div>
         <div class="btn-row"><a class="btn btn-solid btn-sm" href="menu-east.html#weekend">Full weekend menu</a><a class="btn btn-sm" href="{BOOK["east"]}" target="_blank" rel="noopener">Book a table</a></div>
         <figure class="bm-pic"><img src="{IMG['brunch']}" alt="Shakshuka and brunch drinks at Delamina" loading="lazy"></figure>
+      </div>
+      <div class="bm-col reveal">
+        <h3>Delamina in Marylebone</h3>
+        <p class="bm-when">Saturday, Sunday &amp; bank holidays &nbsp;·&nbsp; 10.30am – 3.15pm</p>
+        <div class="ml">{brunch_list("marylebone", "brunch", 6)}</div>
+        <div class="btn-row"><a class="btn btn-solid btn-sm" href="menu-marylebone.html#brunch">Full brunch menu</a><a class="btn btn-sm" href="{BOOK["mary"]}" target="_blank" rel="noopener">Book a table</a></div>
       </div>
     </div>
   </div>
@@ -1279,7 +1275,7 @@ pour += f"""
      f'<a class="btn btn-solid" href="{NEWSLETTER}" target="_blank" rel="noopener">Join the mailing list</a>', "", "next")}
 
 {duo(dimg(IMG['wine_glass'], "A glass of white wine at the table"), "Between editions", "What we pour every day.",
-     [WINE_BLURB[0], WINE_BLURB[1] + " The house cocktails use the same herbs and spices as the kitchen."],
+     [WINE_BLURB[0], "The house cocktails use the same herbs and spices as the kitchen."],
      '<a class="btn btn-dark" href="menu-marylebone.html#wine">Marylebone wine list</a><a class="btn" href="menu-east.html#wine">EAST wine list</a><a class="btn" href="menu-townhouse.html#drinks">Townhouse cocktails &amp; wine</a>', "duo-light flip", "wine")}
 
 {reels([("champagne", "A glass to start"), ("fish", "From the charcoal grill"), ("mazetim", "One long evening"), ("dessert", "Save room")])}
@@ -1306,13 +1302,13 @@ nye += header("whats-on")
 nye += f"""
 <main>
 {page_hero(kb_img(IMG['cheers'], "center 60%"), "Thursday 31 December", "New Year’s Eve at Delamina", "Open as usual at all three restaurants, with the full à la carte menu",
-           bar([("Delamina in Marylebone", "Book a table", BOOK["mary"], False), ("Delamina EAST", "Book a table", BOOK["east"], False), ("Delamina Townhouse", "Book a table", BOOK["town"], False), ("On the night", "The à la carte menu", "#menu", True)]))}
+           bar([("Delamina EAST", "Book a table", BOOK["east"], False), ("Delamina in Marylebone", "Book a table", BOOK["mary"], False), ("Delamina Townhouse", "Book a table", BOOK["town"], False), ("On the night", "The à la carte menu", "#menu", True)]))}
 
 {intro("New Year’s Eve", "No set menu: the food you come to us for, on the last night of the year",
        ["All three Delaminas are open as usual on New Year’s Eve, serving the full à la carte menu. Order the dishes you love, share them across the table, and see the year out the way you would any good evening with us.",
         "Tables are booked online in the usual way. For a bigger group, ask the team about the private spaces."],
        "The details",
-       [("Date", "Thursday 31 December 2026"), ("Menu", "À la carte, as usual"), ("Where", "Marylebone, Shoreditch and Covent Garden"), ("Booking", "Online, at the usual booking times")],
+       [("Date", "Thursday 31 December 2026"), ("Menu", "À la carte, as usual"), ("Where", "Shoreditch, Marylebone and Covent Garden"), ("Booking", "Online, at the usual booking times")],
        '<a class="btn btn-dark" href="#restaurants">Choose a restaurant</a>')}
 
 <section id="menu" class="menus" style="scroll-margin-top:80px">
@@ -1331,7 +1327,7 @@ nye += f"""
       <div><span class="eyebrow">Where to see the year out</span><h2>Choose your Delamina</h2></div>
       <p>All three are open on New Year’s Eve at their usual Thursday booking times.</p>
     </div>
-    <div class="find-grid">{nye_card("mary")}{nye_card("east")}{nye_card("town")}</div>
+    <div class="find-grid">{nye_card("east")}{nye_card("mary")}{nye_card("town")}</div>
   </div>
 </section>
 
@@ -1346,7 +1342,7 @@ nye += FOOTER
 
 
 # ---------------------------------------------------------------- GIFT CARDS
-gifts = head("Gift Cards — Delamina", "Delamina e-gift cards for Marylebone, EAST (Shoreditch) and the Townhouse (Covent Garden), plus Limor's cookbook My Tel Aviv Table.")
+gifts = head("Gift Cards — Delamina", "Delamina e-gift cards for EAST (Shoreditch), Marylebone and the Townhouse (Covent Garden), plus Limor's cookbook My Tel Aviv Table.")
 gifts += header("gifts")
 gifts += f"""
 <main>
@@ -1360,8 +1356,8 @@ gifts += f"""
 </section>
 <section class="section-tight">
   <div class="wrap grid-3">
-    <a class="card reveal" href="{GIFT['mary']}" target="_blank" rel="noopener" style="background:var(--light)"><div class="img"><img src="{IMG['mary_interior']}" alt="Delamina in Marylebone" loading="lazy"></div><div class="body"><span class="eyebrow">Marylebone</span><h3>Delamina in Marylebone</h3><span class="link">Buy a gift card</span></div></a>
     <a class="card reveal" href="{GIFT['east']}" target="_blank" rel="noopener" style="background:var(--light)"><div class="img"><img src="{IMG['east_hero']}" alt="Delamina EAST" loading="lazy"></div><div class="body"><span class="eyebrow">Shoreditch</span><h3>Delamina EAST</h3><span class="link">Buy a gift card</span></div></a>
+    <a class="card reveal" href="{GIFT['mary']}" target="_blank" rel="noopener" style="background:var(--light)"><div class="img"><img src="{IMG['mary_interior']}" alt="Delamina in Marylebone" loading="lazy"></div><div class="body"><span class="eyebrow">Marylebone</span><h3>Delamina in Marylebone</h3><span class="link">Buy a gift card</span></div></a>
     <a class="card reveal" href="{GIFT['town']}" target="_blank" rel="noopener" style="background:var(--light)"><div class="img"><img src="{IMG['town_hero']}" alt="Delamina Townhouse" loading="lazy"></div><div class="body"><span class="eyebrow">Covent Garden</span><h3>Delamina Townhouse</h3><span class="link">Buy a gift card</span></div></a>
   </div>
 </section>
@@ -1392,8 +1388,8 @@ cookbook += f"""
        ["Filled with the fragrant, vibrant and health-conscious cooking style that put the Delaminas on the London culinary map, this cookbook will take you on a journey through the cultural melting pot of cuisines that make up Tel Aviv.",
         "My Tel Aviv Table has recipes for all tastes, occasions and cooking abilities, brought to life by Limor’s family stories and experiences."],
        "Where to buy",
-       [("In the restaurants", "Copies signed by Limor"), ("UK", "Waterstones"), ("US", "Barnes &amp; Noble"), ("Format", "Cloth-bound hardback")],
-       '<a class="btn btn-dark" href="https://www.waterstones.com/book/my-tel-aviv-table/limor-chen/9781848994171" target="_blank" rel="noopener">Buy in the UK</a><a class="btn" href="https://www.barnesandnoble.com/w/my-tel-aviv-table-limor-chen/1143276315?ean=9781848994171" target="_blank" rel="noopener">Buy in the US</a><a class="btn" href="https://www.amazon.co.uk/My-Tel-Aviv-Table-sun-soaked/dp/1848994176" target="_blank" rel="noopener">Amazon</a>')}
+       [("In the restaurants", "Copies signed by Limor"), ("UK", '<a href="https://www.waterstones.com/book/my-tel-aviv-table/limor-chen/9781848994171" target="_blank" rel="noopener">Waterstones</a>, <a href="https://www.amazon.co.uk/My-Tel-Aviv-Table-sun-soaked/dp/1848994176" target="_blank" rel="noopener">Amazon</a>'), ("US", '<a href="https://www.barnesandnoble.com/w/my-tel-aviv-table-limor-chen/1143276315?ean=9781848994171" target="_blank" rel="noopener">Barnes &amp; Noble</a>, <a href="https://www.amazon.com/dp/1848994176" target="_blank" rel="noopener">Amazon</a>'), ("Format", "Cloth-bound hardback")],
+       '<a class="btn btn-dark" href="https://www.waterstones.com/book/my-tel-aviv-table/limor-chen/9781848994171" target="_blank" rel="noopener">Buy in the UK</a><a class="btn" href="https://www.barnesandnoble.com/w/my-tel-aviv-table-limor-chen/1143276315?ean=9781848994171" target="_blank" rel="noopener">Buy in the US</a>')}
 
 {duo(dimg(IMG['cauliflower'], "Charred cauliflower, a Delamina signature"), "Publishers Weekly Top 10 Food &amp; Cookery Pick for 2023", "Inside the book", [], "", "duo-olive",
      extra='''<ul class="book-list">
@@ -1502,7 +1498,7 @@ FOOD_NOTE = '<p class="mp-note">VG vegan and dairy free · V vegetarian · GF gl
 def menu_page(key, slug, name, area, tabs, extra_note=""):
     """tabs: list of (id, label, intro, html)"""
     sw = ""
-    for k, pg, label in (("mary", "menu-marylebone.html", "Marylebone"), ("east", "menu-east.html", "EAST · Shoreditch"), ("town", "menu-townhouse.html", "Townhouse · Covent Garden")):
+    for k, pg, label in (("east", "menu-east.html", "EAST · Shoreditch"), ("mary", "menu-marylebone.html", "Marylebone"), ("town", "menu-townhouse.html", "Townhouse · Covent Garden")):
         cur = ' aria-current="page"' if k == key else ""
         sw += f'<a class="tab" href="{pg}"{cur}>{label}</a>'
     tb = "".join(f'<a class="mtab" href="#{tid}" data-menu-tab="{tid}" data-hash="1"{" aria-current=\"true\"" if i == 0 else ""}>{label}</a>' for i, (tid, label, intro, html) in enumerate(tabs))
@@ -1569,7 +1565,7 @@ def hub_col(img, area, name, page, links, book):
     </article>"""
 
 
-menus_hub = head("Menus — Delamina", "The current menus at Delamina in Marylebone, Delamina EAST and Delamina Townhouse: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine.")
+menus_hub = head("Menus — Delamina", "The current menus at Delamina EAST, Delamina in Marylebone and Delamina Townhouse: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine.")
 menus_hub += header("menus")
 menus_hub += f"""
 <main>
@@ -1582,8 +1578,8 @@ menus_hub += f"""
 </section>
 <section class="find">
   <div class="wrap find-grid">
-    {hub_col(IMG['burrata'], 'Marylebone', 'Delamina in Marylebone', 'menu-marylebone.html', [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")], BOOK['mary'])}
     {hub_col(IMG['prawns_blue'], 'Shoreditch', 'Delamina EAST', 'menu-east.html', [("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")], BOOK['east'])}
+    {hub_col(IMG['burrata'], 'Marylebone', 'Delamina in Marylebone', 'menu-marylebone.html', [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), ("Christmas", "christmas"), ("Wine", "wine")], BOOK['mary'])}
     {hub_col(IMG['fish_table'], 'Covent Garden', 'Delamina Townhouse', 'menu-townhouse.html', [("À la carte", "a-la-carte"), ("Pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), ("Christmas", "christmas"), ("Cocktails &amp; wine", "drinks")], BOOK['town'])}
   </div>
 </section>
@@ -1613,26 +1609,26 @@ def _abs(path):
 
 # Search titles and descriptions (titles under ~60 characters, descriptions under ~160)
 META = {
-    "index.html": ("Delamina | Eastern Mediterranean restaurants in London", "Eastern Mediterranean home cooking from Limor and Amir at three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden."),
-    "marylebone.html": ("Delamina in Marylebone | Eastern Mediterranean restaurant, W1", "Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, a short walk from Bond Street. Book a table, see the menus or plan a private event."),
+    "index.html": ("Delamina | Eastern Mediterranean restaurants in London", "Eastern Mediterranean home cooking from Limor and Amir at three London restaurants: EAST in Shoreditch, Marylebone and the Townhouse in Covent Garden."),
+    "marylebone.html": ("Delamina in Marylebone | Eastern Mediterranean restaurant, W1", "Eastern Mediterranean brunch, lunch and dinner on Marylebone Lane, two minutes' walk from Bond Street. Book a table, see the menus or plan a private event."),
     "east.html": ("Delamina EAST | Eastern Mediterranean restaurant, Shoreditch", "Delamina EAST on Commercial Street, Shoreditch: Eastern Mediterranean sharing plates, weekend brunch and three private dining rooms near Spitalfields."),
-    "townhouse.html": ("Delamina Townhouse | Restaurant in Covent Garden, WC2", "A Georgian townhouse on Tavistock Street, Covent Garden. Eastern Mediterranean cooking, a £27.5 pre-theatre menu, cocktails and private rooms for up to 50."),
-    "restaurants.html": ("Our restaurants | Delamina in Marylebone, EAST and Townhouse", "Delamina's three London restaurants: Marylebone, EAST in Shoreditch and the Townhouse in Covent Garden. Addresses, booking times and links to each."),
-    "menus.html": ("Menus | Eastern Mediterranean food in London | Delamina", "The current menus at Delamina in Marylebone, EAST and Townhouse, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine."),
+    "townhouse.html": ("Delamina Townhouse | Restaurant in Covent Garden, WC2", "A Georgian townhouse on Tavistock Street, Covent Garden. Eastern Mediterranean cooking, a £27.5 pre-theatre menu, cocktails and private spaces for up to 30."),
+    "restaurants.html": ("Our restaurants | Delamina EAST, Marylebone and Townhouse", "Delamina's three London restaurants: EAST in Shoreditch, Marylebone and the Townhouse in Covent Garden. Addresses, booking times and links to each."),
+    "menus.html": ("Menus | Eastern Mediterranean food in London | Delamina", "The current menus at Delamina EAST, Marylebone and Townhouse, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and wine."),
     "menu-marylebone.html": ("Delamina in Marylebone menu | À la carte, brunch, wine", "The Delamina in Marylebone menus with prices: à la carte, weekend brunch, sharing menus for groups, the Christmas Feast and the wine list."),
     "menu-east.html": ("Delamina EAST menu | Shoreditch | À la carte, brunch, wine", "The Delamina EAST menus with prices: à la carte, weekend brunch specials, sharing menus for groups, the Christmas Feast and the wine list."),
     "menu-townhouse.html": ("Delamina Townhouse menu | Covent Garden | Pre-theatre", "The Delamina Townhouse menus with prices: à la carte, the £27.5 pre-theatre menu, sharing menus, the Christmas Feast, cocktails and wine."),
-    "private-dining.html": ("Private dining in London | Delamina | Rooms for 8 to 120", "Private dining rooms and exclusive hire in Marylebone, Shoreditch and Covent Garden. Rooms for 8 to 120 guests with Eastern Mediterranean sharing menus."),
+    "private-dining.html": ("Private dining in London | Delamina | Rooms for 8 to 120", "Private dining rooms and exclusive hire in Shoreditch, Marylebone and Covent Garden. Rooms for 8 to 120 guests with Eastern Mediterranean sharing menus."),
     "whats-on.html": ("What's on at Delamina | Christmas, brunch, wine dinners", "What's on at Delamina: the Christmas Feast, weekend brunch, Pour & Plate wine dinners, New Year's Eve and pre-theatre dining in Covent Garden."),
     "christmas.html": ("Christmas at Delamina | Christmas party menu, London 2026", "The Delamina Christmas Feast: a sharing menu of charcoal-grilled sirloin, salmon and duck from £64 per guest. 23 November to 24 December, groups of 8 and up."),
-    "new-years-eve.html": ("New Year's Eve at Delamina | London restaurants open NYE 2026", "Delamina in Marylebone, Delamina EAST and Delamina Townhouse are open as usual on New Year's Eve, Thursday 31 December 2026, with the full à la carte menu."),
-    "brunch.html": ("Brunch at Delamina | Weekend brunch, Marylebone & Shoreditch", "Eastern Mediterranean weekend brunch at Delamina in Marylebone and Delamina EAST: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays."),
+    "new-years-eve.html": ("New Year's Eve at Delamina | London restaurants open NYE 2026", "Delamina EAST, Delamina in Marylebone and Delamina Townhouse are open as usual on New Year's Eve, Thursday 31 December 2026, with the full à la carte menu."),
+    "brunch.html": ("Brunch at Delamina | Weekend brunch, Shoreditch & Marylebone", "Eastern Mediterranean weekend brunch at Delamina EAST and Delamina in Marylebone: shakshuka, mazetim and the classics. Saturdays, Sundays and bank holidays."),
     "pour-and-plate.html": ("Pour & Plate | Wine dinners at Delamina, London", "Pour & Plate is Delamina's series of wine dinners: one producer, their wines and a menu written to match. Dates go to the mailing list first."),
     "our-story.html": ("Our story | Limor & Amir | Delamina", "Delamina is run by husband and wife Limor and Amir. It began as a residency at Shoreditch House and is now three London restaurants and a cookbook."),
     "art.html": ("Limor Chen's art | Food and art, side by side | Delamina", "Limor Chen, co-founder and Executive Chef of Delamina, is also an established artist. Every artwork in the three restaurants was made by her for the space it lives in."),
-    "join-us.html": ("Join us | Restaurant jobs in London | Delamina", "Front of house and kitchen vacancies at Delamina in Marylebone, Shoreditch and Covent Garden. Email your CV to team@delaminakitchen.co.uk."),
+    "join-us.html": ("Join us | Restaurant jobs in London | Delamina", "Front of house and kitchen vacancies at Delamina in Shoreditch, Marylebone and Covent Garden. Email your CV to team@delaminakitchen.co.uk."),
     "cookbook.html": ("My Tel Aviv Table | Cookbook by Limor Chen | Delamina", "My Tel Aviv Table is the debut cookbook from Limor Chen, co-founder and Executive Chef of Delamina. Signed copies at the restaurants, and on sale online."),
-    "gift-cards.html": ("Gift cards & My Tel Aviv Table cookbook | Delamina", "Delamina e-gift cards for Marylebone, EAST and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table."),
+    "gift-cards.html": ("Gift cards & My Tel Aviv Table cookbook | Delamina", "Delamina e-gift cards for EAST, Marylebone and the Townhouse, plus Limor Chen's cookbook My Tel Aviv Table."),
     "faq.html": ("FAQs | Booking, menus, brunch and private dining | Delamina", "Answers to common questions about Delamina's three London restaurants: opening times, booking, dietary options, brunch, private dining and Christmas."),
     "privacy.html": ("Privacy policy | Delamina", "Delamina Kitchen privacy policy."),
 }
@@ -1665,16 +1661,16 @@ LIMOR_LD = {
 ORG_LD = {
     "@type": "Organization", "@id": SITE_URL + "/#org", "name": "Delamina", "alternateName": "Delamina Kitchen", "url": SITE_URL + "/",
     "logo": SITE_URL + "/images/delamina-logo.svg", "sameAs": [INSTAGRAM],
-    "description": "Family-run group of three Eastern Mediterranean restaurants in London (Marylebone, Shoreditch and Covent Garden), founded by husband and wife Limor and Amir.",
+    "description": "Family-run group of three Eastern Mediterranean restaurants in London (Shoreditch, Marylebone and Covent Garden), founded by husband and wife Limor and Amir.",
     "founder": [{"@id": SITE_URL + "/our-story.html#limor-chen", "@type": "Person", "name": "Limor Chen"}, {"@type": "Person", "name": "Amir"}],
     "foundingLocation": {"@type": "Place", "name": "London, United Kingdom"},
     "areaServed": {"@type": "City", "name": "London"},
-    "subOrganization": [{"@id": SITE_URL + "/" + p + "#restaurant"} for p in ("marylebone.html", "east.html", "townhouse.html")],
+    "subOrganization": [{"@id": SITE_URL + "/" + p + "#restaurant"} for p in ("east.html", "marylebone.html", "townhouse.html")],
 }
 _FEATURES = {
     "mary": ["Weekend brunch", "Private dining room", "Exclusive hire", "Vegetarian options", "Vegan options", "Gluten-free options"],
     "east": ["Weekend brunch", "Private dining rooms", "Exclusive hire", "Vegetarian options", "Vegan options", "Gluten-free options"],
-    "town": ["Pre-theatre menu", "Private dining rooms", "Exclusive hire", "Cocktail bar", "Vegetarian options", "Vegan options", "Gluten-free options"],
+    "town": ["Pre-theatre menu", "Private dining rooms", "Cocktail bar", "Vegetarian options", "Vegan options", "Gluten-free options"],
 }
 _AREA = {"mary": "Marylebone", "east": "Shoreditch", "town": "Covent Garden"}
 
@@ -1770,8 +1766,11 @@ BOOK_LD = {
 _ML = '<a href="menus.html">menus</a>'
 FAQS = {
     "mary": [
-        ("Where is Delamina in Marylebone?", "Delamina in Marylebone is at 56–58 Marylebone Lane, London W1U 2NX, a step off Marylebone High Street. The nearest station is Bond Street (Elizabeth, Central and Jubilee lines)."),
-        ("Is Delamina in Marylebone near Oxford Street?", "Yes. Marylebone Lane runs north from Oxford Street, so the restaurant is a few minutes' walk from Bond Street station, Selfridges and Wigmore Hall."),
+        ("Where is Delamina in Marylebone?", "Delamina in Marylebone is at 56–58 Marylebone Lane, London W1U 2NX, a step off Marylebone High Street. The nearest station is Bond Street (Elizabeth, Central and Jubilee lines), just two minutes' walk away. Baker Street is about ten minutes' walk."),
+        ("Is there outdoor seating at Delamina in Marylebone?", "Yes. We have an extensive outdoor seating area."),
+        ("Are dogs allowed at Delamina in Marylebone?", "Not inside the restaurant, but dogs are welcome in our outdoor seating area, and we will make sure they get a bowl of water."),
+        ("Is Delamina in Marylebone child friendly?", "Our restaurants are busy and space is tight, so we don't recommend coming with young children in the evening or at our busiest times. If you plan to bring a pram, please let us know in advance so we can make sure there is space for it."),
+        ("Is Delamina in Marylebone near Oxford Street?", "Yes. Marylebone Lane runs north from Oxford Street, so the restaurant is two minutes' walk from Bond Street station, and close to Selfridges and Wigmore Hall."),
         ("What are the opening times at Delamina in Marylebone?", "Booking times are Monday to Friday 12–3.30pm and 5–9.30pm, Saturday 10.30am–3.15pm and 5–9.30pm, and Sunday 10.30am–3.15pm and 5–9pm. The restaurant stays open for two hours after the last booking."),
         ("Does Delamina in Marylebone serve brunch?", 'Yes. <a href="brunch.html">Brunch</a> is served on Saturdays, Sundays and bank holidays from 10.30am to 3.15pm, with shakshuka, mazetim and the all-day Delamina classics.'),
         ("How do I book a table at Delamina in Marylebone?", f'Book online through the <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone booking page</a>, or call 020 3026 6810.'),
@@ -1784,7 +1783,8 @@ FAQS = {
         ("What are the opening times at Delamina EAST?", "Booking times are Monday to Friday 12–9.30pm, Saturday 11am–9.30pm and Sunday 11am–8.30pm. The restaurant stays open for two hours after the last booking."),
         ("Does Delamina EAST serve brunch?", 'Yes. <a href="brunch.html">Weekend brunch</a> specials are served on Saturdays, Sundays and bank holidays from 11am until 3.30pm, alongside the full menu.'),
         ("How do I book a table at Delamina EAST?", f'Book online through the <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST booking page</a>, or call 020 7078 0770.'),
-        ("Does Delamina EAST have private dining rooms?", 'Yes, three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. The whole restaurant can also be hired. See <a href="private-dining.html#shoreditch">private dining in Shoreditch</a>.'),
+        ("Is Delamina EAST child friendly?", "Our restaurants are busy and space is tight, so we don't recommend coming with young children in the evening or at our busiest times. If you plan to bring a pram, please let us know in advance so we can make sure there is space for it."),
+        ("Does Delamina EAST have private dining rooms?", 'Yes, three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. The whole restaurant can also be hired, for up to 60 seated guests. See <a href="private-dining.html#shoreditch">private dining in Shoreditch</a>.'),
         ("Are there vegetarian, vegan and gluten-free dishes?", f"Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on the {_ML}. Tell your server about any allergy or intolerance."),
     ],
     "town": [
@@ -1793,56 +1793,58 @@ FAQS = {
         ("What are the opening times at Delamina Townhouse?", "Booking times are Monday to Saturday 12–9.30pm and Sunday 12–4pm. The restaurant stays open for two hours after the last booking."),
         ("Is there a pre-theatre menu at Delamina Townhouse?", 'Yes. The <a href="menu-townhouse.html#pre-theatre">pre-theatre menu</a> is £27.5 per person: kubaneh to share, then a starter and a main.'),
         ("How do I book a table at Delamina Townhouse?", f'Book online through the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse booking page</a>, or call 020 4586 5555.'),
-        ("Does Delamina Townhouse have private dining rooms?", 'Yes. The Big Snug seats up to 20, and the Drawing Room and the Arts Room hold up to 50 each. The whole house can be hired exclusively. See <a href="private-dining.html#covent-garden">private dining in Covent Garden</a>.'),
+        ("Is Delamina Townhouse child friendly?", "Our restaurants are busy and space is tight, so we don't recommend coming with young children in the evening or at our busiest times. If you plan to bring a pram, please let us know in advance so we can make sure there is space for it."),
+        ("Does Delamina Townhouse have private dining rooms?", 'Yes. The Big Snug seats up to 20, and the Drawing Room and the Arts Room hold up to 30 each, or can be taken together as a flexible space. See <a href="private-dining.html#covent-garden">private dining in Covent Garden</a>.'),
         ("Are there vegetarian, vegan and gluten-free dishes?", f"Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on the {_ML}. Tell your server about any allergy or intolerance."),
     ],
     "pd": [
-        ("How many guests can Delamina host for a private event?", "From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. The Drawing Room and the Arts Room at the Townhouse hold up to 50 each, and the Garden Room at EAST holds up to 30."),
-        ("Which Delamina restaurants have private dining rooms?", "All three: Delamina in Marylebone (Marylebone Lane, W1), Delamina EAST (Commercial Street, Shoreditch, E1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively."),
+        ("How many guests can Delamina host for a private event?", "From 8 guests up to 120. The largest space is Delamina in Marylebone, where both floors hold 75 seated or 120 standing. At EAST the Garden Room holds up to 30 and the whole restaurant seats up to 60. The Drawing Room and the Arts Room at the Townhouse hold up to 30 each."),
+        ("Which Delamina restaurants have private dining rooms?", "All three: Delamina EAST (Commercial Street, Shoreditch, E1), Delamina in Marylebone (Marylebone Lane, W1) and Delamina Townhouse (Tavistock Street, Covent Garden, WC2). Each can also be hired exclusively."),
         ("Is there a private dining room in Marylebone?", 'Yes. At Delamina in Marylebone the Family Room downstairs seats 25 to 35 guests, and both floors can be hired exclusively for up to 75 seated or 120 standing. See <a href="#marylebone">private dining in Marylebone</a>.'),
         ("Is there a private dining room in Shoreditch?", 'Yes. Delamina EAST on Commercial Street has three: the Green Room for up to 10 guests, the semi-private Family Room for up to 14 and the Garden Room for up to 30. See <a href="#shoreditch">private dining in Shoreditch</a>.'),
-        ("Is there a private dining room in Covent Garden?", 'Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 50 each. See <a href="#covent-garden">private dining in Covent Garden</a>.'),
+        ("Is there a private dining room in Covent Garden?", 'Yes. Delamina Townhouse on Tavistock Street has the Big Snug for up to 20 guests, and the Drawing Room and the Arts Room for up to 30 each. See <a href="#covent-garden">private dining in Covent Garden</a>.'),
         ("What do private dining menus cost?", 'Events are served from set sharing menus priced per guest. The sample menus and current pricing are in the <a href="#brochure">private dining brochure</a>.'),
         ("Can you cater for vegetarian, vegan and gluten-free guests?", "Yes. Vegetarian, vegan and gluten-free guests are covered as standard on the sharing menus. Tell the team about any allergies when you enquire."),
         ("How do I enquire about private dining?", 'Use the <a href="#enquire">enquiry form</a> on this page, or call the restaurant directly. The <a href="#brochure">private dining brochure</a> has the sample menus, pricing and floor plans.'),
         ("Can I book a Christmas party at Delamina?", 'Yes. The <a href="christmas.html">Christmas Feast</a> runs from 23 November to 24 December for groups of 8 up to exclusive hire, from £64 per guest.'),
     ],
     "xmas": [
-        ("When is the Delamina Christmas menu available?", "The Christmas Feast is served from 23 November to 24 December 2026 at Delamina in Marylebone, Delamina EAST and Delamina Townhouse."),
-        ("How much is the Christmas menu at Delamina?", "The Christmas Feast is £67 per guest at Marylebone, £64 per guest at EAST and £69 per guest at the Townhouse."),
+        ("When is the Delamina Christmas menu available?", "The Christmas Feast is served from 23 November to 24 December 2026 at Delamina EAST, Delamina in Marylebone and Delamina Townhouse."),
+        ("How much is the Christmas menu at Delamina?", "The Christmas Feast is £64 per guest at EAST, £67 per guest at Marylebone and £69 per guest at the Townhouse."),
         ("How many people do I need for the Christmas Feast?", "The Feast is for groups of 8 or more, up to exclusive hire of the restaurant."),
         ("What is on the Christmas Feast menu?", "A sharing menu: house dips and starters, then platters of charcoal-grilled sirloin, salmon and duck breast with spiced vegetables, and desserts to finish. Dishes vary a little between the three restaurants."),
         ("Are there vegetarian and vegan options on the Christmas menu?", "Yes. Vegetarian and vegan guests have their own dishes at each course."),
         ("How do I book a Christmas party at Delamina?", 'Email the restaurant you would like with your date and numbers, or use the <a href="private-dining.html#enquire">private dining enquiry form</a>.'),
     ],
     "nye": [
-        ("Is Delamina open on New Year's Eve?", "Yes. Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden are all open as usual on New Year's Eve, Thursday 31 December 2026."),
+        ("Is Delamina open on New Year's Eve?", "Yes. Delamina EAST in Shoreditch, Delamina in Marylebone and Delamina Townhouse in Covent Garden are all open as usual on New Year's Eve, Thursday 31 December 2026."),
         ("Is there a set menu at Delamina on New Year's Eve?", "No. All three restaurants serve the full à la carte menu on New Year's Eve, as on any other evening."),
-        ("How do I book a table for New Year's Eve?", f'Book online in the usual way for <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a>, <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
+        ("How do I book a table for New Year's Eve?", f'Book online in the usual way for <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a>, <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
         ("Can I book a private space for New Year's Eve?", 'Each restaurant has private spaces for groups. Use the <a href="private-dining.html#enquire">private dining enquiry form</a> and the team will tell you what is free on the night.'),
     ],
     "brunch": [
         ("When is brunch served at Delamina?", "On Saturdays, Sundays and bank holidays: 10.30am to 3.15pm at Delamina in Marylebone, and 11am to 3.30pm at Delamina EAST in Shoreditch."),
-        ("Which Delamina restaurants serve brunch?", "Delamina in Marylebone (56–58 Marylebone Lane, W1) and Delamina EAST (151–153 Commercial Street, Shoreditch, E1)."),
+        ("Which Delamina restaurants serve brunch?", "Delamina EAST (151–153 Commercial Street, Shoreditch, E1) and Delamina in Marylebone (56–58 Marylebone Lane, W1)."),
         ("What is on the Delamina brunch menu?", 'Eastern Mediterranean brunch dishes such as shakshuka, egg dishes served with a spread of mazetim and warm pita, and halva French toast, alongside the all-day Delamina menu. See the <a href="menu-marylebone.html#brunch">Marylebone</a> and <a href="menu-east.html#weekend">EAST</a> brunch menus.'),
-        ("Do I need to book for brunch?", f'Booking is recommended. Book <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a> or <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> online.'),
+        ("Do I need to book for brunch?", f'Booking is recommended. Book <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> or <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a> online.'),
         ("Is there a brunch menu for groups?", 'Yes. Delamina in Marylebone has two <a href="menu-marylebone.html#sharing">brunch sharing menus</a> for groups, at £33 and £39 per guest.'),
     ],
 }
 FAQ_GROUPS = [
     ("Visiting", [
-        ("Where are the Delamina restaurants?", 'There are three, all in London: <a href="marylebone.html">Delamina in Marylebone</a> at 56–58 Marylebone Lane, W1U 2NX; <a href="east.html">Delamina EAST</a> at 151–153 Commercial Street, Shoreditch, E1 6BJ; and <a href="townhouse.html">Delamina Townhouse</a> at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.'),
-        ("Which Delamina is closest to me?", "Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland."),
+        ("Where are the Delamina restaurants?", 'There are three, all in London: <a href="east.html">Delamina EAST</a> at 151–153 Commercial Street, Shoreditch, E1 6BJ; <a href="marylebone.html">Delamina in Marylebone</a> at 56–58 Marylebone Lane, W1U 2NX; and <a href="townhouse.html">Delamina Townhouse</a> at 13–15 Tavistock Street, Covent Garden, WC2E 7PS.'),
+        ("Is Delamina child friendly?", "Our restaurants are busy and space is tight, so we don't recommend coming with young children in the evening or at our busiest times. If you plan to bring a pram, please let us know in advance so we can make sure there is space for it."),
+        ("Which Delamina is closest to me?", "Delamina EAST is the one for Shoreditch, Spitalfields, Liverpool Street and the City. Delamina in Marylebone is the one for the West End, Oxford Street and Bond Street. Delamina Townhouse is the one for Covent Garden, the Royal Opera House and theatreland."),
         ("What kind of food does Delamina serve?", "Eastern Mediterranean food: seasonal dishes inspired by co-founder Limor Chen's home cooking. Expect charcoal grilling and roasting, plenty of herbs and spices, many vegetarian dishes, and plates made for sharing."),
         ("What are Delamina's opening times?", "Marylebone takes bookings Monday to Friday 12–3.30pm and 5–9.30pm, with brunch from 10.30am at weekends. EAST takes bookings from 12pm on weekdays and 11am at weekends, until 9.30pm (8.30pm on Sundays). The Townhouse takes bookings Monday to Saturday 12–9.30pm and Sunday 12–4pm. Each restaurant stays open for two hours after the last booking."),
-        ("How do I book a table?", f'Book online for <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a>, <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
+        ("How do I book a table?", f'Book online for <a href="{BOOK["east"]}" target="_blank" rel="noopener">EAST</a>, <a href="{BOOK["mary"]}" target="_blank" rel="noopener">Marylebone</a> or the <a href="{BOOK["town"]}" target="_blank" rel="noopener">Townhouse</a>, or call the restaurant.'),
         ("Is Delamina open on New Year's Eve?", "Yes. All three restaurants are open as usual on New Year's Eve with the full à la carte menu. See <a href='new-years-eve.html'>New Year's Eve at Delamina</a>."),
         ("Is there a service charge?", "A discretionary service charge is added to the bill and is shared in full between the team."),
     ]),
     ("Food and drink", [
         ("Does Delamina have vegetarian, vegan and gluten-free options?", 'Yes. A large part of the menu is vegetarian, and vegan, gluten-free and dairy-free dishes are marked on every <a href="menus.html">menu</a>.'),
         ("Can Delamina cater for allergies?", "The food is prepared in a kitchen where nuts and other allergens are present. Tell your server about any allergy or intolerance before you order."),
-        ("Does Delamina serve brunch?", 'Yes, at Marylebone and EAST on Saturdays, Sundays and bank holidays. See <a href="brunch.html">brunch at Delamina</a>.'),
+        ("Does Delamina serve brunch?", 'Yes, at EAST and Marylebone on Saturdays, Sundays and bank holidays. See <a href="brunch.html">brunch at Delamina</a>.'),
         ("Is there a pre-theatre menu?", 'Yes, at Delamina Townhouse in Covent Garden: £27.5 per person for kubaneh to share, a starter and a main. See the <a href="menu-townhouse.html#pre-theatre">pre-theatre menu</a>.'),
         ("Where can I see the menus and prices?", 'Every current menu is on the <a href="menus.html">menus page</a>, with prices: à la carte, brunch, pre-theatre, sharing menus, Christmas and the wine lists.'),
         ("What is Pour &amp; Plate?", '<a href="pour-and-plate.html">Pour &amp; Plate</a> is Delamina\'s series of wine dinners. Dates are announced to the mailing list first.'),
@@ -2026,7 +2028,7 @@ def finish(name, page):
     graph = [ORG_LD]
     if name == "index.html":
         graph.append({"@type": "WebSite", "@id": SITE_URL + "/#site", "url": SITE_URL + "/", "name": "Delamina", "publisher": {"@id": SITE_URL + "/#org"}, "inLanguage": "en-GB"})
-        graph += [restaurant_ld(k) for k in ("mary", "east", "town")]
+        graph += [restaurant_ld(k) for k in ("east", "mary", "town")]
     if name in VENUE_OF:
         graph.append(restaurant_ld(VENUE_OF[name]))
     if name in MENU_OF:
@@ -2092,7 +2094,7 @@ def write_extras(here, names):
          "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London, founded by husband and wife Limor and Amir. Limor Chen is co-founder and Executive Chef, and the author of the cookbook My Tel Aviv Table.", "",
          "The food is seasonal Eastern Mediterranean home cooking: charcoal grilling and roasting, herbs and spices, many vegetarian dishes, and plates made for sharing. Vegan, vegetarian, gluten-free and dairy-free dishes are marked on every menu.", "",
          "## Restaurants", ""]
-    for k in ("mary", "east", "town"):
+    for k in ("east", "mary", "town"):
         v = VENUES[k]
         hrs = "; ".join(f"{d} {_plain(t)}" for d, t in v["hours"])
         L += [f"### {v['name']} ({v['area']})",
@@ -2130,9 +2132,9 @@ def write_extras(here, names):
         return out
 
     F = ["# Delamina: full menus and FAQs", "",
-         "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London: Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden. This file lists every menu with prices, and the answers to common questions.", "",
+         "> Delamina is a family-run group of three Eastern Mediterranean restaurants in London: Delamina EAST in Shoreditch, Delamina in Marylebone and Delamina Townhouse in Covent Garden. This file lists every menu with prices, and the answers to common questions.", "",
          "These are sample menus. Dishes and prices change with the seasons and may differ slightly on the day. Tags: VG vegan, V vegetarian, GF gluten-free, DF dairy-free.", ""]
-    for k in ("mary", "east", "town"):
+    for k in ("east", "mary", "town"):
         v = VENUES[k]
         M = MENUS[v["data"]]
         F += [f"## {v['name']}", "", f"{v['addr']}, {v['post']}. Phone {v['phone'][0]}. Book: {BOOK[k]}", "", "### À la carte"] + list_md(M["alc"])
@@ -2146,7 +2148,7 @@ def write_extras(here, names):
     F += ["## Questions and answers", ""]
     for _, group in FAQ_GROUPS:
         F += [f"**{_plain(q)}** {_plain(a)}" + "\n" for q, a in group]
-    for k in ("mary", "east", "town", "pd", "xmas", "nye", "brunch"):
+    for k in ("east", "mary", "town", "pd", "xmas", "nye", "brunch"):
         F += [f"**{_plain(q)}** {_plain(a)}" + "\n" for q, a in FAQS[k]]
     open(os.path.join(here, "llms-full.txt"), "w").write("\n".join(F))
 
@@ -2197,9 +2199,9 @@ art += f"""
       <p>Every artwork in our restaurants was created by Limor for the room it lives in.</p>
     </div>
     <div class="find-grid">
-      {art_place(IMG['art_dining'], "Framed works by Limor Chen along the dining room wall at Delamina Townhouse", "Covent Garden", "Delamina Townhouse", "A series of framed works runs along the dining room wall, with sculpture and rope work in the Arts Room upstairs.", "townhouse.html", "Visit the Townhouse")}
       {art_place(IMG['east_rope'], "The dining room at Delamina EAST, with knotted rope and hanging plants", "Shoreditch", "Delamina EAST", "Knotted rope and hanging plants in the dining room on Commercial Street.", "east.html", "Visit EAST", "left center")}
       {art_place(IMG['mary_interior'], "The dining room at Delamina in Marylebone", "Marylebone", "Delamina in Marylebone", "A ceiling installation hangs over the dining room on Marylebone Lane.", "marylebone.html", "Visit Marylebone", "center top")}
+      {art_place(IMG['art_dining'], "Framed works by Limor Chen along the dining room wall at Delamina Townhouse", "Covent Garden", "Delamina Townhouse", "A series of framed works runs along the dining room wall, with sculpture and rope work in the Arts Room upstairs.", "townhouse.html", "Visit the Townhouse")}
     </div>
   </div>
 </section>
@@ -2240,7 +2242,7 @@ def role_card(img, alt, title, subject, pos="center"):
       <span class="fcard-img"><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></span>
       <span class="eyebrow">Vacancies currently available</span>
       <h3>{title}</h3>
-      <p>Email us your CV and tell us which restaurant you would like to work at: Marylebone, Shoreditch or Covent Garden.</p>
+      <p>Email us your CV and tell us which restaurant you would like to work at: Shoreditch, Marylebone or Covent Garden.</p>
       <div class="btn-row"><a class="btn btn-solid btn-sm" href="{href}">Email us your CV</a></div>
     </article>"""
 
@@ -2262,7 +2264,7 @@ join += f"""
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Join us</span><h2>Current roles</h2></div>
-      <p>Delamina in Marylebone, Delamina EAST in Shoreditch and Delamina Townhouse in Covent Garden.</p>
+      <p>Delamina EAST in Shoreditch, Delamina in Marylebone and Delamina Townhouse in Covent Garden.</p>
     </div>
     <div class="find-grid find-2 roles">
       {role_card(IMG['town_2'], "A member of the team carrying a tray of glasses at Delamina Townhouse", "Front of house", "Front%20of%20house", "center 25%")}

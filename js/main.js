@@ -215,7 +215,14 @@
       try { localStorage.setItem('delamina-nl', '1'); } catch (err) {}
     };
     nl.querySelector('.nl-x').addEventListener('click', nlClose);
-    nl.querySelector('a').addEventListener('click', nlClose);
+    var nlForm = nl.querySelector('.nl-form');
+    if (nlForm) nlForm.addEventListener('submit', function (ev) {
+      // Placeholder until the SevenRooms sign-up code is added: nothing is sent anywhere yet
+      ev.preventDefault();
+      nl.classList.add('done');
+      nl.querySelector('.nl-msg').textContent = 'Thank you. You are on the list.';
+      setTimeout(nlClose, 2400);
+    });
     if (!nlSeen) {
       var nlShow = function () {
         if (window.scrollY < 500) return;
@@ -232,7 +239,7 @@
     var live = root.querySelector('.mlive'), more = root.querySelector('.mlive-more');
     var fixed = root.getAttribute('data-fixed') || '';
     var openLink = root.querySelector('[data-mpick-open]'), bookLink = root.querySelector('[data-mpick-book]');
-    var pages = {}, venue = 'mary', pane = fixed || 'a-la-carte', run = 0, started = false;
+    var pages = {}, venue = 'east', pane = fixed || 'a-la-carte', run = 0, started = false;
     var getPage = function (url) {
       if (!pages[url]) {
         pages[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error('menu'); return r.text(); })

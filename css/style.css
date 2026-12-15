@@ -1018,3 +1018,30 @@ video.hero-img{background:var(--sand)}
 .mp-wine-intro{margin-top:44px}
 @media (max-width:860px){.duo-media.keep{aspect-ratio:4/5}}
 .hx-sub{text-wrap:balance}
+
+/* 11 DEC REVIEW */
+/* the small title above a main heading was too small */
+.vp-area{font-size:clamp(14px,1.35vw,19px);letter-spacing:.22em}
+.venue-hero .eyebrow{font-size:clamp(14px,1.35vw,19px);letter-spacing:.22em}
+.eyebrow{font-size:13px}
+@media (max-width:700px){.vp-area,.venue-hero .eyebrow{letter-spacing:.18em}}
+/* newsletter pop-up: sign up without leaving the page */
+.nl-form{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:16px}
+.nl-form input{width:100%;height:44px;padding:0 14px;border:0;border-radius:0;background:var(--offwhite);color:var(--charcoal);font-family:var(--mono);font-size:15px}
+.nl-form input::placeholder{color:#7a7d70}
+.nl-form .nl-btn{margin-top:4px;border:0;border-radius:0;cursor:pointer}
+.nl-msg{margin-top:14px;font-size:16px}
+.nl-msg:empty{display:none}
+.nl-pop.done .nl-form{display:none}
+@media (max-width:560px){
+  .nl-body>p:not(.nl-msg){display:none}
+  .nl-form{margin-top:8px;gap:6px}
+  .nl-form input{height:38px;font-size:16px}
+  .nl-form .nl-btn{margin-top:2px}
+}
+/* private dining: occasions sit between the numbers and the brochure */
+.pd-occ{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.pdv-rooms.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1180px){.pdv-rooms.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.pdv-rooms.n4{grid-template-columns:1fr}}
+.hr-row span a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
