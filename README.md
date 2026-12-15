@@ -72,3 +72,8 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Family photographs: `FAMILY` in `build.py` holds each restaurant's business card photo and its caption (the owners' wording). Shown on each restaurant page and on Our Story (`#family`). `images/family-uruguay.jpg` is cut from a small caption sheet and should be replaced with the original scan. `images/family-album.jpg` has no caption yet.
 - Wine: `WINE_BLURB` in `build.py` is the owners' wording, used on the three wine lists, Our Story and Pour & Plate.
 
+## Updated 15 Dec
+
+- Townhouse cocktails and wine list replaced from the owners' Word document "WINE + NEW COCKTAILS" (`data/menus.json`, keys `townhouse.cocktails` and `townhouse.wine`).
+- Art page copy is now the owners' wording (heading, intro, bio).
+

@@ -1017,3 +1017,4 @@ video.hero-img{background:var(--sand)}
 .mp-intro{max-width:680px;margin-left:auto;margin-right:auto}
 .mp-wine-intro{margin-top:44px}
 @media (max-width:860px){.duo-media.keep{aspect-ratio:4/5}}
+.hx-sub{text-wrap:balance}
