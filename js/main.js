@@ -239,7 +239,8 @@
     var live = root.querySelector('.mlive'), more = root.querySelector('.mlive-more');
     var fixed = root.getAttribute('data-fixed') || '';
     var openLink = root.querySelector('[data-mpick-open]'), bookLink = root.querySelector('[data-mpick-book]');
-    var pages = {}, venue = 'east', pane = fixed || 'a-la-carte', run = 0, started = false;
+    var firstV = root.querySelector('.mpick-v[aria-pressed="true"]') || root.querySelector('.mpick-v');
+    var pages = {}, venue = firstV ? firstV.getAttribute('data-venue') : 'east', pane = fixed || 'a-la-carte', run = 0, started = false;
     var getPage = function (url) {
       if (!pages[url]) {
         pages[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error('menu'); return r.text(); })

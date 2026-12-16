@@ -85,3 +85,12 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Newsletter pop-up now has name and email fields and keeps the visitor on the page. IT DOES NOT SAVE ANYTHING YET: `js/main.js` has a placeholder where the SevenRooms sign-up code goes. The footer and "Join the mailing list" links still open the SevenRooms sign-up page.
 - Still to do from that meeting: the photo session (menu cards and "Happening at" cards use photos from the wrong restaurants, cookbook cover and book photos, a Shoreditch House picture, the EAST card photo without circles), a name for the front section at EAST, and the EAST, Townhouse, What's On and art pages, which were not reached.
 
+## 11 Dec review, second half (applied 16 Dec)
+
+- New Year's Eve is at Marylebone and Townhouse only, not EAST. `menu_picker(..., only=("mary", "town"))` limits the menu chooser on that page.
+- Townhouse: the pre-theatre menu is the "Lunch & pre-theatre menu" (updated from the current PDF). Its serving time (12pm to 6pm) is from Amir's memory on the call and needs confirming.
+- Brunch: no French toast. "Cherry, halva & pistachio French toast" was removed from the Marylebone brunch menu data.
+- Pour & Plate: small producers (not one producer), five courses each paired with a wine.
+- Art page: the works are shown by name and restaurant (`art_work()` in `build.py`). Titles are from limorchenart.com. The EAST rope piece has no confirmed title, and there is no photo yet of the Marylebone ceiling installation.
+- FAQs added: dogs, cash (EAST and Marylebone are card only), theatres near the Townhouse, outdoor seating at the Townhouse.
+

@@ -278,15 +278,6 @@
       "tags": [],
       "price": "Daily price",
       "extra": ""
-     },
-     {
-      "name": "Cherry, halva & pistachio French toast",
-      "text": "Whipped labneh & halva cream, fresh cherry compote, crushed pistachios",
-      "tags": [
-       "V"
-      ],
-      "price": "16",
-      "extra": ""
      }
     ]
    },
@@ -2716,7 +2707,7 @@
   ],
   "pretheatre": [
    {
-    "title": "Pre-theatre menu",
+    "title": "Lunch & pre-theatre menu",
     "price": "£27.5 per person",
     "sub": "Choose one from each section per person",
     "blocks": [
@@ -2726,7 +2717,7 @@
      },
      {
       "k": "item",
-      "text": "Kubaneh, tahini & zhoug, smokey aubergine, salsa",
+      "text": "Freshly baked kubaneh bread, tahini & zhoug, smokey aubergine, salsa",
       "tags": [
        "V"
       ],
@@ -2749,7 +2740,7 @@
      },
      {
       "k": "item",
-      "text": "Kohlrabi carpaccio, goats cheese, pistachios",
+      "text": "Padron peppers, feta, spicy apricot purée",
       "tags": [
        "V",
        "GF"
@@ -2772,7 +2763,7 @@
      },
      {
       "k": "item",
-      "text": "Roasted seabass, cavolo nero, giant couscous with roasted artichoke",
+      "text": "Roasted salmon, cavolo nero, giant couscous with roasted artichoke",
       "tags": [
        "DF"
       ]

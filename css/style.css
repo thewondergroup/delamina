@@ -1045,3 +1045,15 @@ video.hero-img{background:var(--sand)}
 @media (max-width:1180px){.pdv-rooms.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.pdv-rooms.n4{grid-template-columns:1fr}}
 .hr-row span a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ART PAGE: the works, by name and place (16 Dec) */
+.art-works{padding-bottom:clamp(56px,7vw,104px)}
+.art-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);align-items:start}
+.art-cols>div{display:grid;gap:clamp(28px,3.4vw,52px)}
+.art-cols figure{margin:0}
+.art-cols img{display:block;width:100%;height:auto}
+.art-cols figcaption{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.art-cols figcaption b{font-family:var(--mono);font-weight:400;font-size:clamp(19px,1.6vw,23px);color:var(--charcoal);flex:1 1 100%}
+.art-cols figcaption span{font-size:14px;color:var(--taupe-text)}
+.art-cols figcaption em{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive-dark)}
+@media (max-width:760px){.art-cols{grid-template-columns:1fr}}
