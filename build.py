@@ -586,12 +586,13 @@ VENUES = {
 
 
 # Menu cards on the restaurant pages. Every picture is from that restaurant (Christmas is the group's Christmas shoot).
-MENU_IMG = {"a-la-carte": {"east": "prawns_blue", "mary": "mary_prawns", "town": "tuna"},
+MENU_IMG = {"a-la-carte": {"east": "lamb", "mary": "mary_prawns", "town": "tuna"},
             "weekend": "east_brunch", "brunch": "mary_exterior_2",
             "sharing": {"east": "prawns_spread", "mary": "mary_busy", "town": "spread"},
             "christmas": "xmas_table",
             "wine": {"east": "pour", "mary": "mary_wine"},
             "pre-theatre": "table_overhead", "drinks": "wine_glass"}
+MENU_POS = {"lamb": "72% center"}   # where to centre a picture inside the tall menu card
 
 
 FAMILY = {
@@ -624,8 +625,10 @@ def venue_page(key):
     mcards = ""
     for l, hsh in v["menus"]:
         im = MENU_IMG[hsh]
-        im = IMG[im[key] if isinstance(im, dict) else im]
-        mcards += f'<a class="mcx" href="{v["menu"]}#{hsh}"><img src="{im}" alt="{l} menu at {v["name"]}" loading="lazy" data-sizes="(max-width: 860px) 50vw, 20vw"><span>{l}<b aria-hidden="true">&rarr;</b></span></a>'
+        ik = im[key] if isinstance(im, dict) else im
+        im = IMG[ik]
+        mpos = f' style="object-position:{MENU_POS[ik]}"' if ik in MENU_POS else ""
+        mcards += f'<a class="mcx" href="{v["menu"]}#{hsh}"><img src="{im}" alt="{l} menu at {v["name"]}" loading="lazy" data-sizes="(max-width: 860px) 50vw, 20vw"{mpos}><span>{l}<b aria-hidden="true">&rarr;</b></span></a>'
     bank = " Brunch is also served on bank holidays." if key in ("mary", "east") else ""
     hours_rows = "".join(f'<div class="hr-row"><span>{d}</span><span>{t}</span></div>' for d, t in v["hours"])
     today = _json.dumps(v["today"]).replace('"', "&quot;")
