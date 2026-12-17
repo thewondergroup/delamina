@@ -94,3 +94,18 @@ All of this is generated at the end of `build.py` (section "SEARCH + AI SEARCH")
 - Art page: the works are shown by name and restaurant (`art_work()` in `build.py`). Titles are from limorchenart.com. The EAST rope piece has no confirmed title, and there is no photo yet of the Marylebone ceiling installation.
 - FAQs added: dogs, cash (EAST and Marylebone are card only), theatres near the Townhouse, outdoor seating at the Townhouse.
 
+
+## Pictures by restaurant (17 Dec)
+
+Every picture and clip on a restaurant's own page, and on any card elsewhere that points to one restaurant, now comes from that restaurant. The source of truth is the Assets folder, sorted into `EAST`, `Marylebone` and `Townhouse`; anything left loose there is group, Christmas or cookbook material.
+
+- **EAST** (photos): `pour`, `lamb`, `window-table`, `prawns-spread`, `fish-table`, `prawns-blue`. Still from the EAST brunch reel: `east-brunch`. Clips: `hero-east`, `reel-coffee`, `reel-east-brunch`, `reel-east-eggs`, `reel-east-evening`.
+- **Marylebone** (photos): `mary-exterior`, `mary-exterior-2`, `mary-interior`, `mary-busy`, `mary-prawns`. Stills from the two Marylebone films: `mary-wine`, `mary-lights`. Clips: `hero-marylebone` (recut, the old one mixed EAST and Townhouse footage), `reel-mary-room`, `reel-mary-cocktail`, `reel-mary-table`, `reel-mary-bar`.
+- **Townhouse** (photos): `wine-glass`, `table-overhead`, `spread`, `wine`, `cauliflower`, `tuna`, `burrata`. Clips: `hero-townhouse`, `tour-townhouse`, `reel-town-room`, `reel-town-grill`, `reel-town-table`, `reel-town-snug`.
+- **Group** (use on shared pages only): `limor`, `limor-townhouse`, `limor-table`, `founders`, `cheers`, `dips`, `beef`, `prawns`, the `xmas-*` set, `cookbook`, and the older clips `reel-fish`, `reel-lamb`, `reel-dessert`, `reel-egg`, `reel-champagne`, `reel-cheers`, `reel-mazetim`.
+- **Taken from the old site and not yet confirmed against the folders**: `east_hero`, `east_1`, `east_2`, `green`, `family`, `garden`, `east-rope` (EAST); `mary_hero` (Marylebone); `town_hero`, `town_2`, `drawing`, `snug`, `arts` and the art photos (Townhouse); `brunch` (restaurant unknown, so it is only used on shared brunch cards).
+- `MENU_IMG` in `build.py` sets the menu card pictures per restaurant. The Christmas cards use the group Christmas shoot on all three.
+- `east vibe.mp4` in the EAST folder is a mixed montage (several shots look like the Townhouse), so nothing on the EAST page is cut from it.
+- Gaps: no Marylebone brunch photo or footage (the brunch cards use the terrace photo), no Marylebone Family Room photo, and the Townhouse has two films only, so its reels repeat footage from the hero and the tour.
+- `tools/cut_clips.py` holds the exact cuts for the new clips (source film, start and end of each shot). Reels and phone heroes are 540x960; desktop heroes are a 1280x720 band cropped from the vertical film. It reads the films from the Assets folder, so edit the paths at the top before running it elsewhere.
+- The cookbook cover (`cookbook.jpg`, from `book.png`) is on the cookbook page, Our Story, gift cards and the top menu. The cookbook hero is now Limor, and `limor-table` is the low-resolution photo supplied (731px wide).
