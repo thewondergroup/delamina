@@ -70,6 +70,7 @@ IMG = {
     "east_brunch": "images/east-brunch.jpg",    # still from the EAST brunch reel
     "east_dish": "images/east-dish.jpg",        # still from the EAST evening film ("Good montage")
     "east_fizz": "images/east-fizz.jpg",        # still from the EAST evening film
+    "dessert": "images/dessert-parfait.jpg",    # sent 22 Dec; restaurant not known, so shared pages only
     "cookbook": "images/cookbook.jpg",
     "limor_table": "images/limor-table.jpg",
 }
@@ -473,8 +474,15 @@ def bgvideo(name, cls="hero-video"):
             f'data-desktop="video/{name}.mp4" data-mobile="video/{name}-mobile.mp4" data-poster-mobile="video/{name}-mobile.jpg"></video>')
 
 
+REEL_ALT = {"dessert": "A parfait with pomegranate, sesame crumble and syrup"}
+
+
 def reel(name, caption):
-    """Vertical clip that loads and plays only when scrolled into view."""
+    """Vertical clip that loads and plays only when scrolled into view. A name starting "img:" puts a still photograph in the strip."""
+    if name.startswith("img:"):
+        k = name[4:]
+        return (f'<figure class="reel reel-still"><img src="{IMG[k]}" alt="{REEL_ALT.get(k, caption)}" loading="lazy" data-sizes="(max-width: 760px) 62vw, 25vw">'
+                f'<figcaption>{caption}</figcaption></figure>')
     return (f'<figure class="reel"><video muted loop playsinline preload="none" poster="video/reel-{name}.jpg" data-lazy="video/reel-{name}.mp4" aria-hidden="true"></video>'
             f'<figcaption>{caption}</figcaption></figure>')
 
@@ -1096,7 +1104,7 @@ story += f"""
      ["Limor brings the same creativity to her art as she does to her cooking. Every piece in our restaurants was made by her for the space it lives in."],
      '<a class="btn btn-dark" href="art.html">See Limor&rsquo;s art</a>', "duo-light")}
 
-{reels([("east-evening", "Dinner at EAST"), ("mary-room", "Evenings in Marylebone"), ("town-room", "The Townhouse"), ("mary-cocktail", "Cocktails from the spice rack")], "At the table", "Made to share, every day")}
+{reels([("east-evening", "Dinner at EAST"), ("mary-room", "Evenings in Marylebone"), ("town-room", "The Townhouse"), ("img:dessert", "Save room")], "At the table", "Made to share, every day")}
 </main>
 """
 story += FOOTER
@@ -1299,7 +1307,7 @@ pour += f"""
      [WINE_BLURB[0], "Our wine lists lean towards the Eastern Mediterranean, with plenty by the glass and carafe. The house cocktails use the same herbs and spices as the kitchen."],
      '<a class="btn btn-dark" href="menu-east.html#wine">EAST wine list</a><a class="btn" href="menu-marylebone.html#wine">Marylebone wine list</a><a class="btn" href="menu-townhouse.html#drinks">Townhouse cocktails &amp; wine</a>', "duo-light flip", "wine")}
 
-{reels([("mary-cocktail", "A glass to start"), ("fish", "From the charcoal grill"), ("mazetim", "One long evening"), ("town-table", "For the table")])}
+{reels([("mary-cocktail", "A glass to start"), ("fish", "From the charcoal grill"), ("mazetim", "One long evening"), ("img:dessert", "Save room")])}
 </main>
 """
 pour += FOOTER

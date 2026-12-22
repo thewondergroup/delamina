@@ -1066,3 +1066,6 @@ video.hero-img{background:var(--sand)}
 @media (max-width:960px){.won-2,.won-1{grid-template-columns:1fr;grid-auto-rows:minmax(320px,auto)}}
 @media (max-width:640px){.won-4{grid-template-columns:1fr}}
 @media (min-width:901px){.fam-wall.fam-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* a still photograph inside a strip of clips */
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
