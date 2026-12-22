@@ -7,8 +7,8 @@
 /delamina-townhouse/  /townhouse.html  301
 /private-dining  /private-dining.html  301
 /private-dining/  /private-dining.html  301
-/christmas  /christmas.html  301
-/christmas/  /christmas.html  301
+/christmas  /whats-on.html  301
+/christmas/  /whats-on.html  301
 /gift-cards  /gift-cards.html  301
 /gift-cards/  /gift-cards.html  301
 /brunch-landing-page  /brunch.html  301
@@ -21,5 +21,5 @@
 /privacy-policy/  /privacy.html  301
 /my-tel-aviv-table-book  /cookbook.html  301
 /my-tel-aviv-table-book/  /cookbook.html  301
-/wp-content/uploads/*christmas*.pdf  /christmas.html  301
+/wp-content/uploads/*christmas*.pdf  /whats-on.html  301
 /wp-content/uploads/*.pdf  /menus.html  301
