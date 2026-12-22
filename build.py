@@ -56,6 +56,7 @@ IMG = {
     "art_rope": "images/art-rope.jpg", "art_east_rope": "images/art-east-rope.jpg",
     "east_rope": "images/east-rope.jpg",
     "family_tiberias": "images/family-tiberias.jpg",
+    "family_tiberias_c": "images/family-tiberias-circled.jpg",   # same photograph with Limor, her mother and grandmother ringed
     "family_telaviv": "images/family-telaviv.jpg",
     "family_uruguay": "images/family-uruguay.jpg",
     "family_album": "images/family-album.jpg",
@@ -588,7 +589,7 @@ VENUES = {
         pd_text="Sample menus and floor plans are in the private dining brochure.",
         rooms=[("The Big Snug", "up to 16 guests", "Low light, one long table, curtains shut."),
                ("The Drawing Room", "up to 34 guests", "A Georgian masterpiece: large windows, panelled walls, a fireplace."),
-               ("The Arts Room", "up to 22 guests", "Light-filled room. Period features meet modern art."),
+               ("The Arts Room", "up to 22 guests", "Light-filled space. Period features meet modern art."),
                ("Both rooms together", "a flexible space", "The Drawing Room and the Arts Room, taken together.")],
         pd_img="drawing", pd_anchor="covent-garden", tour="tour-townhouse",
         find="Moments from Covent Garden Piazza",
@@ -614,8 +615,8 @@ if not XMAS_ON:
 
 
 FAMILY = {
-    "mary": ("family_tiberias", "Limor&rsquo;s family in Tiberias in the 1960s",
-             "Limor as a child with her family, including her mum and grandmother. This picture was taken in Tiberias in the 1960s, and it is the photograph on our business card."),
+    "mary": ("family_tiberias_c", "Limor&rsquo;s family in Tiberias in the 1960s",
+             "Limor as a child, circled in white, with her family, including her mum and grandmother, also circled. This picture was taken in Tiberias in the 1960s, and it is the photograph on our business card."),
     "east": ("family_uruguay", "Amir&rsquo;s family in Uruguay in the 1940s",
              "Amir&rsquo;s family, with his dad and grandparents circled in white. This picture was taken in Uruguay in the 1940s, and it is the photograph on our business card."),
     "town": ("family_telaviv", "Amir&rsquo;s family in Tel Aviv in the 1960s",
@@ -890,7 +891,7 @@ pd += f"""
   'A listed Georgian townhouse in the centre of Covent Garden&rsquo;s Theatreland. The Big Snug for 16, the Drawing Room for 34 and the Arts Room for 22, or both rooms as a flexible space.',
   [("The Big Snug", "Up to 16 guests", "Low light, one long table, curtains shut.", IMG['snug']),
    ("The Drawing Room", "Up to 34 guests", "A Georgian masterpiece: large windows, panelled walls, a fireplace.", IMG['drawing']),
-   ("The Arts Room", "Up to 22 guests", "Light-filled room. Period features meet modern art.", IMG['arts'])], IMG['town_2'],
+   ("The Arts Room", "Up to 22 guests", "Light-filled space. Period features meet modern art.", IMG['arts'])], IMG['town_2'],
   extra=f'''<div class="tour-row">{tour("tour-townhouse", "Walk through with co-founder Amir", "1 min 28")}<div class="tour-text"><span class="eyebrow">Video tour &nbsp;·&nbsp; Delamina Townhouse</span><h3>Let co-founder Amir walk you through the Townhouse</h3><p>From the front door on Tavistock Street and up through every space, in a minute and a half.</p><div class="btn-row"><a class="btn btn-solid" href="#enquire">Enquire about the Townhouse</a></div></div></div>''')}
 
 <section id="menus" class="section-tight bg-olive band">
