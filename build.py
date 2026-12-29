@@ -77,7 +77,7 @@ IMG = {
     # Round 4 (28 Dec): stills taken from the films
     "town_dining": "images/town-dining.jpg",      # Townhouse downstairs dining room with guests ("Delamina_16May_v2", 1.8s)
     "town_cheers": "images/town-cheers.jpg",      # cocktails raised at the Townhouse ("new years_1", 1.1s)
-    "east_sharing": "images/east-sharing.jpg",    # a table full of mazetim and plates at EAST ("Dela_3_3_Brunch", 0.25s)
+    "east_sharing": "images/east-sharing.jpg",    # a table full of dishes at EAST (Delamina-23.png; Charles confirmed EAST)
     # Sent by Amir, 29 Dec
     "book_salads": "images/book-salads.jpg",        # cookbook photo shoot (cookbook/IMG_6436)
     "book_shakshuka": "images/book-shakshuka.jpg",  # cookbook photo shoot (cookbook/IMG_6448)
@@ -542,7 +542,7 @@ VENUES = {
         today=["10.30am – 3.15pm and 5 – 9pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "10.30am – 3.15pm and 5 – 9.30pm"],
         dishes=["Smokey aubergine", "Charred cauliflower", "House beef shawarma", "Lamb baharat", "Seabass chermoula", "Grilled tiger prawns"],
         menus=[("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")],
-        reels=[("mary-room", "Evenings on Marylebone Lane"), ("mary-cocktail", "Something to start"), ("mary-table", "A table that fills up"), ("mary-brunch", "Brunch on the terrace")],
+        reels=[("mary-room", "Evenings on Marylebone Lane"), ("cocktail-shake", "Something to start"), ("kitchen-grill", "From the charcoal grill"), ("mary-brunch", "Brunch on the terrace")],
         won=[("menu-marylebone.html#brunch", "mary_brunch", "Weekends &amp; bank holidays", "Weekend brunch", "From 10.30am: shakshukas and mazetim alongside house classics.", "Brunch menu", "center 72%"),
              ("menu-marylebone.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £67 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "mary_lights", "31 December", "New Year’s Eve", "The full à la carte menu, at the time that suits you.", "Details", "center 35%")],
@@ -569,7 +569,7 @@ VENUES = {
         today=["11am – 8.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "11am – 9.30pm"],
         dishes=["Carpaccio of golden beetroot", "Lettuce cups", "Charred cauliflower", "Angus beef koftas", "House beef rump shawarma", "Whole crispy seabass"],
         menus=[("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")],
-        reels=[("east-evening", "Dinner at EAST"), ("coffee", "Behind the bar"), ("kitchen-grill", "From the kitchen"), ("east-brunch", "Weekend brunch")],
+        reels=[("east-evening", "Dinner at EAST"), ("coffee", "Behind the bar"), ("east-grill", "From the kitchen"), ("east-brunch", "Weekend brunch")],
         won=[("menu-east.html#weekend", "east_brunch", "Saturdays &amp; Sundays", "Weekend brunch", "Brunch specials until 3.30pm, alongside the full menu.", "Weekend menu", "center"),
              ("menu-east.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £64 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("menu-east.html#sharing", "east_sharing", "For the table", "Sharing menus", "Set menus of sharing plates for the whole table.", "Sharing menus", "center")],

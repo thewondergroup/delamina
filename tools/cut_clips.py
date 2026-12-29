@@ -5,8 +5,8 @@ SRC={"v1":f"{A}/Marylebone/marylebone vibe 1.mov","v2":f"{A}/Marylebone/marylebo
      # unsorted films, used shot by shot where the room identifies the restaurant (see README, round 4)
      "ny":f"{A}/new years_1.mp4","maya":"/tmp/sort/mid/maya.mp4","mayb":"/tmp/sort/mid/mayb.mp4",   # two shots of the 4K 16 May film, pre-cut at 1.2s and 19.4s (the full file is too heavy to trim in one pass)
      "vf":f"{A}/v1 montage food.mp4",
-     # sent by Amir on 29 Dec (loose in the Assets folder)
-     "n1":f"{A}/_86A9894.mov","n3":f"{A}/Video 30-06-2024, 21 08 38.mov","n4":f"{A}/Vixer-2024-05-21-21-12-51-GMT+1.mov",
+     # sent by Amir on 29 Dec (loose in the Assets folder). Charles confirmed: n1, n3, n6 and Vixer-2024-08-18 are Marylebone; n2 is EAST
+     "n1":f"{A}/_86A9894.mov","n2":f"{A}/Video 30-06-2024, 20 33 11.mov","n3":f"{A}/Video 30-06-2024, 21 08 38.mov","n4":f"{A}/Vixer-2024-05-21-21-12-51-GMT+1.mov",
      "n6":"/tmp/sort/mid/v6.mp4",   # Vixer-2024-09-03 (4K), scaled to 1080x1920 first
      "n7":f"{A}/Vixer-2024-11-10-19-49-07-GMT.mov"}
 def build(name, segs, mode, crf, pad=0.04):
@@ -61,6 +61,7 @@ REELS.update({
  "town-feast":[("n7",0.5,2.5),("n7",15.77,17.6),("n7",19.93,21.6),("n7",22.17,23.9)],
  "cocktail-shake":[("n3",1.2,2.6),("n3",9.07,10.4),("n3",6.7,9.07),("n3",12.0,14.0)],
  "cocktail-garnish":[("n1",0.3,4.5)],
+ "east-grill":[("n2",1.3,2.7),("n2",7.7,9.4),("n2",5.8,7.2),("n2",10.5,11.8),("n2",18.3,19.4)],
 })
 for nm,segs in (("east",HERO_EAST),("marylebone",HERO_MARY),("townhouse",HERO_TOWN)):
     if not which or "hero" in which or "hero-"+nm in which:
