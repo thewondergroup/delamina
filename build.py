@@ -87,6 +87,7 @@ IMG = {
     "limor_rope": "images/limor-rope.jpg",          # Limor behind one of her rope installations (IMG_6104)
     "east_chefs": "images/east-chefs.jpg",          # New_Delamina_East_The_Kitchen-12
     "brunch_table": "images/brunch-table.jpg",      # Delamina_Brunch_HR-14
+    "sh_board": "images/shoreditch-house-board.jpg",   # the members' events board at Shoreditch House, unedited (IMG_7262)
     "mary_brunch": "images/mary-brunch.jpg",        # brunch on the terrace, still from "Vixer-2024-05-21"
 }
 
@@ -1052,8 +1053,8 @@ def newsband(title="Hear it first", text="New menus, Pour &amp; Plate dates and 
 # The owners' own words on the wine list (10 Dec 2026)
 WINE_BLURB = ("The wine list was created to complement our vibrant and layered Eastern Mediterranean dishes, as well as introduce diners to excellent small-production wines from lesser-known regions and winemakers.",)
 WINE_INTRO = WINE_BLURB[0]
-def road_step(num, img, eyebrow, title, text, href="", cta="", pos="center"):
-    pic = f'<img src="{img}" alt="{title}" loading="lazy" style="object-position:{pos}">'
+def road_step(num, img, eyebrow, title, text, href="", cta="", pos="center", alt="", whole=False):
+    pic = f'<img src="{img}" alt="{alt or title}" loading="lazy"{' class="whole"' if whole else ""} style="object-position:{pos}">'
     pic = f'<a class="fcard-img" href="{href}">{pic}</a>' if href else f'<span class="fcard-img">{pic}</span>'
     link = f'<a class="go" href="{href}">{cta} <b aria-hidden="true">&rarr;</b></a>' if href else ""
     return f"""<article class="fcard reveal">
@@ -1082,7 +1083,7 @@ story += f"""
       <div><span class="eyebrow">The journey</span><h2>From one residency to three restaurants</h2></div>
     </div>
     <div class="find-4">
-      {road_step("01", IMG['limor_table'], "Where it started", "Shoreditch House", "Limor's cooking, first served as a residency at Shoreditch House.", pos="center 12%")}
+      {road_step("01", IMG['sh_board'], "Where it started", "Shoreditch House", "Limor's cooking, first served as a pop-up restaurant at Shoreditch House, under its first name, Strut &amp; Cluck.", pos="center 64%", alt="The members' events board at Shoreditch House, listing the Strut &amp; Cluck pop-up restaurant at 12:00", whole=True)}
       {road_step("02", IMG['east_2'], "Shoreditch", "Delamina EAST", "The first restaurant, on Commercial Street, moments from Spitalfields Market.", "east.html", "Visit EAST")}
       {road_step("03", IMG['mary_exterior'], "Marylebone", "Delamina in Marylebone", "A second home on Marylebone Lane, with brunch every weekend.", "marylebone.html", "Visit Marylebone")}
       {road_step("04", IMG['town_dining'], "Covent Garden", "Delamina Townhouse", "The latest opening: a Georgian townhouse in the theatre district, full of period features and artworks.", "townhouse.html", "Visit the Townhouse", pos="center 40%")}

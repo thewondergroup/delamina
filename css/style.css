@@ -1076,3 +1076,6 @@ video.hero-img{background:var(--sand)}
 .book-grid figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
 .book-grid img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+
+/* Our Story journey: show the whole chalkboard on wide screens (its lines run edge to edge) */
+@media (min-width:861px){.fcard-img img.whole{object-fit:contain;background:#433f37}}
