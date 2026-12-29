@@ -64,58 +64,102 @@
   // Safety net: never leave content hidden
   setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 1500);
 
-  // Background videos: phones get the vertical cut; reduced motion shows the still
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Films. Phones get the vertical cut. The still shows first and the film starts as soon as the page
+  // is interactive (it used to wait for the whole page to finish loading, which on a slow phone
+  // connection could mean it never seemed to start). Films are muted, looping and inline, so iPhones
+  // allow them; where a phone still refuses (Low Power Mode), the first tap or scroll starts them.
   var mqv = window.matchMedia('(max-width: 760px)');
-  // The still shows straight away; the film only starts once the rest of the page has loaded,
-  // and not at all on data-saver or very slow connections, or when reduced motion is on.
   var conn = navigator.connection || {};
   var slow = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var wanted = [];                       // videos that should be playing right now
+  var want = function (v, on) {
+    var i = wanted.indexOf(v);
+    if (on && i < 0) wanted.push(v); else if (!on && i > -1) wanted.splice(i, 1);
+  };
+  var play = function (v) {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  };
+  var kick = function () { wanted.forEach(function (v) { if (v.paused && v.src) play(v); }); };
+  ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, kick, { passive: true }); });
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('pageshow', kick);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+
   document.querySelectorAll('video[data-desktop]').forEach(function (v) {
     var pick = function () {
-      var want = mqv.matches ? v.dataset.mobile : v.dataset.desktop;
-      if (v.getAttribute('data-current') !== want) {
-        v.setAttribute('data-current', want);
-        v.src = want;
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      var src = mqv.matches ? v.dataset.mobile : v.dataset.desktop;
+      if (v.getAttribute('data-current') !== src) {
+        v.setAttribute('data-current', src);
+        v.src = src;
+        want(v, true); play(v);
       }
     };
     if (mqv.matches && v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
-    if (reduce || slow) { v.removeAttribute('autoplay'); return; }
-    var go = function () { setTimeout(pick, 150); };
-    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    if (slow) { v.removeAttribute('autoplay'); return; }
+    pick();
+    v.addEventListener('canplay', function () { if (v.paused) play(v); });
     if (mqv.addEventListener) mqv.addEventListener('change', function () { if (v.getAttribute('data-current')) pick(); });
   });
-  if (reduce) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  document.querySelectorAll('video[autoplay][src]').forEach(function (v) { want(v, true); play(v); });
 
   // Reels: load and play only while on screen
   var lazyVids = document.querySelectorAll('video[data-lazy]');
-  if (lazyVids.length && 'IntersectionObserver' in window && !reduce) {
+  if (lazyVids.length && 'IntersectionObserver' in window && !slow) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
         if (e.isIntersecting) {
           if (!v.src) v.src = v.dataset.lazy;
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (v.src) { v.pause(); }
+          want(v, true); play(v);
+        } else if (v.src) { want(v, false); v.pause(); }
       });
     }, { rootMargin: '150px 0px', threshold: 0.15 });
     lazyVids.forEach(function (v) { vio.observe(v); });
   }
 
-  // Restaurants page: play that restaurant's video while its panel is hovered
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.rpanel').forEach(function (p) {
-      var pv = p.querySelector('video[data-hover]');
-      if (!pv) return;
-      p.addEventListener('mouseenter', function () {
-        if (!pv.src) pv.src = pv.dataset.hover;
-        var pr = pv.play(); if (pr && pr.catch) pr.catch(function () {});
-        p.classList.add('playing');
+  // Restaurants page: with a mouse, a restaurant's film plays while its panel is hovered.
+  // On phones and tablets there is no hover, so the film plays while its panel is on screen.
+  var panels = document.querySelectorAll('.rpanel');
+  if (panels.length && !slow) {
+    var pstart = function (p, pv) {
+      if (!pv.src) pv.src = pv.dataset.hover;
+      want(pv, true); play(pv);
+      p.classList.add('playing');
+    };
+    var pstop = function (p, pv) { p.classList.remove('playing'); want(pv, false); pv.pause(); };
+    if (window.matchMedia('(hover: hover)').matches) {
+      panels.forEach(function (p) {
+        var pv = p.querySelector('video[data-hover]');
+        if (!pv) return;
+        p.addEventListener('mouseenter', function () { pstart(p, pv); });
+        p.addEventListener('mouseleave', function () { pstop(p, pv); });
       });
-      p.addEventListener('mouseleave', function () { p.classList.remove('playing'); pv.pause(); });
-    });
+    } else if ('IntersectionObserver' in window) {
+      var pio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var pv = e.target.querySelector('video[data-hover]');
+          if (!pv) return;
+          if (e.isIntersecting) pstart(e.target, pv); else pstop(e.target, pv);
+        });
+      }, { threshold: 0.35 });
+      panels.forEach(function (p) { pio.observe(p); });
+    }
   }
+
+  // Phones: start fetching a page the moment a link is touched, so it opens faster after the tap
+  var warmed = {};
+  document.addEventListener('touchstart', function (e) {
+    var l = e.target.closest && e.target.closest('a[href]');
+    if (!l || slow) return;
+    var h = l.getAttribute('href');
+    if (!/^[a-z0-9-]+\.html(#.*)?$/i.test(h)) return;
+    h = h.split('#')[0];
+    if (warmed[h] || h === location.pathname.split('/').pop()) return;
+    warmed[h] = 1;
+    try { fetch(h, { credentials: 'same-origin' }).catch(function () {}); } catch (err) {}
+  }, { passive: true });
 
   // Restaurant pages: show today's booking times (London time)
   document.querySelectorAll('[data-today]').forEach(function (el) {

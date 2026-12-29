@@ -122,3 +122,20 @@ Every picture and clip on a restaurant's own page, and on any card elsewhere tha
 - **Our Story**: hero is `limor` (the old one was from the Christmas shoot), the journey's first step uses `limor-table`, and the clips are one per restaurant plus cocktails, with no brunch and no cake. The cookbook hero is the `dips` spread. The two guests toasting (`reel-cheers`) now appear on the gift cards page only.
 - **Dessert** (22 Dec): the parfait photograph (`dessert-parfait.jpg`) fills the "Save room" slot on Our Story and Pour & Plate. `reels()` now takes a still as `("img:<picture>", caption)` alongside clips. Its restaurant is not known, so it is on shared pages only.
 - **Family circles** (22 Dec): `family-tiberias-circled.jpg` rings Limor (the little girl on the boy's lap) and her mother and grandmother (the woman in the white collar and the woman in the buttoned dress beside her, as Charles marked). It is used on Our Story only; Join us keeps the plain photograph. The Townhouse Arts Room now reads "Light-filled space."
+
+## Round 4 review with Amir (28 Dec, applied 29 Dec)
+
+- **Menus**: the footnote on every menu and the FAQ now say "a discretionary service charge of 13.5%".
+- **Films on phones**: films no longer wait for the whole page to load and no longer switch off when a phone has Reduce Motion on. If a phone refuses to start one (Low Power Mode), the first tap or scroll starts it. On the Restaurants page, each restaurant's film plays while its panel is on screen on phones (there is no hover). Links start loading on touch so pages open faster.
+- **Hero films** (cut lists in `tools/cut_clips.py`): EAST is now the evening film (people and food), and the brunch film moved to the Brunch page as `hero-brunch`. Marylebone opens on guests and food rather than drinks. The Townhouse opens on guests in the dining room and has people between the food shots.
+- **Townhouse picture** (homepage, Restaurants page, Our Story, top menu, sister-restaurant cards): the downstairs dining room with guests (`town-dining.jpg`) replaces the Drawing Room. The Drawing Room stays on private dining.
+- **EAST**: sharing menu card and "Happening at" card show a table full of dishes (`east-sharing.jpg`). "From the kitchen" is now grill footage (`reel-grill`).
+- **Marylebone**: brunch card shows the terrace; the fourth clip is guests at the table (`reel-mary-guests`) so the smoked cocktail appears once.
+- **Townhouse**: "Cocktails & wine" card is a Townhouse cocktail picture (`town-cheers.jpg`). `wine-glass.jpg` is a Marylebone picture and is no longer used on the Townhouse.
+- **Pre-theatre cards** (What's On, homepage, Townhouse): the theatre lights picture from the current site (`town_3.jpg`).
+- **Our Story**: Limor's face no longer cut off on phones in the journey; top-menu picture shows the couple; drinks section shows a cocktail; "Save room for dessert"; Townhouse clip shows guests and the grill.
+- **Join us**: kitchen card shows a chef slicing lamb. **Gift cards**: film is the cheers shots, then food.
+
+Which restaurant the unsorted films are from (worked out from the rooms): `new years_1` is the Townhouse; `dela_4_1_easter brunch` and `Dela_3_12_weekend` are EAST; `Delamina_16May_v2` is mixed (the dining-room and champagne shots used are the Townhouse). `v1 montage food` (the grill close-ups in `reel-grill` and `chef-slice.jpg`) could not be placed: **Amir to confirm which kitchen**, as it is on the EAST page.
+
+Still waiting on Amir: Shoreditch House photo, cookbook shoot and recipe photos, Limor making art, chef photos, Pour & Plate 10-year photos (EAST wine card), a Marylebone brunch photo, a dessert video, generic EAST reels, floor plans.
