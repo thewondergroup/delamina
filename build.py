@@ -77,9 +77,17 @@ IMG = {
     # Round 4 (28 Dec): stills taken from the films
     "town_dining": "images/town-dining.jpg",      # Townhouse downstairs dining room with guests ("Delamina_16May_v2", 1.8s)
     "town_cheers": "images/town-cheers.jpg",      # cocktails raised at the Townhouse ("new years_1", 1.1s)
-    "town_cocktail": "images/town-cocktail.jpg",  # cocktail being poured at the Townhouse ("new years_1", 11.5s)
     "east_sharing": "images/east-sharing.jpg",    # a table full of mazetim and plates at EAST ("Dela_3_3_Brunch", 0.25s)
-    "chef_slice": "images/chef-slice.jpg",        # chef slicing lamb ("v1 montage food"; kitchen not confirmed)
+    # Sent by Amir, 29 Dec
+    "book_salads": "images/book-salads.jpg",        # cookbook photo shoot (cookbook/IMG_6436)
+    "book_shakshuka": "images/book-shakshuka.jpg",  # cookbook photo shoot (cookbook/IMG_6448)
+    "book_shoot": "images/book-shoot.jpg",          # Limor styling a dish at the shoot (cookbook/IMG_6453)
+    "book_signing": "images/book-signing.jpg",      # Limor signing copies (cookbook/IMG_9600)
+    "book_chicken": "images/book-chicken.jpg", "book_lettuce": "images/book-lettuce.jpg", "book_couscous": "images/book-couscous.jpg",   # photographs from the book
+    "limor_rope": "images/limor-rope.jpg",          # Limor behind one of her rope installations (IMG_6104)
+    "east_chefs": "images/east-chefs.jpg",          # New_Delamina_East_The_Kitchen-12
+    "brunch_table": "images/brunch-table.jpg",      # Delamina_Brunch_HR-14
+    "mary_brunch": "images/mary-brunch.jpg",        # brunch on the terrace, still from "Vixer-2024-05-21"
 }
 
 BOOK = {
@@ -133,7 +141,7 @@ MEGA = {
     "menus": '<div class="mega-grid mega-3">' + mcol("east-dish", "Shoreditch", "Delamina EAST", "menu-east.html", [("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")]) + mcol("mary-prawns", "Marylebone", "Delamina in Marylebone", "menu-marylebone.html", [("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")]) + mcol("burrata", "Covent Garden", "Delamina Townhouse", "menu-townhouse.html", [("À la carte", "a-la-carte"), ("Lunch &amp; pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), *XM, ("Cocktails &amp; wine", "drinks")]) + "</div>",
     "private-dining": '<div class="mega-grid mega-4">' + mcard("private-dining.html#shoreditch", "garden", "Shoreditch", "Up to 70 guests", "Green Room, Family Room, Garden Room") + mcard("private-dining.html#marylebone", "mary-interior", "Marylebone", "Up to 120 guests", "The Family Room, or both floors") + mcard("private-dining.html#covent-garden", "snug", "Covent Garden", "Up to 34 guests", "Big Snug, Drawing Room, Arts Room") + '<div class="mega-cta"><span class="mega-title">Planning something?</span><span class="mega-text">Tell us the occasion and the numbers and we\'ll suggest the space.</span><a class="btn btn-solid btn-sm" href="private-dining.html#enquire">Make an enquiry</a><a class="btn btn-sm" href="private-dining.html#brochure">Get the brochure</a></div></div>',
     "story": '<div class="mega-grid mega-4">' + mcard("our-story.html", "founders", "Our story", "Limor &amp; Amir", "Wife and husband, and three London restaurants", "center 80%") + mcard("art.html", "art-dining", "Art", "Limor&rsquo;s art", "Every artwork in our restaurants was created by Limor for the room it lives in") + mcard("cookbook.html", "cookbook", "Cookbook", "My Tel Aviv Table", "Limor&rsquo;s debut cookbook") + mcard("join-us.html", "family-tiberias", "Join us", "Come and work with us", "Front of house and kitchen vacancies") + "</div>",
-    "whats-on": ('<div class="mega-grid mega-4">' + mcard("christmas.html", "xmas-table", "Now booking", "Christmas at Delamina", "Feast menus from £64 per guest") if XMAS_ON else '<div class="mega-grid mega-3">') + mcard("new-years-eve.html", "cheers", "31 December", "New Year\'s Eve", "Marylebone &amp; Townhouse, à la carte") + mcard("brunch.html", "brunch", "Every weekend", "Weekend brunch", "Marylebone and EAST") + mcard("pour-and-plate.html", "wine", "Wine dinners", "Pour &amp; Plate", "Small producers, a menu to match") + "</div>",
+    "whats-on": ('<div class="mega-grid mega-4">' + mcard("christmas.html", "xmas-table", "Now booking", "Christmas at Delamina", "Feast menus from £64 per guest") if XMAS_ON else '<div class="mega-grid mega-3">') + mcard("new-years-eve.html", "cheers", "31 December", "New Year\'s Eve", "Marylebone &amp; Townhouse, à la carte") + mcard("brunch.html", "brunch-table", "Every weekend", "Weekend brunch", "Marylebone and EAST") + mcard("pour-and-plate.html", "wine", "Wine dinners", "Pour &amp; Plate", "Small producers, a menu to match") + "</div>",
 }
 
 
@@ -400,7 +408,7 @@ home += f"""
     </div>
     <div class="won-grid{'' if XMAS_ON else ' won-4'}">
       {wcard('wcard-feature','christmas.html',IMG['xmas_table'],'Now booking','Christmas at Delamina','Feast sharing menus from £64 per guest, for tables of eight up to the whole restaurant.','Festive menus &amp; parties') if XMAS_ON else ''}
-      {wcard('','brunch.html',IMG['brunch'],'Weekends &amp; bank holidays','Weekend brunch','Shakshukas and mazetim alongside house classics, at EAST and Marylebone.','Brunch at Delamina')}
+      {wcard('','brunch.html',IMG['brunch_table'],'Weekends &amp; bank holidays','Weekend brunch','Shakshukas and mazetim alongside house classics, at EAST and Marylebone.','Brunch at Delamina')}
       {wcard('','menu-townhouse.html#pre-theatre',IMG['town_3'],'At lunch and before the show','Lunch &amp; pre-theatre','Two courses at lunch or before the curtain at the Townhouse, in the middle of Theatreland.','See the menu')}
       {wcard('','pour-and-plate.html',IMG['wine'],'Wine dinners','Pour &amp; Plate','Small producers, their wines and the menu written to match.','Next edition')}
       {wcard('','new-years-eve.html',IMG['cheers'],'31 December','New Year\u2019s Eve','At Delamina in Marylebone and Delamina Townhouse, with the full à la carte menu.','New Year&rsquo;s Eve at Delamina','center 60%')}
@@ -482,7 +490,9 @@ def bgvideo(name, cls="hero-video"):
             f'data-desktop="video/{name}.mp4" data-mobile="video/{name}-mobile.mp4" data-poster-mobile="video/{name}-mobile.jpg"></video>')
 
 
-REEL_ALT = {"dessert": "A parfait with pomegranate, sesame crumble and syrup"}
+REEL_ALT = {"dessert": "A parfait with pomegranate, sesame crumble and syrup",
+            "book_shoot": "Limor Chen styling a dish at the photo shoot for My Tel Aviv Table",
+            "book_signing": "Limor Chen signing copies of My Tel Aviv Table at a restaurant table"}
 
 
 def reel(name, caption):
@@ -532,8 +542,8 @@ VENUES = {
         today=["10.30am – 3.15pm and 5 – 9pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "12 – 3.30pm and 5 – 9.30pm", "10.30am – 3.15pm and 5 – 9.30pm"],
         dishes=["Smokey aubergine", "Charred cauliflower", "House beef shawarma", "Lamb baharat", "Seabass chermoula", "Grilled tiger prawns"],
         menus=[("À la carte", "a-la-carte"), ("Brunch", "brunch"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")],
-        reels=[("mary-room", "Evenings on Marylebone Lane"), ("mary-cocktail", "Something to start"), ("mary-table", "A table that fills up"), ("mary-guests", "Dinner with friends")],
-        won=[("menu-marylebone.html#brunch", "mary_exterior_2", "Weekends &amp; bank holidays", "Weekend brunch", "From 10.30am: shakshukas and mazetim alongside house classics.", "Brunch menu", "center"),
+        reels=[("mary-room", "Evenings on Marylebone Lane"), ("mary-cocktail", "Something to start"), ("mary-table", "A table that fills up"), ("mary-brunch", "Brunch on the terrace")],
+        won=[("menu-marylebone.html#brunch", "mary_brunch", "Weekends &amp; bank holidays", "Weekend brunch", "From 10.30am: shakshukas and mazetim alongside house classics.", "Brunch menu", "center 72%"),
              ("menu-marylebone.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £67 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "mary_lights", "31 December", "New Year’s Eve", "The full à la carte menu, at the time that suits you.", "Details", "center 35%")],
         pd_title="The Family Room downstairs, or both floors to yourselves",
@@ -559,7 +569,7 @@ VENUES = {
         today=["11am – 8.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "11am – 9.30pm"],
         dishes=["Carpaccio of golden beetroot", "Lettuce cups", "Charred cauliflower", "Angus beef koftas", "House beef rump shawarma", "Whole crispy seabass"],
         menus=[("À la carte", "a-la-carte"), ("Weekend brunch", "weekend"), ("Sharing menus", "sharing"), *XM, ("Wine", "wine")],
-        reels=[("east-evening", "Dinner at EAST"), ("coffee", "Behind the bar"), ("grill", "From the kitchen"), ("east-brunch", "Weekend brunch")],
+        reels=[("east-evening", "Dinner at EAST"), ("coffee", "Behind the bar"), ("kitchen-grill", "From the kitchen"), ("east-brunch", "Weekend brunch")],
         won=[("menu-east.html#weekend", "east_brunch", "Saturdays &amp; Sundays", "Weekend brunch", "Brunch specials until 3.30pm, alongside the full menu.", "Weekend menu", "center"),
              ("menu-east.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £64 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("menu-east.html#sharing", "east_sharing", "For the table", "Sharing menus", "Set menus of sharing plates for the whole table.", "Sharing menus", "center")],
@@ -588,7 +598,7 @@ VENUES = {
         today=["12 – 4pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm", "12 – 9.30pm"],
         dishes=["Kubaneh", "Roasted cauliflower", "Beef & lamb koftas", "Beef shawarma", "Whole crispy seabass", "Za’atar giant prawns"],
         menus=[("À la carte", "a-la-carte"), ("Lunch &amp; pre-theatre", "pre-theatre"), ("Sharing menu", "sharing"), *XM, ("Cocktails &amp; wine", "drinks")],
-        reels=[("town-room", "A listed Georgian townhouse"), ("town-grill", "From the charcoal grill"), ("town-table", "Kubaneh for the table"), ("town-snug", "The Big Snug")],
+        reels=[("town-room", "A listed Georgian townhouse"), ("town-grill", "From the charcoal grill"), ("town-feast", "Kubaneh for the table"), ("town-snug", "The Big Snug")],
         won=[("menu-townhouse.html#pre-theatre", "town_3", "At lunch and before the show", "Lunch &amp; pre-theatre menu", "Two courses at lunch or before the curtain. Tell us your show time when you book.", "See the menu", "center"),
              ("menu-townhouse.html#christmas", "xmas_table", "Now booking", "Christmas feast", "A feast sharing menu at £69 per guest, for tables and private parties.", "Christmas menu", "center"),
              ("new-years-eve.html", "wine", "31 December", "New Year’s Eve", "The full à la carte menu, at the time that suits you.", "Details", "center 60%")],
@@ -610,7 +620,7 @@ VENUES = {
 # link, menu tab and FAQ comes back. While it is off, christmas.html is a redirect to What's On.
 # Menu cards on the restaurant pages. Every picture is from that restaurant (Christmas is the group's Christmas shoot).
 MENU_IMG = {"a-la-carte": {"east": "east_dish", "mary": "mary_prawns", "town": "tuna"},
-            "weekend": "east_brunch", "brunch": "mary_exterior_2",
+            "weekend": "east_brunch", "brunch": "mary_brunch",
             "sharing": {"east": "east_sharing", "mary": "mary_busy", "town": "spread"},
             "christmas": "xmas_table",
             "wine": {"east": "east_fizz", "mary": "pour"},
@@ -1098,7 +1108,7 @@ story += f"""
       "Limor’s recipes are influenced by her interest in healthy eating – grilling, roasting and using herbs and spices to celebrate the raw ingredients, including many vegetarian dishes. Her self-taught and intuitive approach results in dishes that are wholesome, nutritious and with a unique flavour combination."],
      '<a class="btn" href="menus.html">See the menus</a>', "duo-dark flip")}
 
-{duo(dimg(IMG['town_cocktail'], "A cocktail being strained into a glass at Delamina Townhouse"), "The drinks",
+{duo('<div class="duo-pair">' + reel("cocktail-shake", "Shaken to order") + reel("cocktail-garnish", "The finishing touch") + '</div>', "The drinks",
      "Small-production wines, cocktails from the spice rack",
      [WINE_BLURB[0], "The house cocktails incorporate the same aromatic ingredients used in the kitchen."],
      '<a class="btn btn-dark" href="menu-marylebone.html#wine">The wine list</a><a class="btn" href="menu-townhouse.html#drinks">House cocktails</a>')}
@@ -1144,7 +1154,7 @@ won += f"""
 </section>
 <section class="wo-grid">
   {wo_card('wcard-feature', 'christmas.html', IMG['xmas_table'], '23 November to 24 December &nbsp;·&nbsp; Now booking', 'Christmas at Delamina', 'The Christmas Feast: charcoal-grilled sirloin, salmon and duck for the whole table, from £64 per guest.', 'See the Christmas Feast') if XMAS_ON else ''}
-  {wo_card('', 'brunch.html', IMG['brunch'], 'Weekends &amp; bank holidays', 'Brunch at Delamina', 'Shakshukas, mazetim and the all-day classics, at EAST and Marylebone.', 'Brunch times &amp; menus')}
+  {wo_card('', 'brunch.html', IMG['brunch_table'], 'Weekends &amp; bank holidays', 'Brunch at Delamina', 'Shakshukas, mazetim and the all-day classics, at EAST and Marylebone.', 'Brunch times &amp; menus')}
   {wo_card('', 'pour-and-plate.html', IMG['wine'], 'Wine dinners', 'Pour &amp; Plate', 'Small producers, their wines and the menu written to match.', 'About the series')}
   {wo_card('', 'new-years-eve.html', IMG['cheers'], '31 December', 'New Year&rsquo;s Eve', 'At Delamina in Marylebone and Delamina Townhouse, with the full à la carte menu.', 'New Year&rsquo;s Eve at Delamina', 'center 60%', 'new-year')}
   {wo_card('', 'menu-townhouse.html#pre-theatre', IMG['town_3'], 'At lunch and before the show', 'Lunch &amp; pre-theatre', 'A starter and a main at lunch or before the curtain, at the Townhouse in Covent Garden.', 'See the menu')}
@@ -1260,12 +1270,13 @@ brunch += f"""
         <p class="bm-when">Saturday, Sunday &amp; bank holidays &nbsp;·&nbsp; 10.30am – 3.15pm</p>
         <div class="ml">{brunch_list("marylebone", "brunch", 6)}</div>
         <div class="btn-row"><a class="btn btn-solid btn-sm" href="menu-marylebone.html#brunch">Full brunch menu</a><a class="btn btn-sm" href="{BOOK["mary"]}" target="_blank" rel="noopener">Book a table</a></div>
+        <figure class="bm-pic"><img src="{IMG['mary_brunch']}" alt="Shakshuka, mazetim and drinks on a terrace table at Delamina in Marylebone" loading="lazy" style="object-position:center 60%"></figure>
       </div>
     </div>
   </div>
 </section>
 
-{reels([("east-brunch", "Shakshuka in the pan"), ("coffee", "Weekend mornings"), ("east-eggs", "Eggs every way"), ("mazetim", "The whole table")], "Weekends at Delamina", "Long, slow and shared")}
+{reels([("east-brunch", "Shakshuka in the pan"), ("coffee", "Weekend mornings"), ("east-eggs", "Eggs every way"), ("mary-brunch", "On the terrace in Marylebone")], "Weekends at Delamina", "Long, slow and shared")}
 
 {duo(dimg(IMG['mary_busy'], "A full dining room at Delamina in Marylebone", True, pos="center 60%"), "Brunch for a group", "Bringing the whole table?",
      ["Marylebone has two brunch sharing menus."],
@@ -1419,7 +1430,7 @@ cookbook = head("My Tel Aviv Table", "cookbook")
 cookbook += header("story")
 cookbook += f"""
 <main>
-{page_hero(kb_img(IMG['dips'], "center 50%"), "The cookbook", "My Tel Aviv Table", "The debut cookbook from Limor Chen, our co-founder and Executive Chef", low=True)}
+{page_hero(kb_img(IMG['book_salads'], "center 62%"), "The cookbook", "My Tel Aviv Table", "The debut cookbook from Limor Chen, our co-founder and Executive Chef", low=True)}
 
 {intro("By Limor Chen", "If you love the dishes at the Delaminas, you’ll love this book",
        ["Filled with the fragrant, vibrant and health-conscious cooking style that put the Delaminas on the London culinary map, this cookbook will take you on a journey through the cultural melting pot of cuisines that make up Tel Aviv.",
@@ -1438,7 +1449,19 @@ cookbook += f"""
      </ul>
      <blockquote class="duo-quote">&ldquo;Limor&rsquo;s beautiful book bursts with exciting combinations and enticing flavours&rdquo;<cite>Claudia Roden</cite></blockquote>''')}
 
-{duo(dimg(IMG['limor_table'], "Limor Chen at the table with a spread of her dishes", pos="center 25%"), "A gift, or one for the kitchen shelf", "A cloth-bound hardback, signed at the restaurants",
+<section class="book-gal">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">From the book</span><h2>A few of the recipes</h2></div></div>
+    <div class="book-grid">
+      <figure class="reveal"><img src="{IMG['book_couscous']}" alt="Pink couscous with chickpeas, beetroot and herbs, from My Tel Aviv Table" loading="lazy" data-sizes="(max-width: 760px) 46vw, 23vw"></figure>
+      <figure class="reveal"><img src="{IMG['book_chicken']}" alt="Roast chicken with tomatoes and onions, from My Tel Aviv Table" loading="lazy" data-sizes="(max-width: 760px) 46vw, 23vw"></figure>
+      <figure class="reveal"><img src="{IMG['book_lettuce']}" alt="Lettuce cups filled with salad, with pomegranate seeds on the side, from My Tel Aviv Table" loading="lazy" data-sizes="(max-width: 760px) 46vw, 23vw"></figure>
+      <figure class="reveal"><img src="{IMG['book_shakshuka']}" alt="Shakshuka in the pan with grilled flatbread, at the photo shoot for My Tel Aviv Table" loading="lazy" data-sizes="(max-width: 760px) 46vw, 23vw"></figure>
+    </div>
+  </div>
+</section>
+
+{duo('<div class="duo-pair">' + reel("img:book_shoot", "At the photo shoot") + reel("img:book_signing", "Signing copies") + '</div>', "A gift, or one for the kitchen shelf", "A cloth-bound hardback, signed at the restaurants",
      ["Presented as a gorgeous cloth-bound hardback, it is the perfect cookbook for food inspiration, a gift, or a beautiful coffee table companion.",
       "My Tel Aviv Table is available to buy online from Waterstones, Barnes &amp; Noble and Amazon. Copies signed by Limor are available to buy at our restaurants."],
      '<a class="btn btn-solid" href="restaurants.html">Find a restaurant</a><a class="btn" href="our-story.html">Read our story</a>', "flip")}
@@ -1673,7 +1696,7 @@ META = {
 OG_IMG = {
     "index.html": "spread", "marylebone.html": "mary_exterior", "east.html": "east_hero", "townhouse.html": "drawing", "restaurants.html": "mary_exterior",
     "menus.html": "dips", "menu-marylebone.html": "mary_prawns", "menu-east.html": "east_dish", "menu-townhouse.html": "spread", "private-dining.html": "garden",
-    "whats-on.html": "xmas_table" if XMAS_ON else "wine", "christmas.html": "xmas_table", "new-years-eve.html": "cheers", "brunch.html": "brunch", "pour-and-plate.html": "wine", "our-story.html": "founders",
+    "whats-on.html": "xmas_table" if XMAS_ON else "wine", "christmas.html": "xmas_table", "new-years-eve.html": "cheers", "brunch.html": "brunch_table", "pour-and-plate.html": "wine", "our-story.html": "founders",
     "gift-cards.html": "cauliflower", "cookbook.html": "cookbook", "art.html": "art_dining", "join-us.html": "family_tiberias", "faq.html": "spread", "privacy.html": "spread",
 }
 CRUMB_PARENT = {
@@ -2237,7 +2260,7 @@ art += f"""
 <main>
 {page_hero(kb_img(IMG['art_dining'], "center 45%"), "Limor&rsquo;s art", "Food &amp; art, side by side", "Limor brings the same creativity to her art as she does to her cooking. Every piece in our restaurants was made by her for the space it lives in.", low=True)}
 
-{duo(dimg(IMG['limor'], "Limor Chen", pos="center 20%").replace('class="duo-media', 'class="duo-media keep'), "The artist",
+{duo(dimg(IMG['limor_rope'], "Limor Chen standing behind one of her rope installations", pos="center 30%").replace('class="duo-media', 'class="duo-media keep'), "The artist",
      "An artist and chef",
      ["Limor is an established artist and holds an MA in Fine Art from Middlesex University, where she studied under Dame Sonia Boyce. Her work explores social, psychological and existential themes.",
       "She works with texture and organic forms, often pairing contrasting materials and colours with elements from nature. A residency at ICA Singapore led her to rope, now central to her large, immersive installations.",
@@ -2314,7 +2337,7 @@ join += f"""
     </div>
     <div class="find-grid find-2 roles">
       {role_card(IMG['town_2'], "A member of the team carrying a tray of glasses at Delamina Townhouse", "Front of house", "Front%20of%20house", "center 25%")}
-      {role_card(IMG['chef_slice'], "A chef slicing grilled lamb in the Delamina kitchen", "Kitchen", "Kitchen")}
+      {role_card(IMG['east_chefs'], "Three chefs in the kitchen at Delamina EAST", "Kitchen", "Kitchen", "center 30%")}
     </div>
   </div>
 </section>

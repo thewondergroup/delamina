@@ -139,3 +139,14 @@ Every picture and clip on a restaurant's own page, and on any card elsewhere tha
 Which restaurant the unsorted films are from (worked out from the rooms): `new years_1` is the Townhouse; `dela_4_1_easter brunch` and `Dela_3_12_weekend` are EAST; `Delamina_16May_v2` is mixed (the dining-room and champagne shots used are the Townhouse). `v1 montage food` (the grill close-ups in `reel-grill` and `chef-slice.jpg`) could not be placed: **Amir to confirm which kitchen**, as it is on the EAST page.
 
 Still waiting on Amir: Shoreditch House photo, cookbook shoot and recipe photos, Limor making art, chef photos, Pour & Plate 10-year photos (EAST wine card), a Marylebone brunch photo, a dessert video, generic EAST reels, floor plans.
+
+## New photos and reels from Amir (29 Dec, evening)
+
+- **Cookbook**: hero is a spread from the book's photo shoot (`book-salads.jpg`); new "A few of the recipes" row with three photographs from the book and the shakshuka from the shoot; the last section shows Limor at the shoot and signing copies. The three book photographs are 818 to 1,138px wide, too small for the full-width hero, so they are used in the row only.
+- **Art**: the artist section shows Limor behind one of her rope installations (`limor-rope.jpg`).
+- **Join us**: the kitchen card is the three chefs in the EAST kitchen (`east-chefs.jpg`).
+- **Brunch**: the brunch cards on the homepage, What's On and the top menu use `brunch-table.jpg`. `Vixer-2024-05-21` is brunch on a terrace; EAST has no outdoor tables, so it is filed as **Marylebone**: it gives the Marylebone brunch menu card, "Happening at" card, a clip on the Marylebone page and the Marylebone column and a clip on the Brunch page.
+- **EAST**: "From the kitchen" is now `reel-kitchen-grill` (chef putting food on the grill, from `Vixer-2024-09-03`). **Kitchen not confirmed.**
+- **Townhouse**: "Kubaneh for the table" is now `reel-town-feast` (from `Vixer-2024-11-10`, which shows the Townhouse rooms).
+- **Our Story**: the drinks section shows two cocktail clips (`reel-cocktail-shake`, `reel-cocktail-garnish`). Bar not identified, so they are on this shared page only.
+- **Not used**: `Delamina-23.png` (restaurant not known), `IMG_6105` (rope detail), `Video 30-06-2024, 20 33 11` and `Vixer-2024-08-18` (kitchen reels, restaurant not known), and the three chalkboard pictures (see the chat with Charles).

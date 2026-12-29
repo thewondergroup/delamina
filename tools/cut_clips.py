@@ -4,7 +4,11 @@ SRC={"v1":f"{A}/Marylebone/marylebone vibe 1.mov","v2":f"{A}/Marylebone/marylebo
      "eb":f"{A}/EAST/Dela_3_3_Brunch_no DJ_V1.mp4","t9":f"{A}/Townhouse/V9 townhouse -_1.mp4","t7":f"{A}/Townhouse/V7 short tour  -_1.mp4","eg":f"{A}/EAST/Good montage.mp4",
      # unsorted films, used shot by shot where the room identifies the restaurant (see README, round 4)
      "ny":f"{A}/new years_1.mp4","maya":"/tmp/sort/mid/maya.mp4","mayb":"/tmp/sort/mid/mayb.mp4",   # two shots of the 4K 16 May film, pre-cut at 1.2s and 19.4s (the full file is too heavy to trim in one pass)
-     "vf":f"{A}/v1 montage food.mp4"}
+     "vf":f"{A}/v1 montage food.mp4",
+     # sent by Amir on 29 Dec (loose in the Assets folder)
+     "n1":f"{A}/_86A9894.mov","n3":f"{A}/Video 30-06-2024, 21 08 38.mov","n4":f"{A}/Vixer-2024-05-21-21-12-51-GMT+1.mov",
+     "n6":"/tmp/sort/mid/v6.mp4",   # Vixer-2024-09-03 (4K), scaled to 1080x1920 first
+     "n7":f"{A}/Vixer-2024-11-10-19-49-07-GMT.mov"}
 def build(name, segs, mode, crf, pad=0.04):
     """segs: (src, start, end[, yfrac]); mode 'p' = 540x960 portrait, 'l' = 1280x720 band crop"""
     used=[]; fc=[]; 
@@ -12,7 +16,7 @@ def build(name, segs, mode, crf, pad=0.04):
         if s[0] not in used: used.append(s[0])
     for i,s in enumerate(segs):
         k=used.index(s[0]); a=s[1]+pad; b=s[2]-pad
-        if mode=="p": f=f"scale=540:960:flags=lanczos"
+        if mode=="p": f="crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=540:960:flags=lanczos"
         else:
             y=s[3] if len(s)>3 else 0.34
             f=f"crop=iw:iw*9/16:0:ih*{y},scale=1280:720:flags=lanczos"
@@ -51,6 +55,13 @@ REELS.update({
  "gift":[("ny",0.04,3.76),("ny",5.2,6.52),("ny",10.2,10.76),("ny",11.36,12.44),("t9",10.28,12.92)],
 })
 which=sys.argv[1:] 
+REELS.update({
+ "mary-brunch":[("n4",0.03,1.13),("n4",2.67,4.1),("n4",5.37,6.83),("n4",6.83,8.17),("n4",1.13,2.67)],
+ "kitchen-grill":[("n6",2.92,4.96),("n6",5.2,7.2),("n6",9.56,11.0),("n6",21.32,23.0)],
+ "town-feast":[("n7",0.5,2.5),("n7",15.77,17.6),("n7",19.93,21.6),("n7",22.17,23.9)],
+ "cocktail-shake":[("n3",1.2,2.6),("n3",9.07,10.4),("n3",6.7,9.07),("n3",12.0,14.0)],
+ "cocktail-garnish":[("n1",0.3,4.5)],
+})
 for nm,segs in (("east",HERO_EAST),("marylebone",HERO_MARY),("townhouse",HERO_TOWN)):
     if not which or "hero" in which or "hero-"+nm in which:
         build("hero-"+nm,segs,"l",29 if nm=="east" else 27); build("hero-"+nm+"-mobile",segs,"p",29 if nm=="east" else 28)
